@@ -28,7 +28,7 @@ Client portal resolution/approval UI is P0-04. Client approval versus production
 
 ## Acceptance scenario
 
-Create a package containing ITM-00000 and ITM-00006 at revision 0, issue it, then create later drawing revisions and a second package. Original opening/printing must still resolve revision 0; the new issue resolves the selected later versions. Attempt unauthorised edits, an empty/unresolved issue, failed pinning and retention/purge. Record actual state/history and ensure no success claim hides failure. Preserve all expected evidence under the configured policy.
+Create a package containing ITM-00001 and ITM-00006 at revision 0, issue it, then create later drawing revisions and a second package. Original opening/printing must still resolve revision 0; the new issue resolves the selected later versions. Attempt unauthorised edits, an empty/unresolved issue, failed pinning and retention/purge. Record actual state/history and ensure no success claim hides failure. Preserve all expected evidence under the configured policy.
 
 ## Sources
 

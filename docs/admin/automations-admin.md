@@ -82,11 +82,11 @@ The seeded **Generate Transmittal PDF** script renders an assigned template and 
 
 The Transmittal generation script also records consistency evidence. Configure **Generated PDF matches saved contents** in the issuing transition's **Criteria**, with **Error** severity, to block stale or manually replaced PDFs before the state changes. An ordinary transition automation runs after the change and cannot provide this blocking guarantee. See [issue-check configuration](../workflows/engineering-transmittal-pdf.md#configure-the-blocking-issue-criterion).
 
-## Workflow record storage
-
-### Full material demand and available stock
+## Full material demand and available stock
 
 In **Configuration → Automations**, edit **BOM: Create Material Requirement**, retaining the workspace-specific category/date IDs in **Parameters (JSON)**. Add `"DemandMode":"Full","ReserveAvailableStock":true` to record full BOM demand and allocate compatible free stock. Apply the same options to **BOM: Route Released Item** for its Purchase route. The existing script helper reads these parameters; no script rewrite is needed. New Engineering setups seed these options; rerunning setup preserves installed administrator settings. Missing options retain `Shortage`/`false`, preserving existing workflows. See [quantity, revision, retry and migration rules](../workflows/engineering-material-requirement-dates.md).
+
+## Workflow record storage
 
 The existing optional Engineering workflows use ordinary entities, versioned Memo properties, links and the stock ledger instead of dedicated issue, receipt, collection, readiness, start-notice or handover tables. Their existing scripts, lifecycle rules and additional business checks remain in place. Inventory and Sales Order actions continue to use their existing implementation.
 

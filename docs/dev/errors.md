@@ -5,19 +5,19 @@ Start with the HTTP status code. When a response contains a MatStream error enve
 | HTTP status | What to check |
 | --- | --- |
 | 400 | Required fields, JSON types, route IDs, and request validation details. |
-| 401 | Credentials, bound user email, token expiration, and the `Authorization: Bearer ...` header. |
-| 403 | The user's workspace access and grants for the operation. |
+| 401 | Client ID/secret, enabled status, expiry, token expiration, and the `Authorization: Bearer ...` header. |
+| 403 | Required executing-user email, active Editor membership, workspace scope, and grants/entity permissions for the operation. |
 | 404 | Endpoint spelling, workspace slug, resource ID, and the workspace API address returned by lookup. A workspace lookup can also return 404 when the workspace is unavailable to the user. |
 | 429 | Request frequency. Honor `Retry-After` if present and reduce concurrent requests. |
 | 500-599 | Service availability. Record the time and request details for support. |
 
 ## Authentication fails
 
-Confirm that the key is enabled and has not expired or been revoked. Supply the bound user email along with the client ID and secret. Never send the client secret as the bearer token.
+Confirm that the key is enabled and has not expired or been revoked. Connection validation uses the client ID, secret and workspace slug. Token exchange additionally requires `executingUserEmail`; it does not use a bound-account email. Never send the client secret as the bearer token.
 
 ## Authentication works but workspace requests fail
 
-Resolve the workspace again and use the returned `workspaceId` and `tenantApiBaseUrl`. Check that the associated user can access that workspace and perform the requested action.
+Resolve the workspace again and use the returned `workspaceId` and `tenantApiBaseUrl`. Check that the executing user can access the key’s workspace and perform the requested action. A successful credential-only connection check does not grant tenant access; obtain a token with the executing email before reading or writing workspace data.
 
 ## Handle responses
 

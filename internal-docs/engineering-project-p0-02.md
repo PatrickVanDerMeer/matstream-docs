@@ -19,7 +19,7 @@ The runtime validates category/destination/source, creates and places the output
 | Output name | Editable stored script in Configuration → Automations |
 | Category fields, defaults, tabs, lifecycle and permissions | Existing category/property/tab/lifecycle configuration |
 | Project details after creation | Ordinary project property editing, subject to permissions |
-| Assembly placement | Add ITM-00000 from Library as the separate planned step 3 |
+| Assembly placement | Add ITM-00001 from Library as the separate planned step 3 |
 
 The seeded destination is a fixed year folder chosen at configuration time. If a different destination is wanted, edit the parameters; automatic annual rollover is not established and is not a required feature for this story. Likewise, the name transformation is editable script behavior, not a dedicated naming-template UI. New business settings must be administrator-editable; current script parameters are the available surface.
 
@@ -57,7 +57,7 @@ Do not assume the separate createLinkedEntity primitive solves this: it requires
 3. The created project is visible/openable/editable to the intended people; verify required details and initial lifecycle state.
 4. Same-event retry does not duplicate the output; distinguish failed runs from deliberate reacceptance.
 5. Invalid target settings give actionable errors, and users can discover the generated project.
-6. Validate required automatic Client/contact and selected field mappings, then add ITM-00000 through step 3. Manual entry does not satisfy the agreed automatic handover.
+6. Validate required automatic Client/contact and selected field mappings, then add ITM-00001 through step 3. Manual entry does not satisfy the agreed automatic handover.
 
 ## Agreed direction
 

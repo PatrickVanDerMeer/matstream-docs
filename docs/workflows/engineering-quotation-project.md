@@ -69,4 +69,4 @@ Tested locally on 14 November 2026 in a newly seeded **Engineering Workflow Test
 
 A second local quotation verified administrator changes: adding **Default only → Title = Lube oil system**, saving the automation, then issuing and accepting the quotation produced a project with that title and the selected client/contact. An empty optional description remained blank. This default is configured only in the test workspace.
 
-Next, follow [Engineering — Add the assembly to the project](engineering-add-assembly.md) to place **ITM-00000** and inspect its BOM.
+Next, follow [Engineering — Add the assembly to the project](engineering-add-assembly.md) to place **ITM-00001** and inspect its BOM.

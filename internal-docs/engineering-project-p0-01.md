@@ -14,9 +14,9 @@ The core catalogue and RVD propagation machinery exists. P0-01 needs assessment 
 
 | Area | Current behavior |
 |---|---|
-| Articles | Shared engineering catalogue includes ITM-00000 system, ITM-00006 header, ITM-00012 pump/filter set, ITM-00021 motor and other components |
+| Articles | Shared engineering catalogue includes ITM-00001 system, ITM-00006 header, ITM-00012 pump/filter set, ITM-00021 motor and other components |
 | BOM | Both BOMs seed positions, quantities and units; BOM seeding uses onlyIfEmpty to avoid replacing an existing structure |
-| Drawings | Catalogue attaches ITM-00000.pdf and ITM-00006.pdf through Drawing entities |
+| Drawings | Catalogue attaches ITM-00001.pdf and ITM-00006.pdf through Drawing entities |
 | Requirements | Reusable RVD Library definitions and item-version assignments; pump has six sample requirements, motor four |
 | Project insertion | Insert From Library links the occurrence to its article and materialises occurrence-owned RVD placeholders |
 | MR freeze | StockLineService resolves/pins the article version, pins the source occurrence and synchronizes/pins its RVDs |

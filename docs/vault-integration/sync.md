@@ -4,6 +4,9 @@ MatStream includes a Vault integration that synchronises parts, assemblies, and 
 
 ---
 
+!!! note "Vault Job Processor publishing"
+    The installed `MatStream.PublishReleasedModel` and `MatStream.PublishReleasedDrawing` jobs run the shared iLogic → MatStreamConnect → Import Profile route. They use the releasing user's captured Autodesk email for authorization and the configured Part Number / Manufacturer / Stock Number lookup rules. The GUID-based sync endpoint below is a separate integration route. See [Connect](../integrations/matstream-connect.md#api-key-connection-and-publishing) and [Inventor publishing](../integrations/inventor-bom.md).
+
 ## Overview
 
 The Vault sync is triggered by a Vault plugin (or any HTTP client) sending a POST request to the MatStream Tenant API. MatStream processes the payload, matches incoming records to existing entities by GUID, and creates or updates them in place.
@@ -122,7 +125,7 @@ The Vault plugin is a separate component installed on the Vault server or a clie
 **Configuration required:**
 
 1. MatStream workspace slug and API base URL
-2. An API key with write permissions (MatStream Manage → Workspaces → API Keys tab; see [API keys](../admin/api-keys.md))
+2. A workspace API key and an executing MatStream user with the required write permissions (MatStream Manage → Workspaces → API Keys tab; see [API keys](../admin/api-keys.md))
 3. Mapping of Vault categories to MatStream category keys
 4. Mapping of Vault user-defined properties (UDP) to MatStream property definition keys
 

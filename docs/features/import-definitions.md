@@ -140,12 +140,12 @@ Inventor (iLogic rule)
   → %TEMP%\<drawing>_meta.json  (iProperties, keys = field-mapping source columns)
   → %TEMP%\<drawing>.pdf        (drawing PDF)
   → %TEMP%\<drawing>_BOM.xlsx   (parts list)
-  → MatStreamConnect.exe --publish-drawing  --profile "Inventor Main Item" --metadata … --file <pdf>
+  → MatStreamConnect.exe --publish-drawing  --profile "Inventor Model Item" --metadata … --file <pdf>
   → MatStreamConnect.exe --publish-children --profile "Inventor Parts List" --metadata … --bom  <xlsx>
       → MatStream creates/updates the drawing entity, attaches the PDF, upserts the BOM rows
 ```
 
-Two definitions are involved: a **Main Item** profile for the drawing (`--profile "Inventor Main Item"`) and a **Parts List** profile for its rows (`--profile "Inventor Parts List"`). The `--profile` names must match the definitions' **Name** fields exactly.
+Two definitions are involved: a **Main Item** profile for the drawing (`--profile "Inventor Model Item"`) and a **Parts List** profile for its rows (`--profile "Inventor Parts List"`). The `--profile` names must match the definitions' **Name** fields exactly.
 
 The rules, the argument reference and the definition settings are in [Inventor BOM import](../integrations/inventor-bom.md); installation and setup of the desktop app in [MatStreamConnect](../integrations/matstream-connect.md).
 

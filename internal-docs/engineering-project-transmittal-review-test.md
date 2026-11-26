@@ -1,5 +1,7 @@
 # Local transmittal review test — 14 November 2026
 
+> **Numbering note (22 November 2026).** This report was written before the engineering sample was renumbered. The sample system now has the Library name **ITM-00001** (it was ITM-00000), and the reducing tee is now **ITM-00023** (it was ITM-00001). Item numbers below are kept as they were when the test ran. Current numbers: see `EngineeringSampleArticles.cs` in MatStream.Web.Manage.
+
 ## Environment and baseline
 
 Local services only; no internet deployment. Engineering Workflow Test workspace 108 (`cwt3qp`), current account pvdmeer@pmsoftware.nl. New share 12 assigned this account as reviewer, with email invitations disabled. Previous shares remain download-only. Transmittal 15914 / TR-2026-0001, issued entity version 21552, display version 11. Selected issue line 15915 references document 15795 / ITM-00000.pdf, entity version 21414, revision A/version 1, original stored file 1072. Transmittal PDF is stored file 1081.

@@ -1,5 +1,7 @@
 # Production readiness — local verification, 16 November 2026
 
+> **Numbering note (22 November 2026).** This report was written before the engineering sample was renumbered. The sample system now has the Library name **ITM-00001** (it was ITM-00000), and the reducing tee is now **ITM-00023** (it was ITM-00001). Item numbers below are kept as they were when the test ran. Current numbers: see `EngineeringSampleArticles.cs` in MatStream.Web.Manage.
+
 > Storage update, 19 November 2026: dedicated handover/readiness/start-notice tables have been replaced with protected entity properties and shared automation checkpoints/claims. See [the consolidation report](workflow-evidence-consolidation-2026-11-19.md).
 
 Scope authorized for this implementation: operation-specific blockers/readiness, ready/lost-ready notifications and scheduled start-date warnings. Later NCR/replacement and manufacturing/handover are not included. No internet deployment.

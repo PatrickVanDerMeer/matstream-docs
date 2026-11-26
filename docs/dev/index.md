@@ -4,15 +4,15 @@ Use the API to connect an ERP system, automate a workflow, or read MatStream dat
 
 ## How connections work
 
-1. Obtain a client ID, client secret, and the email address bound to the API key from your workspace administrator.
-2. Exchange those credentials for an access token at `https://api.matstream.com/api/auth/api-token`.
+1. Obtain a workspace-scoped client ID and secret from your workspace administrator.
+2. Supply the real executing user’s email with those credentials to `https://core.matstream.com/api/auth/api-token`.
 3. Resolve your workspace by its slug to obtain its workspace ID and API base address.
 4. Send workspace requests to the returned address with your access token.
 
 The workspace slug is the name used in the application's `/w/<slug>` address. The numeric workspace ID is returned by the API; do not substitute the slug where a numeric ID is required.
 
 !!! note "Workspace addresses"
-    Authentication and workspace lookup use `api.matstream.com`. Workspace data requests use the `tenantApiBaseUrl` returned by workspace lookup. Do not assume these are the same address.
+    Authentication and workspace lookup use `core.matstream.com`. Workspace data requests use the `tenantApiBaseUrl` returned by workspace lookup. Do not assume these are the same address.
 
 ## Start here
 
@@ -23,7 +23,7 @@ The workspace slug is the name used in the application's `/w/<slug>` address. Th
 
 ## Permissions
 
-An integration acts as the user associated with its credentials. That user must have workspace access and the permissions needed for each operation. An access token does not grant administrator permissions automatically.
+An integration acts as the explicitly supplied executing user, who must have active Editor membership and the permissions needed for each operation. The API key adds no administrator permissions and is restricted to its own workspace. Free-plan Editors are supported. Connection setup can validate a key without a user through `/api/auth/api-key/connection`; this returns workspace routing only, not a bearer token.
 
 ## Endpoint reference
 

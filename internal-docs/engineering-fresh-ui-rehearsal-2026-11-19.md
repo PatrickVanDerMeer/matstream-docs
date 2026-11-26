@@ -1,5 +1,9 @@
 # Fresh Engineering Project UI rehearsal — 19 November 2026
 
+> **Numbering note (22 November 2026).** This report was written before the engineering sample was renumbered. The sample system now has the Library name **ITM-00001** (it was ITM-00000), and the reducing tee is now **ITM-00023** (it was ITM-00001). Item numbers below are kept as they were when the test ran. Current numbers: see `EngineeringSampleArticles.cs` in MatStream.Web.Manage.
+
+The stock-covered MR preparation workaround described in this historical rehearsal is superseded by [full-demand release and automatic stock allocation](engineering-stock-covered-demand-2026-11-19.md), verified separately with opening stock present before release.
+
 Status: **completed through final client handover in the local application**. This is a synthetic software rehearsal using one signed-in account for internal work and named client/supplier portal reviews. It does not establish separate-role permissions, physical manufacture, contractual acceptance, dispatch or financial settlement.
 
 ## Workspace and preservation

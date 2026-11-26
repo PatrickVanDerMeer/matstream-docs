@@ -1,5 +1,7 @@
 # Local client comment resolution test — 14 November 2026
 
+> **Numbering note (22 November 2026).** This report was written before the engineering sample was renumbered. The sample system now has the Library name **ITM-00001** (it was ITM-00000), and the reducing tee is now **ITM-00023** (it was ITM-00001). Item numbers below are kept as they were when the test ran. Current numbers: see `EngineeringSampleArticles.cs` in MatStream.Web.Manage.
+
 ## Scope
 
 Local workspace Engineering Workflow Test, ID 108 / cwt3qp. Current corrected client response 15917 concerns original issued Transmittal 15914 and ITM-00000.pdf (15795 / version 21414, revision A, display version 1). This step adds resolution data and traceability; it does not modify the engineering drawing or issue/share replacement packages.

@@ -5,7 +5,7 @@ The client returns remarks against an issued drawing and chooses the **response 
 ## Engineer — request review and subscribe
 
 1. [Issue and share the transmittal](engineering-transmittal-portal.md) with purpose **For Approval**. Enable **Request review responses** and select the named reviewers.
-2. Before the client responds, open **ITM-00000.pdf → Open details → Attached File → Subscribe → Subscribe**.
+2. Before the client responds, open **ITM-00001.pdf → Open details → Attached File → Subscribe → Subscribe**.
 3. Select **State changes** and the notification channels you need. Review expiry and save.
 4. For the local demonstration, select **In app** only, clear Email and Task, and enable **Also report my own changes** because one account acts as both engineer and client. With separate accounts, that option is usually unnecessary.
 
@@ -34,7 +34,7 @@ These are real response lifecycle states. The portal obtains their names from th
 
 For our example, the client returns remarks requesting motor tag M-101 and oil-pump tag P-101. Saving creates the response, attaches its PDF and changes its state together. Missing evidence, lost transition permission or a blocking lifecycle criterion prevents the submission from being saved. No partial response is left behind.
 
-![Saved response against ITM-00000.pdf, with previous responses preserved](../images/engineering-project/87-client-response-state-saved.jpg)
+![Saved response against ITM-00001.pdf, with previous responses preserved](../images/engineering-project/87-client-response-state-saved.jpg)
 
 One PDF is supported per response, with a configurable size limit. If package responses are enabled, the client may select Whole package. Otherwise return each PDF against its drawing. An additional or corrected submission creates another response and preserves earlier evidence. Retrying an identical submission does not create another response or notification event.
 

@@ -4,13 +4,13 @@ This example uses PowerShell to authenticate, locate a workspace, and search its
 
 ## Before you start
 
-You need API credentials, their bound user email, and a workspace slug. The user must have access to the workspace and permission to read entities.
+You need a workspace API key, its workspace slug, and the executing user’s MatStream email. That user needs active Editor membership and permission to read the requested entities. There is no bound-account email.
 
 Set the following environment variables for your integration before running the example:
 
 - `MATSTREAM_CLIENT_ID`
 - `MATSTREAM_CLIENT_SECRET`
-- `MATSTREAM_USER_EMAIL`
+- `MATSTREAM_EXECUTING_USER_EMAIL`
 - `MATSTREAM_WORKSPACE_SLUG`
 
 Keep real credentials out of saved scripts, screenshots, and source control.
@@ -18,11 +18,11 @@ Keep real credentials out of saved scripts, screenshots, and source control.
 ## 1. Authenticate
 
 ```powershell
-$coreBase = 'https://api.matstream.com'
+$coreBase = 'https://core.matstream.com'
 $credentials = @{
     clientId = $env:MATSTREAM_CLIENT_ID
     clientSecret = $env:MATSTREAM_CLIENT_SECRET
-    userEmail = $env:MATSTREAM_USER_EMAIL
+    executingUserEmail = $env:MATSTREAM_EXECUTING_USER_EMAIL
 } | ConvertTo-Json
 
 $auth = Invoke-RestMethod -Method Post `
@@ -49,7 +49,7 @@ $workspaceId = $resolved.data.workspaceId
 $workspaceBase = $resolved.data.tenantApiBaseUrl.TrimEnd('/')
 ```
 
-Use the returned address for workspace requests. Do not hard-code an address copied from another workspace.
+Use the returned address for workspace requests. The key can resolve and access only its own workspace; membership in another workspace does not extend the key’s scope. Do not hard-code an address copied from another workspace.
 
 ## 3. Search entities
 

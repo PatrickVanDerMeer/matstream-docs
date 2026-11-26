@@ -75,6 +75,8 @@ A late supplier promise belongs to the PO line and affects the achievable foreca
 
 ## Local workflow test
 
+On 19 November, the local app released five full header demands with stock already present: **3 / 2 / 1 / 2 / 496**, reserving **2 / 2 / 0 / 2 / 496**. Only the two one-piece shortages became PO lines. After receipt and reservation, readiness showed all five materials Available; production issued their complete quantities and released every reservation. No opening-stock reversal was needed. A separate Sales Order confirmed, picked, packed and shipped 2 of 5 stock pieces, leaving 3 on hand and no reservation. This targeted check follows the earlier full-project rehearsal; real manufacturing evidence and separate-role testing remain separate checks.
+
 The local test executed the configured script through the normal scripting service for the motor and pump. It verified creation, retries without duplicates, preservation of a buyer-entered date, filling a cleared date, and rejection of an invalid field mapping. Both MRs finish this test with When Required **21 January**.
 
 The prior motor-delay simulation had one synthetic on-order motor. That simulated quantity was reversed with a labelled compensating entry before testing uncovered MR demand. No real order, supplier message or warehouse receipt was created. The two older assembly test MRs remain separate and were not backfilled.

@@ -1,6 +1,6 @@
 # Receive completed production into warehouse stock
 
-Receive the manufactured **ITM-00006 header** and **ITM-00000 final assembly** through their own production orders. Technical completion and physical warehouse receipt are separate actions. Moving an order to Completed does not itself create stock.
+Receive the manufactured **ITM-00006 header** and **ITM-00001 final assembly** through their own production orders. Technical completion and physical warehouse receipt are separate actions. Moving an order to Completed does not itself create stock.
 
 !!! info "Local verification — 17 November 2026"
     Both dedicated local test orders received **1 pc at shelf 01-A through the browser**, using the stored receipt script and real inventory repositories. Each receipt retained its original manufactured revision and disabled another receipt. Screenshots below show readiness, receipt and warehouse stock. Synthetic completion evidence was prepared locally; temporary stock, evidence and settings were restored afterwards. A separate Warehouse-user rehearsal remains. No real manufacture, inspection or goods receipt is implied.
@@ -57,7 +57,7 @@ For this example the two independent receipt tests produced:
 | Production output | Quantity | Location | Inventory effect |
 |---|---|---|---|
 | ITM-00006, pinned header revision | 1 pc | 01-A | On-hand +1; Reserved and On Order unchanged |
-| ITM-00000, pinned assembly revision | 1 pc | 01-A | On-hand +1; Reserved and On Order unchanged |
+| ITM-00001, pinned assembly revision | 1 pc | 01-A | On-hand +1; Reserved and On Order unchanged |
 
 Open the warehouse shelf or the item's stock view to inspect its position. Stock is recorded against the manufactured revision, even when another revision is now latest in the Library.
 
@@ -71,7 +71,7 @@ After choosing **Receive completed goods**, receipt **5** showed the posted deta
 
 ![Header received into stock](../images/engineering-project/211-header-received-into-stock.png)
 
-The independent **ITM-00000** order followed the same steps:
+The independent **ITM-00001** order followed the same steps:
 
 ![Final assembly ready for warehouse receipt](../images/engineering-project/212-final-assembly-ready-for-warehouse-receipt.png)
 
@@ -127,7 +127,7 @@ The receipt action must be its script's only write action. Administrators can ad
 
 This receipt posts the manufactured output only. It does not issue the input BOM, reserve the output for a project, calculate production cost or send goods to the client.
 
-In the real sequence, a header taken from stock and incorporated into ITM-00000 must also be issued to that final assembly. Otherwise keeping both the loose header and finished assembly as available stock would overstate inventory. The two receipt tests above prove each output-receipt mechanism independently; they do not prove a balanced whole-BOM manufacturing flow.
+In the real sequence, a header taken from stock and incorporated into ITM-00001 must also be issued to that final assembly. Otherwise keeping both the loose header and finished assembly as available stock would overstate inventory. The two receipt tests above prove each output-receipt mechanism independently; they do not prove a balanced whole-BOM manufacturing flow.
 
 [Production material/header issue and reservation release](engineering-production-material-issue.md) are now implemented and tested locally. Rehearse the full physical BOM and separate roles, then finish the as-built package, final client handover and project closure.
 

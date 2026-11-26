@@ -2,7 +2,7 @@
 
 Use an ordinary **Transmittal** for the final as-built dossier. It retains the existing project reference, selected document versions, PDF template, distribution channels and client portal. The **Final Handover Package** flag enables the additional checklist and handover action.
 
-For this example, ITM-00000 is the final manufactured skid and ITM-00006 is its header. The client receives the as-built drawings, BOM, supplier documents, inspection/test records and manuals/certificates as one fixed issued package.
+For this example, ITM-00001 is the final manufactured skid and ITM-00006 is its header. The client receives the as-built drawings, BOM, supplier documents, inspection/test records and manuals/certificates as one fixed issued package.
 
 !!! info "Local verification — 17 November 2026"
     The local test package contained **19 pinned entries**: two drawings, one BOM, one manuals/certificates index, ten supplier documents and five inspection/test records. Its PDF register was generated and issued. The browser verified acknowledgement **0/1 → 1/1**, the client's whole-package **Approved** response and **Final handover recorded**. This was clearly labelled synthetic test data, including placeholder BOM/manual and supplier/test evidence; it is not a real as-built dossier or contractual acceptance. Original current production/evidence/stock/settings were restored, and the test share was revoked. The synthetic package and handover audit remain for traceability.
@@ -20,7 +20,7 @@ The final two-page register was generated, issued, downloaded from the client po
 
 Engineering, Quality and the project manager review the contract before selecting files. Typical contents are:
 
-| Section | ITM-00000 / ITM-00006 example | Seeded minimum |
+| Section | ITM-00001 / ITM-00006 example | Seeded minimum |
 |---|---|---|
 | As-built Drawings | Final Vault-released skid and header drawings, including agreed tag numbers and actual changes | 2 |
 | BOM | Reviewed as-built BOM export matching what was manufactured | 1 |
@@ -38,7 +38,7 @@ The default handover policy also requires the selected **final production order*
 
 1. Create a Transmittal beneath the project and set **Document Project** to that same project.
 2. Set the subject, **Issue Purpose = As Built**, issue date and the **Client** Distribution Channel (or named client recipients when sharing directly).
-3. Check **Final Handover Package** and select **Handover Production Order**, for example the ITM-00000 final assembly order.
+3. Check **Final Handover Package** and select **Handover Production Order**, for example the ITM-00001 final assembly order.
 4. Leave **As-built Scope Reviewed** unchecked until the actual contents and contractual scope have been reviewed.
 5. Save the transmittal.
 

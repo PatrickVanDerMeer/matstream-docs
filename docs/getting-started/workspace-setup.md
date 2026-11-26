@@ -284,3 +284,14 @@ click **Run again** — it resumes from where it stopped.
 - [Numbering schemes](../admin/numbering.md) — configure automatic entity numbering
 - [Inviting users](../admin/inviting-users.md) — add users to your workspace
 - [Tasks](../features/tasks.md) — how Milestones work once a Project is set up
+
+
+### Project configuration with Inventor and Timesheets
+
+The **Inventor integration** also installs the **Project** folder category and the **BOM Position** occurrence category. A category-assignment rule places Library Items, Parts, Assemblies and Weld Assemblies added directly to a Project into BOM Position. The linked Library definition keeps its own category and lifecycle.
+
+BOM Positions start in **Engineering Lifecycle → Work in Progress**. The seeded engineering workflow includes **Engineering Ready**, **Release to Procurement** and **Release to Production**. A separate **Procurement Lifecycle** is assigned for handover. Release transitions prepare the project position and pin the engineering version and links it uses. Installing configuration does not release any items or create procurement orders.
+
+Administrators can edit the categories, category-assignment rule, lifecycle states, handover switches and transition materialization setting in Configuration. Rerunning the integration preserves installed configuration, including administrator changes. Existing Base occurrences are not silently recategorized; change their category explicitly and assign the new category's initial lifecycle state.
+
+**Timesheets and Leave** also installs the shared **Project** category for project bookings. It reuses an existing Project category and does not require Inventor integration or the full Engineering Project template. Both features share the same Project category when selected together.

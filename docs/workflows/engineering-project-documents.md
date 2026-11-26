@@ -1,6 +1,6 @@
 # Engineering — Select documents for a transmittal
 
-Prepare the client approval package for **ITM-00000.pdf** under the Lube Oil Skid project (**PRJ-2026.0001**). This step saves the selected drawing as a **Document Issue Line** on a draft Transmittal.
+Prepare the client approval package for **ITM-00001.pdf** under the Lube Oil Skid project (**PRJ-2026.0001**). This step saves the selected drawing as a **Document Issue Line** on a draft Transmittal.
 
 !!! note "Local workflow test"
     Tested locally in Engineering Workflow Test on 14 November 2026. This step covers document selection and the saved issue register. Continue with [generating the transmittal PDF](engineering-transmittal-pdf.md). Issuing the package, portal downloads and returned client comments remain later workflow steps.
@@ -18,7 +18,7 @@ The list shows file-backed Library documents belonging to the project. It includ
 
 ## Edit the filter and columns
 
-Choose **Edit filter** and add a rule such as **Name starts with ITM-00000**. Choose **Save filter**. The badge changes to **Custom filter**; reopening the transmittal retains this working filter. **Reset** restores the administrator's starting filter.
+Choose **Edit filter** and add a rule such as **Name starts with ITM-00001**. Choose **Save filter**. The badge changes to **Custom filter**; reopening the transmittal retains this working filter. **Reset** restores the administrator's starting filter.
 
 ![Choose columns for your document list](../images/engineering-project/21-project-document-columns.jpg)
 
@@ -30,7 +30,7 @@ Use the **Columns…** button above the grid to open **Choose columns**. For exa
 
 ## Save the selected documents
 
-1. Check **ITM-00000.pdf** in the list.
+1. Check **ITM-00001.pdf** in the list.
 2. Choose **Add selected documents**.
 3. Open **Document Issue Lines** to review the saved **Document Issue Line**. The register refreshes after adding. Pending edits to existing lines are preserved; save or discard those before reopening to refresh the complete register.
 4. Close and reopen the transmittal: the line remains even if you reset or change the candidate filter.

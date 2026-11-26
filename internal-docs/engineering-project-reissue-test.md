@@ -1,5 +1,7 @@
 # Local drawing update and reissue test — 14 November 2026
 
+> **Numbering note (22 November 2026).** This report was written before the engineering sample was renumbered. The sample system now has the Library name **ITM-00001** (it was ITM-00000), and the reducing tee is now **ITM-00023** (it was ITM-00001). Item numbers below are kept as they were when the test ran. Current numbers: see `EngineeringSampleArticles.cs` in MatStream.Web.Manage.
+
 Workspace 108 / cwt3qp, Engineering Workflow Test. Local services only. Current account pvdmeer@pmsoftware.nl simulated both named recipients. Email invitations were disabled; review requests were disabled on the two new shares. No online deployment or real client/department delivery occurred.
 
 ## Final records

@@ -3,18 +3,18 @@
 Apply the client's comments to the drawing, upload a new version and issue separate packages to the client, Work Preparation and Purchasing. Keep the original approval package intact.
 
 !!! note "Local workflow test — 14 November 2026"
-    Tested in **Engineering Workflow Test** using the current test account for both recipients, with email invitations off. ITM-00000.pdf now contains tags **M-101** (motor, BOM position 14) and **P-101** (oil pump, position 2). This demonstration edits the PDF only; the Inventor model is unchanged. The drawing remains Work in Progress and the response is Ready for Check. Issuing a test package with purpose For Production does not release the assembly for manufacture.
+    Tested in **Engineering Workflow Test** using the current test account for both recipients, with email invitations off. ITM-00001.pdf now contains tags **M-101** (motor, BOM position 14) and **P-101** (oil pump, position 2). This demonstration edits the PDF only; the Inventor model is unchanged. The drawing remains Work in Progress and the response is Ready for Check. Issuing a test package with purpose For Production does not release the assembly for manufacture.
 
 ## 1. Update the drawing and preserve history
 
 1. Read the latest applicable [client response](engineering-transmittal-review.md) and returned PDF. Record your work in [Engineering Disposition](engineering-comment-resolution.md).
 2. In normal engineering work, update the Inventor drawing/model and export the revised PDF. For this local test, the supplied PDF was annotated with both equipment tags and a revision note; geometry, dimensions and materials were preserved.
-3. Select **ITM-00000.pdf** in Library. Use **Open details → Attached File → Browse…**, select the replacement PDF and **Save and Close**. Update the existing drawing record, keeping its earlier file in History.
+3. Select **ITM-00001.pdf** in Library. Use **Open details → Attached File → Browse…**, select the replacement PDF and **Save and Close**. Update the existing drawing record, keeping its earlier file in History.
 4. Set the intended revision through **Change Revision**, following the workspace's revision scheme. Check that the title block and MatStream metadata agree before selecting the drawing for a new package.
 
 ### Change the drawing revision from the project
 
-The project drawing revision action now works. In **Explorer**, expand **ITM-00000**, select **ITM-00000.pdf**, then choose **Actions → Change Revision**.
+The project drawing revision action now works. In **Explorer**, expand **ITM-00001**, select **ITM-00001.pdf**, then choose **Actions → Change Revision**.
 
 The dialog suggests the next value from the drawing's assigned revision scheme. For example, the local drawing's alphabetic scheme suggests **C** after **B**. Review the value, enter the intended revision if different, then **Apply**. **Saved** confirms the change. Close the dialog and inspect **History** and the current **Revision** property.
 
@@ -41,18 +41,18 @@ Use one Transmittal for each distribution. In this test the earlier draft record
 
 | Transmittal | Distribution channel | Purpose | Saved drawings |
 | --- | --- | --- | --- |
-| TR-2026-0002 — Client reissue | Client | For Production | ITM-00000.pdf B/v3 |
-| TR-2026-0003 — Work Preparation | Work Preparation | For Production | ITM-00000.pdf B/v3 and unchanged ITM-00006.pdf A/v1 |
+| TR-2026-0002 — Client reissue | Client | For Production | ITM-00001.pdf B/v3 |
+| TR-2026-0003 — Work Preparation | Work Preparation | For Production | ITM-00001.pdf B/v3 and unchanged ITM-00006.pdf A/v1 |
 
 1. Complete the subject, attention, issue date, recipient and response expectations. Use the real recipients for a live workflow; the local test used the same account to simulate both handoffs.
 2. Link the original **TR-2026-0001** under **Supersedes Transmittals**. The [comment resolution guide](engineering-comment-resolution.md#link-replacement-transmittals) explains these relationships.
 3. Open **Project Documents**, adjust its engineer-editable filter if needed, check the intended drawings and choose **Add selected documents**.
-4. Review **Document Issue Lines**. Both packages must use B/v3 for ITM-00000.pdf, with displayed versions pinned when selected. Include ITM-00006 only where required for the Work Preparation handoff.
+4. Review **Document Issue Lines**. Both packages must use B/v3 for ITM-00001.pdf, with displayed versions pinned when selected. Include ITM-00006 only where required for the Work Preparation handoff.
 
 !!! note "Project reference fixed in the subsequent workflow test"
     The early replacement packages left Project Number blank because copying its unique value blocked saving. New packages now use **Document Project**, a reusable project reference. Follow [Select the transmittal's project](engineering-transmittal-project-reference.md) for the administrator mapping and local test. Earlier issued PDFs remain unchanged; Project Number stays unique on the project.
 
-The Work Preparation package deliberately includes the unchanged ITM-00006 PDF. Its original title-block/metadata mismatch is not corrected by updating ITM-00000. Review it before a real production issue.
+The Work Preparation package deliberately includes the unchanged ITM-00006 PDF. Its original title-block/metadata mismatch is not corrected by updating ITM-00001. Review it before a real production issue.
 
 ![Selecting both drawings for Work Preparation](../images/engineering-project/61-work-preparation-document-selection.jpg)
 
@@ -112,10 +112,10 @@ The later local test on **15 November 2026** uses the [Distribution Channel cate
 
 ### Prepare one package per destination
 
-1. Confirm the updated drawing's revision and contents. In this test, ITM-00000.pdf remains **B/version 5**, with the motor and pump tags from the earlier update. No additional drawing revision was uploaded for this distribution test.
+1. Confirm the updated drawing's revision and contents. In this test, ITM-00001.pdf remains **B/version 5**, with the motor and pump tags from the earlier update. No additional drawing revision was uploaded for this distribution test.
 2. Create a new Transmittal under the project for each destination. Select **Document Project** and the appropriate **Distribution Channel Reference**: Client, Work Preparation or Purchasing. Teams maintain the channel records; the workspace administrator maintains their definitions and permissions.
 3. Complete the subject, issue purpose, issue date and response expectations appropriate to the handoff. Link earlier issues under **Supersedes Transmittals** where applicable.
-4. In **Project Documents**, adjust the filter, select the intended drawing and add it to **Document Issue Lines**. Check the captured revision/version. Include ITM-00006 or other documents only when that recipient needs them; this focused test sends ITM-00000 only.
+4. In **Project Documents**, adjust the filter, select the intended drawing and add it to **Document Issue Lines**. Check the captured revision/version. Include ITM-00006 or other documents only when that recipient needs them; this focused test sends ITM-00001 only.
 5. Save, move to **Ready to Issue**, and choose **Document Issue Lines → Transmittal → Generate transmittal PDF**. Wait for the completed attachment before closing. Check the channel's delivery block and drawing register, then change state to **Issued**.
 
 If issuing reports that the cover is stale, regenerate and check again. Do not bypass the consistency check. The Purchasing walkthrough encountered this message and successfully issued after regeneration.
@@ -126,7 +126,7 @@ If issuing reports that the cover is stale, regenerate and check again. Do not b
 | TR-2026-0010 — Work Preparation channel reissue | Work Preparation - Lube Oil Project | Issued; Sample Work Preparator notified |
 | TR-2026-0011 — Purchasing channel reissue | Purchasing - Lube Oil Project | Issued; Sample Buyer notified |
 
-All three packages retain **ITM-00000.pdf B/version 5**. Their generated PDFs use the saved administrator template mappings and each destination's contact/address details.
+All three packages retain **ITM-00001.pdf B/version 5**. Their generated PDFs use the saved administrator template mappings and each destination's contact/address details.
 
 ### Client: review recipients and create the portal link
 
@@ -134,7 +134,7 @@ Select the issued Client record in Explorer and choose **Actions → Share**. Th
 
 ![Client channel supplies the recipient and delivery details, with email invitations off](../images/engineering-project/103-client-channel-reissue-preview.jpg)
 
-Choose **Create link**, then open it as the intended recipient. The test portal displays the issued covering PDF and **ITM-00000.pdf, Rev. B, v5**. Later changes in Library do not advance this captured document.
+Choose **Create link**, then open it as the intended recipient. The test portal displays the issued covering PDF and **ITM-00001.pdf, Rev. B, v5**. Later changes in Library do not advance this captured document.
 
 ![Client reissue portal retains revision B/version 5](../images/engineering-project/104-client-channel-reissue-portal.jpg)
 
@@ -169,7 +169,7 @@ The local audit confirmed three distribution records, one Client portal share an
 - **System Settings → Document package portal:** configure shareable categories/states, visible fields, ceiling group and defaults. Existing shares retain their captured package.
 - **Automations:** configure resolution-check notification recipients and messages.
 
-Revision values and suggestions are not hard-coded for Drawing, ITM-00000 or this project. Administrators can create/copy and edit schemes under **Configuration → Revision Schemes**, including primary/secondary/tertiary sequences and delimiters. Open a workspace sequence to maintain its ordered values. System schemes can be copied to make a workspace-owned scheme.
+Revision values and suggestions are not hard-coded for Drawing, ITM-00001 or this project. Administrators can create/copy and edit schemes under **Configuration → Revision Schemes**, including primary/secondary/tertiary sequences and delimiters. Open a workspace sequence to maintain its ordered values. System schemes can be copied to make a workspace-owned scheme.
 
 ![Workspace administrator revision scheme editor](../images/engineering-project/76-admin-revision-scheme-settings.jpg)
 

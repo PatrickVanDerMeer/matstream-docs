@@ -1,6 +1,6 @@
 # Engineering — Share the issued transmittal
 
-Share **TR-2026-0001** with the client so they can download the transmittal PDF and **ITM-00000.pdf** at its selected revision. The portal uses a fixed issued package: later Library changes or a later transmittal issue do not replace the files behind this link.
+Share **TR-2026-0001** with the client so they can download the transmittal PDF and **ITM-00001.pdf** at its selected revision. The portal uses a fixed issued package: later Library changes or a later transmittal issue do not replace the files behind this link.
 
 !!! note "Local workflow test"
     Tested locally on 14 November 2026 in Engineering Workflow Test. TR-2026-0001 version 11 was shared only with the current test account, with email invitations disabled. Client review responses are tested in the next step.
@@ -39,7 +39,7 @@ The portal shows the shared Transmittal, its PDF and the selected drawing list. 
 
 ![Client portal showing the issued Transmittal and pinned drawing](../images/engineering-project/40-transmittal-active-client-link.jpg)
 
-For example, this issue contains **ITM-00000.pdf revision A, version 1**. Engineering later creates revision B in the Library. The existing client link continues to show and download revision A. It does not open the Library or expose unrelated project documents.
+For example, this issue contains **ITM-00001.pdf revision A, version 1**. Engineering later creates revision B in the Library. The existing client link continues to show and download revision A. It does not open the Library or expose unrelated project documents.
 
 ![Details of the pinned drawing, with read-only download access](../images/engineering-project/36-transmittal-pinned-drawing.jpg)
 

@@ -2,6 +2,8 @@
 
 ## November 2026
 
+- **Workspace API keys and Connect:** keys are tied directly to their workspace, with no Bound User or publishing opt-in toggle. Connect has separate **User login** and **API key login** tabs; the key tab needs only Client ID and secret. Connection setup returns workspace routing without a user session. Each publication supplies its executing user and uses that person's normal permissions, including on Free workspaces. Remembered keys survive logout; **Forget saved API key** removes them explicitly. Revoked keys stay visible with a wastebin action and permanent-delete confirmation. See [API keys](../admin/api-keys.md) and [MatStreamConnect](../integrations/matstream-connect.md#setup-window).
+
 - **Inventory:** the fixed Inventory sidebar item is now the home for Warehouse folders, racks, storage locations and existing stock actions, separate from Explorer. Existing stock records and permissions are preserved. See [Inventory](../features/inventory.md).
 
 - **Spare parts:** Engineering setup adds configurable spare requirement occurrences and named

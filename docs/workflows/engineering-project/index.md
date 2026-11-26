@@ -27,7 +27,7 @@ Start with a customer quotation and finish with manufactured, tested and documen
 | Finished-goods receipt | [Scripted full-output receipt, original revision, stock unit and duplicate protection](../engineering-production-receipt.md) tested natively and through positive browser receipts for both assemblies, with screenshots | Separate Warehouse-user rehearsal |
 | Final handover | [As-built sections, issued package, portal acknowledgement and scripted handover journal](../engineering-as-built-handover.md) tested locally with screenshots | Real dossier/physical delivery, separate-role rehearsal and project closure |
 
-The fresh 19 November rehearsal connected the software features on PRJ-2026.0001 in workspace `iodum1`. Both production orders reached Completed, their five inspection records reached Accepted, all purchased component quantities and the header were consumed, and one finished ITM-00000 was received at 01-A. The wrong-fitting replacement was collected and its non-conformance closed. Final handover was recorded against the exact issued dossier version and acknowledged client share. All movements, corrections and earlier document versions remain in history.
+The fresh 19 November rehearsal connected the software features on PRJ-2026.0001 in workspace `iodum1`. Both production orders reached Completed, their five inspection records reached Accepted, all purchased component quantities and the header were consumed, and one finished ITM-00001 was received at 01-A. The wrong-fitting replacement was collected and its non-conformance closed. Final handover was recorded against the exact issued dossier version and acknowledged client share. All movements, corrections and earlier document versions remain in history.
 
 The earlier full-BOM rehearsal temporarily reversed/restored synthetic opening balances to prepare stock-covered requirements. That workaround is superseded by the configurable [full-demand MR release](../engineering-material-requirement-dates.md): new Engineering setups record the complete BOM demand, reserve compatible free stock and purchase only shortages. Existing workspaces opt in through the automation's Parameters without rewriting historical requirements. [Pinned opening-stock identification](../engineering-production-readiness.md#opening-stock-and-pinned-item-versions) must match the revision being used.
 
@@ -43,11 +43,14 @@ The two supplied drawings are revision A and represent one system with a manufac
 
 | Item | Role | Quantity |
 |---|---|---|
-| ITM-00000 | Lube Oil System Piping; top-level assembly | 1 pc |
+| ITM-00001 | Lube Oil System Assembly; top-level assembly | 1 pc |
 | ITM-00006 | Lube Oil Header; system BOM position 1 | 1 pc |
 | ITM-00012 | Oil Pump with Filterset, 4kW; long-lead purchase, position 2 | 1 pc |
 | ITM-00021 | Electric Motor 3Ph, 4kW 4Pole 50Hz; long-lead purchase, position 14 | 1 pc |
 | ITM-00017 | Oil Cooler; purchased component, position 3 | 1 pc |
+
+!!! note "Older workspaces"
+    Before the sample was renumbered, the system was **ITM-00000** and the reducing tee was **ITM-00001**. Rerunning sample setup renames them: the system becomes **ITM-00001** and the tee becomes **ITM-00023**. Some screenshots may still show the earlier numbers.
 
 The existing Inventor guide below supplies the CAD authoring and publishing part of this larger workflow. New issue labels must follow the configured revision scheme.
 
@@ -73,7 +76,7 @@ Assign named people and backups. A department is not automatically a subscriptio
 - Authorise early long-lead procurement explicitly before client approval; preliminary drawings never authorise fabrication.
 - Delivery, document submission, Quality acceptance, technical completion, payment eligibility and actual payment remain separately visible.
 - Notifications prompt action. Current approved records determine whether work may proceed.
-- Do not create duplicate demand for ITM-00006 when it already belongs beneath ITM-00000.
+- Do not create duplicate demand for ITM-00006 when it already belongs beneath ITM-00001.
 
 ## Preparation and sample-data checks
 
@@ -92,7 +95,7 @@ Use one enabled RVD occurrence category for all requirement types. See the [RVD 
 | ITM-00012 pump/filter set | General Arrangement Drawing; Technical Datasheet; Installation, Operation and Maintenance Manual; Factory Acceptance Test Report; Declaration of Conformity; Recommended Spare Parts List |
 | ITM-00021 motor | Technical Datasheet; Installation, Operation and Maintenance Manual; Factory Acceptance Test Report; Declaration of Conformity |
 | ITM-00006 header | Material Certificates; Inspection and Test Plan; Pressure Test Certificate |
-| ITM-00000 system | General Arrangement Drawing; Inspection and Test Plan; Pressure Test Certificate |
+| ITM-00001 system | General Arrangement Drawing; Inspection and Test Plan; Pressure Test Certificate |
 
 These assignments exist in `PipingEngineeringPart.cs`; `EngineeringSampleArticles.cs` maps the original asset numbers to the ITM stock numbers. This verifies the seed implementation, not an installed database. Inspect the actual item version and materialised PO-line requirements before ordering. Reusable Library RVD definitions are file-less placeholders; supplier files belong to occurrence requirements. Quality must confirm project-specific adequacy and approve any waiver explicitly.
 
@@ -101,7 +104,7 @@ These assignments exist in `PipingEngineeringPart.cs`; `EngineeringSampleArticle
 ### 1. Sales — quotation
 
 1. Select/create Client, contact and Opportunity.
-2. Create a Quotation for one ITM-00000 system including the header. Record scope, exclusions, quantity, price, currency, validity, delivery target and customer payment terms.
+2. Create a Quotation for one ITM-00001 system including the header. Record scope, exclusions, quantity, price, currency, validity, delivery target and customer payment terms.
 3. Attach preliminary technical information and unresolved assumptions, including customer tags.
 4. Review and issue the quotation, preserving the exact offered version.
 5. Record acceptance with customer order/written evidence.
@@ -119,9 +122,9 @@ These assignments exist in `PipingEngineeringPart.cs`; `EngineeringSampleArticle
 
 ### 3. Engineering — add the assembly and project BOM
 
-Follow the illustrated [Add the assembly walkthrough](../engineering-add-assembly.md). The local test added ITM-00000 and inspected the system/header BOM. The Base-category issue was fixed with an administrator-editable, seeded rule for Assembly, Weld Assembly, Item and Part inserted directly under Project. Unit defaults are also administrator-editable and seeded: assigned Stock Unit first, fallback pc, engineer review and unit required. The original occurrence now shows 1 pc, and a fresh reviewed insertion passed. Project BOM materialisation and definition pinning have since been tested during [production/procurement release](../engineering-production-release.md). The follow-up sets the project Required Date and verifies MR creation. [Milestone-based planning](../engineering-milestone-planning.md) now connects the motor and pump to the assembly-start date, with an administrator-configurable fixed-date default and task/milestone picker. The [Material Requirement dates step](../engineering-material-requirement-dates.md) now copies calculated Need By into When Required using an administrator-configurable script mapping, with motor/pump creation and retry checks.
+Follow the illustrated [Add the assembly walkthrough](../engineering-add-assembly.md). The local test added ITM-00001 and inspected the system/header BOM. The Base-category issue was fixed with an administrator-editable, seeded rule for Assembly, Weld Assembly, Item and Part inserted directly under Project. Unit defaults are also administrator-editable and seeded: assigned Stock Unit first, fallback pc, engineer review and unit required. The original occurrence now shows 1 pc, and a fresh reviewed insertion passed. Project BOM materialisation and definition pinning have since been tested during [production/procurement release](../engineering-production-release.md). The follow-up sets the project Required Date and verifies MR creation. [Milestone-based planning](../engineering-milestone-planning.md) now connects the motor and pump to the assembly-start date, with an administrator-configurable fixed-date default and task/milestone picker. The [Material Requirement dates step](../engineering-material-requirement-dates.md) now copies calculated Need By into When Required using an administrator-configurable script mapping, with motor/pump creation and retry checks.
 
-1. Add a project occurrence linked to ITM-00000, quantity 1 pc.
+1. Add a project occurrence linked to ITM-00001, quantity 1 pc.
 2. Verify the header and purchased children, positions, quantities, units and definition versions.
 3. Confirm how project child occurrences are materialised. Generate demand from project occurrences, not reusable Library definitions.
 4. Review make/buy: manufacture the header; procure equipment and other materials through approved sources.
@@ -134,7 +137,7 @@ Follow the illustrated [Add the assembly walkthrough](../engineering-add-assembl
 **Agreed target workflow:** the engineer creates a Transmittal with properties and expected response (For Approval, For Information, For Quotation, etc.). Its Project Documents tab shows a project-scoped list with an engineer-editable filter, checkboxes and Choose columns. Add selected documents as persistent issue lines, generate and attach the PDF from the configured transmittal template, then review/issue and pin the package. Share the PDF and issued files through the portal with named clients, departments or third parties. Returned commented PDFs are separate response evidence linked to the transmittal/line, never replacements of the originals. The engineer edits the working filter and chooses columns while preparing the package. Administrator UI controls starting defaults, permissions, default columns, purposes/descriptions, response rules, templates, generation actions and permissions. Selection, PDF generation, fixed portal sharing and client responses are now implemented and tested locally; follow the step guides. Revision handling and materialise/pin release have since been tested locally; actual Vault review/release and production handover remain separate.
 
 1. Create a Transmittal with client recipient, **For Approval**, owner, issue date, response due date, distribution channel and reference.
-2. Add a Document Issue Line resolving the controlled document/version containing ITM-00000.pdf. A loose filename is insufficient.
+2. Add a Document Issue Line resolving the controlled document/version containing ITM-00001.pdf. A loose filename is insufficient.
 3. Generate the PDF, then review and issue through **Ready to Issue → Issued**; consistency checks and version pinning apply.
 4. Share the package using Share/Manage Access and the recipient portal. Test as the client: issued drawing accessible, internal pricing, other projects and unissued revisions inaccessible.
 5. Distribute the invitation through the agreed process and track response.
@@ -144,7 +147,7 @@ Follow the illustrated [Add the assembly walkthrough](../engineering-add-assembl
 
 ### 5. Document Control / Work Preparation — preliminary internal transmittal
 
-1. Create a separate package containing ITM-00000 and ITM-00006 controlled drawings.
+1. Create a separate package containing ITM-00001 and ITM-00006 controlled drawings.
 2. Use **For Work Preparation**, explicitly permitting planning/authorised long-lead purchasing only.
 3. Issue, verify pinned versions and assign a Work Preparation review task.
 4. Review manufacturability, interfaces, quantities, lead times, RVDs and preliminary work instructions.
@@ -243,7 +246,7 @@ Example only: EUR 10,000 net gives EUR 3,000 / EUR 5,000 / EUR 2,000; these are 
 
 ### 14. Engineering / Work Preparation — prepare manufacture
 
-1. Confirm the workshop and purchasing teams are using the intended distributed revision of ITM-00000 and ITM-00006.
+1. Confirm the workshop and purchasing teams are using the intended distributed revision of ITM-00001 and ITM-00006.
 2. Follow [Release project assemblies](../engineering-production-release.md): use the administrator-configured transition to materialize an inherited project BOM position if needed and pin its engineering definition version before production/procurement automation. Existing copies are reused. These handoff states do not repeat Vault technical approval.
 3. Finalise work instructions, inspection/test plans and welding instructions where applicable.
 4. Complete material requirements and manufacturing tasks against the schedule. Material availability remains a separate gate.
@@ -310,7 +313,7 @@ Follow [As-built documentation package and final client handover](../engineering
 These closing activities extend the supplied outline to reach a finished product:
 
 1. Manufacture ITM-00006 to the released package; record certificates, weld traceability, inspection and tests. Follow the [production completion and inspection records](../engineering-production-completion.md) walkthrough for each production order.
-2. Assemble ITM-00000 with accepted equipment/header; capture installed tags/serials and deviations.
+2. Assemble ITM-00001 with accepted equipment/header; capture installed tags/serials and deviations.
 3. Execute the approved inspection/test plan and resolve NCRs/punch items. Use approved engineering test parameters, not unreviewed sample defaults.
 4. Record as-built changes and issue controlled documents where required.
 5. Compile drawings, BOM, supplier evidence, manufacturing/test records and manuals/certificates for handover.
@@ -395,7 +398,7 @@ Repository sources, relative to the repository root:
 - `MatStream.Web.Manage/Features/Setup/Templates/Parts/RequiredVendorDocumentsPart.cs`: reusable requirements and occurrence assignment model.
 - `MatStream.API/MatStream.Application/Services/Tenant/SubscriptionEventConsumer.cs`: lifecycle, version and revision event handling.
 - `MatStream.Web.Manage/Features/Setup/Templates/Parts/CommercialTermsPart.cs`: existing Payment Terms field/options.
-- `MatStream.Web.Manage/wwwroot/SetupSeedFiles/Piping/ITM-00000.pdf` and `ITM-00006.pdf`: visually reviewed source drawings.
+- `MatStream.Web.Manage/wwwroot/SetupSeedFiles/Piping/ITM-00000.pdf` (the file keeps the former system number) and `ITM-00006.pdf`: visually reviewed source drawings.
 
 Related: [Quotations](../../features/opportunities-quotations.md), [Document Control](../../solutions/document-control.md), [Procurement](../../features/procurement.md), [Supplier portal](../supplier-portal.md), [Subscriptions](../../features/subscriptions.md), [Automation support](../../admin/automations-admin.md), [Planning](../../features/planning.md), [Quality](../../solutions/quality-management.md).
 

@@ -6,7 +6,7 @@ MatStreamConnect is a small Windows desktop app that bridges local tools — Aut
 
 ## Installation
 
-MatStreamConnect is a portable Windows x64 application. [Download, extract and run it](inventor-downloads.md) from a writable folder such as `%LOCALAPPDATA%\MatStream\MatStreamConnect`. No installer, administrator rights, or separate .NET installation is required.
+MatStreamConnect is a portable Windows x64 application. [Download, extract and run it](inventor-downloads.md) from a writable folder such as `%LOCALAPPDATA%\Programs\MatStream Connect`. No installer, administrator rights, or separate .NET installation is required.
 
 Workspace administrators can change **MatStream Connect download URL** under **Configuration → System Settings → Workspace Defaults**. The browser's **Connect required** dialog reads that setting whenever Connect is unavailable. The default points to the public portable ZIP; an organization may supply its own HTTPS ZIP or setup page. Leave the field blank to hide the download button. Changes and intentionally blank values survive setup and migration reruns.
 
@@ -16,14 +16,28 @@ On launch Connect registers the `matstream://` URI scheme and `HKCU\Software\Mat
 
 ## Setup window
 
-The first start — or **File → Login…** later — opens the setup window:
+The first start — or **File → Login…** later — opens a shared **Workspace** field and two tabs, in this order:
 
-| Field | What to enter |
-|---|---|
-| **Workspace** | The workspace **slug** (e.g. `cho66k`), or simply **paste the workspace address from your browser** (`https://app.matstream.com/w/cho66k/…`). A line under the field shows where Connect will sign in and which workspace it resolved. |
-| **Email / Password** | Your MatStream account. |
-| **Continue with Microsoft / Google** | Sign in without a password. Connect opens your browser on the provider's sign-in page; once you approve, the browser shows "Signed in" and Connect continues on its own. Requires the **Workspace** field, since that tells Connect which server to sign in at. |
-| **Remember me** | On: Connect stays signed in across restarts and keeps the credentials for the day the session finally expires. Off: session tokens remain in memory only; the next start requires sign-in. Workspace history and application preferences are still saved. With Microsoft/Google there is no password to keep — when the session finally expires, click the provider button again. |
+| Tab | Fields | Use |
+|---|---|---|
+| **User login** | Email and Password, or **Continue with Microsoft / Google** | Interactive Inventor publishing and browser file opening, check-out and check-in as yourself. Social sign-in opens the browser and returns to Connect. |
+| **API key login** | **Client ID** and **Client secret** | A trusted integration such as Vault Job Processor. No integration-account or executing-user email is entered here. Each publish request supplies its own executing user. |
+
+Paste the workspace address from your browser, such as `https://app.matstream.com/w/abc123`. A line below the field shows the resolved Core server and workspace. The saved login mode selects the initial tab; switching tabs does not log in or change saved credentials.
+
+**Remember me** applies to the selected login method. With it checked, Connect remembers the connection across restarts. API-key credentials are protected for the current Windows user using Windows DPAPI. With it unchecked, credentials remain in memory and the next start needs login. Social sign-in remembers tokens rather than a password.
+
+### API-key connection and publishing
+
+Create a key in [Manage → Workspaces → API Keys](../admin/api-keys.md), copy its one-time secret, and enter the Client ID and secret on **API key login**. Connect verifies the key and returns only its workspace routing; it receives no user session or bearer token at this stage. The status bar reports an **API key connection**, not an integration user's email.
+
+For a Vault job, the releasing person's Autodesk email travels with the job. Connect exchanges the key plus that executing email for a workspace-scoped token and MatStream checks that person's active account, Editor membership and normal publishing permissions. Free-plan Editors are supported. Missing or unauthorized executing users stop publishing; neither the key creator nor Job Processor's Vault account is used as a fallback.
+
+The key belongs directly to the workspace. Manage has no **Bound User** field or **Publish as releasing user** toggle. Changing workspaces requires a key for the intended workspace. Use **User login** for interactive file check-out/check-in, which needs a normal user session.
+
+**Log out** ends the session but retains a remembered API key. **Forget saved API key**, on the API-key tab, removes it explicitly. Switching successfully to User login also removes the shared saved key. Revoked or rejected key credentials are removed; temporary outages retain them for retry. If the secret is lost, create and configure a replacement before revoking the old key.
+
+### Workspace addresses
 
 Recently used workspaces are offered in the dropdown (up to ten entries). Click the × beside an entry to remove it from history; this does not revoke workspace access or change the active connection. Developers connecting to a local environment paste the local web-app or API address the same way (`https://localhost:7053/w/<slug>`); Connect maps it to the matching Core API.
 
@@ -41,11 +55,12 @@ Connection settings are stored next to the executable in `MatStreamConnect.json`
 | `WorkspaceSlug` / `WorkspaceId` / `WorkspaceName` | The workspace, resolved at login |
 | `TenantApiBaseUrl` | The Tenant API for that workspace, filled in by the resolve call |
 | `WorkspaceEntry` / `WorkspaceHistory` | What was typed, and the recent list |
+| `AuthenticationMode` | The saved User or API key login mode; selected through the login tabs |
 | `RememberMe`, `DebugMode`, `WindowVisible` | Session persistence, diagnostic logging, and whether the main window is restored as visible |
 | `InventorThumbnailPropertyDefId` | Optional positive property definition ID; null/empty disables Inventor thumbnail upload |
 | `InventorThumbnailTarget` | `LinkedDefinition` (default) or `Document`; see Application settings below |
 
-An empty or unreadable file is treated as "not configured" and opens the setup window.
+An empty or unreadable file is treated as "not configured" and opens the setup window. API-key secrets are not stored in this JSON file; they are encrypted under `%APPDATA%\MatStream\MatStreamConnect`.
 
 ---
 
@@ -61,9 +76,17 @@ The tray menu also lists files currently checked out through Connect, with **Che
 
 - **File → Login…** or tray **Change workspace…** opens connection setup. Use it to choose the workspace before publishing or opening files.
 - **File → Logout** or tray **Log out** clears the active session and saved tokens after confirmation. It does not clear the separately remembered password credential; do not describe logout as deleting all saved sign-in data.
-- The main status bar shows connection state, workspace, and email. The tray icon and tooltip reflect authentication state.
+- The main status bar shows connection state and workspace. User login shows your email; API-key mode shows **API key connection**. The tray icon uses the MatStream M with a green connected or red disconnected status dot. Windows may place the icon under its hidden-icons arrow.
 - Tray **Start at login** controls the same startup registration as **Open on Windows logon**.
 - Tray **Settings…** and **Settings → Application settings…** open the application settings dialog described below.
+
+## Desktop and Job Processor installation
+
+Use one stable Release installation, such as `%LOCALAPPDATA%\Programs\MatStream Connect\MatStreamConnect.exe`, for Windows startup, iLogic discovery and Job Processor. Keep the supporting `Assets` folder with the executable. Launch it once after moving or updating the installation so its per-user registrations point to that location.
+
+Desktop connection settings live beside the executable. Job Processor can use a separate Connect settings file referenced from its publishing settings, while both use the same executable and the current Windows user's encrypted key storage. **Forget saved API key** therefore also removes that Windows user's worker credentials. A worker running under another Windows account must configure its own protected credentials.
+
+The Job Processor path runs headlessly: it uses the job's captured executing email and never opens login or borrows an interactive user session. Deploy the updated Connect and matching Core/tenant APIs together; an older build may not show the API-key tab.
 
 ## Application settings and Inventor thumbnails
 
@@ -77,9 +100,29 @@ Connection setup and application settings are separate dialogs. In **Settings �
 | Thumbnail target: Unambiguously linked entity (recommended) | Stored as `LinkedDefinition`. The API requires exactly one linked entity with the configured property. Zero eligible links or multiple eligible links return a conflict; Connect never guesses a target. A successful changed thumbnail uses the linked entity's versioning behavior. |
 | Thumbnail target: Checked-in Document | Stored as `Document`. Write the thumbnail onto the Document version returned by check-in, without creating a second Document version for the thumbnail. |
 
-Thumbnail extraction runs after successful check-in of an Inventor `.ipt` or `.iam` file, when check-in returns a valid entity version. It reads the embedded Inventor thumbnail and uploads PNG through the thumbnail API. This is separate from `--publish-model` and from PDF/BOM publishing; those commands do not trigger thumbnail extraction.
+These application settings control thumbnail extraction after successful check-in of an Inventor `.ipt` or `.iam` file, when check-in returns a valid entity version. It reads the embedded Inventor thumbnail and uploads PNG through the thumbnail API. This check-in path is separate from the shared model-publishing rule described below and the legacy `--publish-model` GLB command.
 
 The server enforces entity update access and property/lifecycle rules. The logged outcome can be written, unchanged, or skipped by rules. Extraction errors, ambiguous links, and permission failures are logged under `Thumbnail`; they do not roll back check-in or suppress GLB generation. See [Thumbnail properties](../admin/properties.md#thumbnail-properties) for property configuration.
+
+## Latest previews from model publishing
+
+The shared `MatStream_PublishModel.iLogicVb` rule exports model metadata, the saved thumbnail and a GLB. The same rule works in desktop Inventor and Vault Job Processor's Inventor Server. It does not read the assembly BOM or save changes to the CAD sources. Drawings continue to supply their PDF and parts list separately.
+
+Standalone export tests have passed on the installed Inventor Server **2025.5** and **2027.2** engines, without using Vault or Job Processor. The tests cover part and assembly GLBs, the saved thumbnail and empty-identity skipping, and verify that source files remain unchanged.
+
+In **Configuration → Import Definitions → Inventor Model Item → Main Item (Metadata)**, use **Inventor model previews** to configure:
+
+- **Replace latest thumbnail**: upload the exported PNG to the current item's Thumbnail property.
+- **Thumbnail property**: choose the target property, or use the category's single assigned Thumbnail property. Assign it to each target model category through Categories → Properties. Ambiguous or invalid assignments cause a publishing error.
+- **Replace latest GLB for the 3D viewer**: replace the current item's Viewer3D asset.
+
+Both replacement options default to enabled and can be changed independently. Setup assigns the bootstrap Thumbnail property to its model categories without replacing administrator customizations. The controls govern uploads when a rule supplies preview files; disabling an upload does not alter the rule's export code.
+
+Preview uploads create no additional item version or revision. A later publish replaces the current previews; this workflow does not maintain a separate preview history or purge previously stored files. Existing PDF and BOM preservation behavior is unchanged.
+
+Inventor Server may reject `Document.Thumbnail`. The shared rule then reads the saved PNG preview from a temporary, read-only source copy using Windows structured storage. A model without a readable saved preview reports a thumbnail warning and can still publish metadata and GLB. GLB export failures fail the job rather than report a successful preview upload. Models with both Part Number and Stock Number empty are skipped before either export.
+
+API key publishing still requires the executing user's email and permissions. Validation-only runs export and validate the preview artifacts but do not upload them.
 
 ## Workspace selection and session restoration
 
@@ -111,6 +154,10 @@ Connect accepts commands on its command line. A running instance receives them (
 | `--setup` | Open setup when launching a fresh instance; use the UI when Connect is already running | — |
 | `matstream://open?storedFileId=…` | Handled from the browser's *Open* link: download, check out and open a file natively | [Files & documents](../entities/files.md) |
 
+### Executing user for API-key commands
+
+For key-based command-line publishing, provide `--executing-user-email "engineer@example.com"`. Vault jobs supply the captured release identity automatically. The value is not read from an editable drawing Author field and is not entered in the connection dialog. A missing identity fails before tenant access. In User login mode, publishing uses the signed-in user; an explicitly supplied identity must match that user.
+
 ### File URI parameters
 
 ```text
@@ -140,7 +187,7 @@ Dim connectPath As String = FindMatStreamConnectExe()
 If String.IsNullOrWhiteSpace(connectPath) Then Return
 
 Dim args As String = "--publish-drawing" &
-                     " --profile ""Inventor Main Item""" &
+                     " --profile ""Inventor Model Item""" &
                      " --metadata """ & metaPath & """" &
                      " --file """ & pdfPath & """"
 Shell("""" & connectPath & """ " & args)
@@ -202,7 +249,7 @@ Open the main window — the **Activity** tab shows the command and its outcome.
 
 ## Browser connection detection
 
-Connect exposes a local status service on `http://127.0.0.1:38610/` and, where supported, IPv6 loopback `::1` on the same port. The browser uses it to detect Connect and its active connection. The JSON response contains `app`, `loggedIn`, `userEmail`, `workspaceSlug`, `workspaceId`, and `workspaceName`. A status request also attempts to refresh an expired access token.
+Connect exposes a local status service on `http://127.0.0.1:38610/` and, where supported, IPv6 loopback `::1` on the same port. The browser uses it to detect Connect and its active connection. The JSON response contains `app`, `loggedIn`, `userEmail`, `workspaceSlug`, `workspaceId`, and `workspaceName`. In User login mode, a status request also attempts to refresh an expired access token. In API-key mode, `loggedIn` indicates a configured key connection; `userEmail` is empty and there is no general bearer session. It does not prove that any particular user may publish.
 
 This endpoint reports status; it does not publish or check files in. It starts in the normal application startup path; a fresh launch directly with a publish command does not start this service in the current implementation. If the browser cannot detect an otherwise running Connect, inspect the log for a port-binding error and try a normal restart. A successful status response does not prove that a specific checkout or publish succeeded.
 

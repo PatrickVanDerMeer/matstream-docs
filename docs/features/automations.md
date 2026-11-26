@@ -205,6 +205,10 @@ These routes require `automation.manage`. Use the numeric workspace ID and the r
 - [Configuration overview](../admin/configuration/index.md) — all configuration areas
 - [Properties](../entities/properties.md) — calculated properties handle simple arithmetic without a script
 
+## Create a material requirement from a script
+
+`matstream.actions.createMaterialRequirement(categoryId, datePropertyId)` uses the automation's editable Parameters. `DemandMode: "Full"` records full BOM demand; `ReserveAvailableStock: true` reserves compatible available stock atomically with creation. Purchasing then covers only shortages. Missing parameters retain `Shortage`/`false` for existing workspaces. Full mode preserves demand on retries and requires explicit review if it differs from the source. See [MR configuration, stock identification and retry rules](../workflows/engineering-material-requirement-dates.md).
+
 ## Workflow evidence storage
 
 Existing Engineering workflows store their records through MatStream's ordinary entities/properties, links, stock ledger and shared scheduler checkpoints. This storage replacement does not introduce another action engine or change the existing Sales Order and Inventory workflows. See [workflow record storage](../admin/automations-admin.md#workflow-record-storage) for administrator mappings.

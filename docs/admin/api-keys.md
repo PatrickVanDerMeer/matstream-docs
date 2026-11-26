@@ -1,90 +1,57 @@
 # API keys
 
-API keys allow external systems — such as the Autodesk Vault sync
-plugin, a webshop integration, or an ERP connector — to access
-MatStream using integration credentials bound to a user email address.
-The associated user must have the required workspace access and permissions.
+A workspace API key lets a trusted integration connect using a **client ID** and **client secret**. The key belongs directly to the workspace where it is created. It cannot be used for another workspace.
 
----
+Each data operation acts as an explicit **executing user**. MatStream checks that person's account, workspace membership and permissions. The key does not add the creator's or administrator's permissions to that user.
 
-## When to use API keys
+## Create a key
 
-Use an API key when an external system or automated process needs to
-read from or write to MatStream. Common use cases:
+Workspace owners and administrators can create and manage keys:
 
-- **Autodesk Vault sync** — the Vault plugin uses an API key to
-  authenticate with MatStream and sync part data
-- **ERP integrations** — an ERP system reads released BOM data from
-  MatStream via the API
-- **External scripts** — an integration script that creates or updates entities
-  automatically
+1. Open **MatStream Manage → Workspaces → API Keys** for the intended workspace.
+2. Click **+ New API Key**.
+3. Enter a descriptive **Name**, such as *Vault publishing*.
+4. Optionally set **Expires**.
+5. Click **Create** and copy the **Client ID** and **Client secret** into your password manager or integration's protected credential storage.
 
-API keys are workspace-scoped — each key belongs to a specific
-workspace for management. Use the intended workspace and a user with the
-appropriate permissions when configuring an integration.
+There is no **Bound User** field and no **Publish as releasing user** toggle. Supplying an executing user is always required for publishing and workspace-data access. The key's creator is recorded separately for auditing.
 
----
+!!! warning "The secret is shown only once"
+    MatStream stores a hash of the secret and cannot display or recover it later. The Client ID remains visible in the list. If the secret is lost, create a replacement, update and verify your connections, then revoke the old key. Keep secrets out of source control and shared screenshots.
 
-## Creating an API key
+## Connect from MatStreamConnect
 
-To create an API key:
+Open Connect's **API key login** tab, enter the workspace address, **Client ID** and **Client secret**, and select **Remember me** if the connection must survive a restart. No email is entered on this tab.
 
-1. Open **MatStream Manage → Workspaces**, select the workspace, then open its **API Keys** tab
-2. Click **New API key**
-3. Enter a descriptive name for the key — for example, *Vault sync plugin*
-   or *ERP integration*
-4. Enter the user email address to bind to the key
-5. Optionally set an expiry date
-6. Click **Save**
+Connect checks the key and its workspace routing without creating a user session or obtaining a bearer token. When a Vault job publishes, it sends the Autodesk email captured with that job as the executing user. That email must identify an active, verified MatStream account with an active Editor membership and the permissions required for the operation. Free-plan Editors are supported; a paid subscription is not an extra publishing requirement.
 
-Creation returns a **client ID** and **client secret**. Copy the secret
-immediately; it is only returned at creation. Your integration also needs
-the bound user email to request an access token.
+Use **User login** for interactive file opening, check-out and check-in. See [MatStreamConnect](../integrations/matstream-connect.md#setup-window) for both tabs and saved-credential behavior.
 
-!!! warning "Copy the key immediately"
-    An API key is shown only once when created. Copy it immediately
-    and store it securely — for example in a password manager or
-    secrets vault. If you lose an API key, you must revoke it and
-    create a new one.
+Treat a key as a trusted integration credential: its holder can request operations as eligible users in its workspace. Capture the real initiating user in your integration; do not substitute an editable drawing author or the Job Processor's Vault login.
 
-    Never store API keys in source code or configuration files that
-    are committed to version control.
+## Manage keys
 
----
+The list keeps both active and revoked keys visible. Drag the column-header boundaries to resize columns.
 
-## Revoking an API key
+| Key state | Action | Result |
+|---|---|---|
+| Enabled | **Revoke** | Disables the key. It cannot establish a connection or obtain another token. Workspace requests also revalidate key status, so an earlier token does not preserve access after revocation. |
+| Revoked | **Wastebin icon** | Opens a confirmation to **Delete permanently**. Only a revoked key in this workspace can be deleted. Its key record is removed; existing request logs are not deleted. |
 
-To revoke an API key:
+Deletion is optional and cannot be undone. Keeping a revoked record preserves its management history without allowing it to authenticate.
 
-1. Open **MatStream Manage → Workspaces**, select the workspace, then open its **API Keys** tab
-2. Find the key you want to revoke
-3. Click **Revoke**
+## Rotate a key
 
-Revoking a key prevents it from being used to request new access tokens.
-Previously issued access tokens can remain usable until they expire.
-Update integrations with replacement credentials before revoking an old key.
+1. Create a replacement in the same workspace.
+2. Update Connect or the integration with its new Client ID and secret.
+3. Verify the connection and an authorized operation.
+4. Revoke the old key. Delete its revoked record later if your administrator wants to.
 
----
+Existing keys retain their credentials, workspace, enabled status and expiry when the workspace-key feature is installed. They no longer depend on a bound account or the old publishing toggle.
 
-## Rotating an API key
+## Related
 
-API keys do not rotate automatically. To rotate a key:
-
-1. Create a new API key with the same name and settings
-2. Update the external system with the new key
-3. Verify the external system is working correctly with the new key
-4. Revoke the old key
-
-Rotate keys regularly — especially if you suspect a key may have
-been exposed.
-
----
-
-## Next steps
-
-- [API authentication](../dev/authentication.md) — exchange credentials for an access token
-- [First API request](../dev/first-request.md) — connect using PowerShell
-
-- [Users & groups](users-groups.md) — manage user access and permissions
-- [Syncing with Vault](../vault-integration/sync.md) — configure the
-  Autodesk Vault integration using an API key
+- [API authentication](../dev/authentication.md) — connection validation and per-user access tokens.
+- [First API request](../dev/first-request.md) — a read-only PowerShell example.
+- [Users and groups](users-groups.md) — workspace access and permissions.
+- [MatStreamConnect](../integrations/matstream-connect.md) — desktop and Job Processor configuration.

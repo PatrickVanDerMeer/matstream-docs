@@ -8,7 +8,7 @@ Use the saved Transmittal and its Document Issue Lines to generate the covering 
 ## Generate the first PDF
 
 1. Complete and save the Transmittal header: subject, [Distribution Channel Reference](engineering-distribution-channels.md), [Document Project reference](engineering-transmittal-project-reference.md), recipient, purpose (for example **For Approval**) and response due date.
-2. Review the saved drawing selections in **Document Issue Lines**. For this example, include **ITM-00000.pdf**.
+2. Review the saved drawing selections in **Document Issue Lines**. For this example, include **ITM-00001.pdf**.
 3. On that tab, open the **Transmittal** ribbon and choose **Generate transmittal PDF**. No row selection is needed: the button runs on the open Transmittal.
 4. Open the attached PDF and check its header and document register before issuing the package.
 

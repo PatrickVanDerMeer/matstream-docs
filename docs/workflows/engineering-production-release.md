@@ -10,7 +10,7 @@ There are three separate records:
 - The **project BOM position** describes this project's quantity, unit and handoff state. An inherited row becomes its own project position when it needs to be changed.
 - The **Production Order** is the work created from that project position. Creating it does not start production: the seeded order begins in **Draft**.
 
-For example, ITM-00006 can remain visible through the shared catalogue BOM while you inspect the skid. When releasing it, MatStream must use an independent position under this project's ITM-00000, with its engineering definition version pinned. It must not change the catalogue's ITM-00006 BOM position.
+For example, ITM-00006 can remain visible through the shared catalogue BOM while you inspect the skid. When releasing it, MatStream must use an independent position under this project's ITM-00001, with its engineering definition version pinned. It must not change the catalogue's ITM-00006 BOM position.
 
 ## Workspace administrator — choose the release transitions
 
@@ -41,14 +41,14 @@ Explorer reconciles definitions that follow the latest version whenever their ch
 
 A release requested against a shared catalogue position without its project context is rejected. Permission or criterion failures stop the release. Pinning and the state write share a transaction; a failed state write rolls back that pin. Transition automations run after the state is saved, as in the existing lifecycle flow.
 
-## Local test — ITM-00006 and ITM-00000
+## Local test — ITM-00006 and ITM-00001
 
 On **15 November 2026**, the local test first confirmed that a non-final Library definition blocks the production release. The sample definitions then followed their existing **For Review → Approved → Released** transitions through the application service. These are simulated local approvals; no Inventor/Vault work was performed in this test.
 
 | Project position | Result | Created work |
 | --- | --- | --- |
-| ITM-00006 beneath ITM-00000 | Independent project position created; engineering version pinned; Release to Production | PROD-ITM-00006-15952, Draft, 1 pc |
-| ITM-00000 beneath the Lube Oil Skid project (PRJ-2026.0001) | Existing project position reused; engineering version pinned; Release to Production | PROD-ITM-00000-15861, Draft, 1 pc |
+| ITM-00006 beneath ITM-00001 | Independent project position created; engineering version pinned; Release to Production | PROD-ITM-00006-15952, Draft, 1 pc |
+| ITM-00001 beneath the Lube Oil Skid project (PRJ-2026.0001) | Existing project position reused; engineering version pinned; Release to Production | PROD-ITM-00001-15861, Draft, 1 pc |
 
 The shared catalogue ITM-00006 BOM position remains **Work in Progress**, with its original following link. Production Orders retain their source project-position versions. Repeating the real release transitions reused the existing orders and did not advance their original source snapshots.
 
@@ -80,7 +80,7 @@ The test reused the two **VALIDATION ONLY** procurement positions from the earli
 
 | Requirement | Item | Quantity / unit | State | Source test position |
 | --- | --- | --- | --- | --- |
-| 15957 | ITM-00000 | 1 pc | Requested | 15956 |
+| 15957 | ITM-00001 | 1 pc | Requested | 15956 |
 | 15961 | ITM-00006 | 1 pc | Requested | 15955 |
 
 Both requirements appear in the buyer's worklist. Each links to its independent test position and pins the same engineering definition version as that position. The local audit found exactly one MR per source.

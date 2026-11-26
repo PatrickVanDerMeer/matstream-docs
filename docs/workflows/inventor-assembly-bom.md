@@ -9,7 +9,7 @@ Build an assembly in Autodesk Inventor using existing fittings and a newly creat
 - Have the Inventor files for the existing fittings available, together with their MatStream part numbers.
 - Start **MatStreamConnect** at least once and sign in to the intended workspace.
 - Have the existing external iLogic rules available in Inventor, including `MatStream_PublishDrawing` and its supporting rules.
-- Confirm that the **Inventor Main Item** and **Inventor Parts List** Import Definitions are configured. If your rules use different profile names, those names must match your Import Definitions.
+- Confirm that the **Inventor Model Item** and **Inventor Parts List** Import Definitions are configured. If your rules use different profile names, those names must match your Import Definitions.
 - Check which properties and parts-list columns your workspace requires, and make sure the target drawing can have its BOM edited in its current lifecycle state.
 
 Install **Engineering Project Configuration** before **Inventor Integration**, or select both in the same Setup Wizard run; Engineering runs first. When its **Weld Assembly** category is present, newly created Inventor profiles automatically receive the engineering settings below, including the Name search keys and `STOCK NR` source columns. This also works without sample data. Standalone Inventor setup keeps its Drawing target, Part Number property search keys, and `Part Number` Excel source columns.
@@ -29,7 +29,7 @@ The local test used the existing drawing **023.713.101.idw** and its five-row pa
 3. In **MatStreamConnect**, sign in to that same workspace. The latest local test used **WPS Seed Verification**, workspace slug `0cmro4`, at `https://localhost:7053/w/0cmro4`. Its Core API was `https://localhost:7273` and tenant API was `https://localhost:7239`. Verify the connected workspace name and slug before publishing; use your own workspace address outside this test.
 4. In Inventor, make the saved drawing active and confirm that the installed rules use the profile names shown below.
 
-| Profile setting | Inventor Main Item | Inventor Parts List |
+| Profile setting | Inventor Model Item | Inventor Parts List |
 |---|---|---|
 | Configuration | Main Item | Children from Excel |
 | Source | Metadata | Excel |
@@ -41,7 +41,7 @@ The local test used the existing drawing **023.713.101.idw** and its five-row pa
 
 Keep the main-item field mappings `Part Number` → **Part Number**, `Description` → **Description**, and `Company` → **Manufacturer**. The Name search key and Part Number property mapping are separate mappings.
 
-In **Inventor Main Item**, make the metadata `Part Number` → **Name** mapping the search key (key order 1). The separate `Part Number` → **Part Number** property mapping must **not** be a search key. In **Inventor Parts List → Parent Item**, change the seeded Part Number property search key to metadata `Part Number` → system field **Name** (key order 1). Keep the child search key on the BOM configuration separate from this parent key.
+In **Inventor Model Item**, make the metadata `Part Number` → **Name** mapping the search key (key order 1). The separate `Part Number` → **Part Number** property mapping must **not** be a search key. In **Inventor Parts List → Parent Item**, change the seeded Part Number property search key to metadata `Part Number` → system field **Name** (key order 1). Keep the child search key on the BOM configuration separate from this parent key.
 
 These settings are now seeded automatically for new profiles in engineering workspaces. Older profiles and standalone defaults search by the Part Number property, which is shared by the sample assembly and its PDF. During the `0cmro4` test, before this seed update, leaving those defaults produced `Key matches 2 existing items - cannot choose one` for the drawing and `Parent entity '023.713.101' is ambiguous without a resolvable project` for the BOM. For an existing profile with these errors, apply the Name keys above, the **Weld Assembly** target category, and the Excel mappings below before retrying.
 
@@ -57,7 +57,7 @@ On the **Parts List (BOM)** configuration, use these source headings exactly:
 
 Leave `POS` (or `ITEM`) and `R` unmapped in this tested configuration. Apply and save the profile changes before publishing.
 
-The installed PDF rule **MatStream_PublishDrawingAsPdf** must use `profileName = "Inventor Main Item"`. The BOM rule **MatStream_PublishDrawingPartsList** must use `profileName = "Inventor Parts List"`. The tested BOM rule used `updateLatestVersion = False`, so it did not pass `--update-latest-version`; parent version creation follows the publisher's change rules.
+The installed PDF rule **MatStream_PublishDrawingAsPdf** must use `profileName = "Inventor Model Item"`. The BOM rule **MatStream_PublishDrawingPartsList** must use `profileName = "Inventor Parts List"`. The tested BOM rule used `updateLatestVersion = False`, so it did not pass `--update-latest-version`; parent version creation follows the publisher's change rules.
 
 ## 1. Create and save the assembly
 
@@ -134,7 +134,7 @@ With the saved **drawing** active in Inventor, run the external rule **MatStream
 The existing rules:
 
 1. Write the drawing's iProperties to a metadata file.
-2. Export the drawing to PDF and publish it through **Inventor Main Item**.
+2. Export the drawing to PDF and publish it through **Inventor Model Item**.
 3. Export the drawing's parts list to Excel and publish its rows through **Inventor Parts List**.
 
 The drawing command creates or updates the parent from the main-item profile, then publishes the PDF as a separate Library **Drawing** entity using its filename, including `.pdf`. For example:
@@ -326,7 +326,7 @@ Wait for each operation to finish in **Activity** before starting the next check
 - **An existing fitting is duplicated:** compare the exported key value with the existing MatStream item and check the profile's key mapping.
 - **Multiple existing BOM placements reference the same Library item:** review those placements under the parent and resolve the intended identity/quantity before publishing. The publisher leaves missing old lines linked while any row is ambiguous.
 - **Every row reports that its child name cannot be determined:** check the actual exported column headings. For example, `STOCK NR` does not match the seeded `Part Number` source column.
-- **The PDF rule reports that `Inventor Item` is missing:** align the installed rule's profile name with the configured definition, normally `Inventor Main Item`.
+- **The PDF rule reports that `Inventor Item` is missing:** align the installed rule's profile name with the configured definition, normally `Inventor Model Item`.
 - **Drawing properties are blank or the parent cannot be found:** check the drawing's own iProperties and the parent-key mappings in both import profiles.
 - **The key matches two items or the parent is ambiguous:** for the engineering sample, use metadata `Part Number` → system **Name** as the parent search key in both profiles. Keep the main-item Part Number property mapping as a non-key field and target **Weld Assembly**. See the verified settings above.
 - **A component or quantity is wrong:** inspect the assembly BOM and the drawing's exported parts list, including exclusions and column mappings.

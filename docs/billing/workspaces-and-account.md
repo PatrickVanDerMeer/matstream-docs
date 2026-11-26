@@ -89,14 +89,14 @@ An account cannot be deleted while it owns a workspace, because a workspace must
 
 ### Your API keys
 
-If you created API keys, or keys sign in as your address, the card lists them in a table with a **What happens** choice per key:
+If you created API keys, the card lists them in a table with a **What happens** choice per key:
 
 | Choice | Result |
 |---|---|
 | **Revoke** (default) | The key stops working immediately. |
-| **Hand to *email*** | Available when another owner exists. The key keeps working under that person. |
+| **Hand to *email*** | Available when another owner exists. Creator stewardship transfers to that person; the key stays scoped to the same workspace. |
 
-Keys marked **signs in as you** act as your address, so leaving them on *Revoke* will break any integration that uses them. See [API keys](../admin/api-keys.md).
+Workspace keys do not sign in as a bound account. Each data operation supplies its executing user, whose membership and permissions are checked separately. Revoking a key still interrupts integrations that use it. See [API keys](../admin/api-keys.md).
 
 ### Confirm
 

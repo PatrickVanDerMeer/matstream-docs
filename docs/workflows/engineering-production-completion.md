@@ -1,9 +1,9 @@
 # Production completion and inspection/test records
 
-Finish the **ITM-00006 header** first, then the **ITM-00000 final assembly**. Each production order has its own inspection records. Completing the header does not complete the final assembly.
+Finish the **ITM-00006 header** first, then the **ITM-00001 final assembly**. Each production order has its own inspection records. Completing the header does not complete the final assembly.
 
 !!! info "Local validation — 17 November 2026"
-    The browser walkthrough completed the ITM-00006 header and then ITM-00000 using clearly labelled synthetic evidence. It tested checklist preparation, Choose columns, inspector/result editing, file upload, review/acceptance, Accepted read-only access, blockers and both production completions. The final assembly waited for the header. All current approvals, completed states, files and stock were restored afterwards; five unapproved Draft records remain. Separate-user permissions and fresh Setup installation still need rehearsal. No physical test or manufacture is implied.
+    The browser walkthrough completed the ITM-00006 header and then ITM-00001 using clearly labelled synthetic evidence. It tested checklist preparation, Choose columns, inspector/result editing, file upload, review/acceptance, Accepted read-only access, blockers and both production completions. The final assembly waited for the header. All current approvals, completed states, files and stock were restored afterwards; five unapproved Draft records remain. Separate-user permissions and fresh Setup installation still need rehearsal. No physical test or manufacture is implied.
 
 ## 1. Prepare the header records
 
@@ -70,7 +70,7 @@ A script reports eligibility; it does not automatically complete the order. The 
 
 ## 4. Complete the final assembly
 
-Open the production order for **ITM-00000**, select **Final assembly**, save and prepare its records:
+Open the production order for **ITM-00001**, select **Final assembly**, save and prepare its records:
 
 | Record | What the team records |
 |---|---|

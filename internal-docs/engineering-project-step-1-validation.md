@@ -1,5 +1,7 @@
 # Step 1 validation: catalogue, document control and permissions
 
+> **Numbering note (22 November 2026).** This report was written before the engineering sample was renumbered. The sample system now has the Library name **ITM-00001** (it was ITM-00000), and the reducing tee is now **ITM-00023** (it was ITM-00001). Item numbers below are kept as they were when the test ran. Current numbers: see `EngineeringSampleArticles.cs` in MatStream.Web.Manage.
+
 Date: 14 November 2026. No application code, seed, migrations or production workspace settings changed. Tests ran against current local source, including pre-existing uncommitted work. This is not certification of the deployed production workspace.
 
 ## Test results

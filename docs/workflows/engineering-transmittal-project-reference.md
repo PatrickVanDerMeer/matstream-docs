@@ -44,6 +44,6 @@ Under **System Settings → Document package portal**, choose the visible proper
 New Document Control setup seeds this reference and assignments for Controlled Document, Transmittal and Submittal. Installed references and assignments are marked so a rerun preserves administrator edits and deliberate removals. Existing template customizations are retained; update their mapping explicitly through Print Templates when adopting the reference.
 
 !!! note "Local workflow test — 14 November 2026"
-    Both test transmittals saved and reopened at version 2 referencing the same project. TR-2026-0004 generated the illustrated PDF with ITM-00000.pdf B/version 5. Both remain Draft; neither was shared. Separate checks confirmed Project Number uniqueness still rejects duplicate project numbers and that a project rename invalidates the draft PDF. Earlier issued packages and their pinned files were unchanged.
+    Both test transmittals saved and reopened at version 2 referencing the same project. TR-2026-0004 generated the illustrated PDF with ITM-00001.pdf B/version 5. Both remain Draft; neither was shared. Separate checks confirmed Project Number uniqueness still rejects duplicate project numbers and that a project rename invalidates the draft PDF. Earlier issued packages and their pinned files were unchanged.
 
 Continue with [selecting transmittal documents](engineering-project-documents.md).

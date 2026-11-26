@@ -1,5 +1,7 @@
 # Channel contact/address covering PDF — local test
 
+> **Numbering note (22 November 2026).** This report was written before the engineering sample was renumbered. The sample system now has the Library name **ITM-00001** (it was ITM-00000), and the reducing tee is now **ITM-00023** (it was ITM-00001). Item numbers below are kept as they were when the test ran. Current numbers: see `EngineeringSampleArticles.cs` in MatStream.Web.Manage.
+
 15 November 2026, local workspace 108. No internet deployment, email invitation or additional portal share.
 
 ## Implementation

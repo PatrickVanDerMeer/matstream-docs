@@ -10,7 +10,7 @@ Inventor drawing
       → writes the drawing's iProperties to a metadata JSON file
       → exports the drawing to PDF
       → exports the parts list to Excel
-      → MatStreamConnect.exe --publish-drawing  --profile "Inventor Main Item"       … --file <pdf>
+      → MatStreamConnect.exe --publish-drawing  --profile "Inventor Model Item"       … --file <pdf>
       → MatStreamConnect.exe --publish-children --profile "Inventor Parts List" … --bom  <xlsx>
           → MatStream creates or updates the BOM parent from metadata,
             publishes a separate <number>.pdf Drawing document linked under it,
@@ -51,7 +51,7 @@ MatStreamConnect accepts these publish commands from the command line. Connect n
 Example:
 
 ```
-MatStreamConnect.exe --publish-drawing --profile "Inventor Main Item" --metadata "C:\Users\me\AppData\Local\Temp\D-1042_meta.json" --file "C:\Users\me\AppData\Local\Temp\D-1042.pdf"
+MatStreamConnect.exe --publish-drawing --profile "Inventor Model Item" --metadata "C:\Users\me\AppData\Local\Temp\D-1042_meta.json" --file "C:\Users\me\AppData\Local\Temp\D-1042.pdf"
 MatStreamConnect.exe --publish-children --profile "Inventor Parts List" --metadata "C:\Users\me\AppData\Local\Temp\D-1042_meta.json" --bom "C:\Users\me\AppData\Local\Temp\D-1042_BOM.xlsx"
 ```
 
@@ -82,7 +82,7 @@ When **Engineering Project Configuration** is installed before **Inventor Integr
 
 | Setting | Value |
 |---|---|
-| Name | Must match `--profile` exactly, e.g. `Inventor Main Item` |
+| Name | Must match `--profile` exactly, e.g. `Inventor Model Item` |
 | Configuration | `MainItem` — the parent created or updated from metadata; existing `File` profiles remain supported |
 | Target category | The parent category, e.g. *Weld Assembly* for the engineering sample |
 | Field mappings | metadata key → property; one mapping is the **key field** that finds the existing parent on re-publish |
@@ -113,7 +113,7 @@ Four external rules in Inventor's rules folder. One does the work per step; `Mat
 | Rule | Does |
 |---|---|
 | `MatStream_WriteMetadata` | iProperties → `%TEMP%\<drawing>_meta.json` |
-| `MatStream_PublishDrawingAsPdf` | metadata → PDF export → `--publish-drawing --profile "Inventor Main Item"` |
+| `MatStream_PublishDrawingAsPdf` | metadata → PDF export → `--publish-drawing --profile "Inventor Model Item"` |
 | `MatStream_PublishDrawingPartsList` | metadata → parts-list Excel export → `--publish-children --profile "Inventor Parts List"` |
 | `MatStream_PublishDrawing` | runs the two above; attach it to **After Save Document** to publish on every save |
 
@@ -178,7 +178,7 @@ Sub Main()
 
     iLogicVb.RunExternalRule("MatStream_WriteMetadata.iLogicVb")
 
-    Dim profileName As String = "Inventor Main Item"
+    Dim profileName As String = "Inventor Model Item"
     Dim drawingName As String = System.IO.Path.GetFileNameWithoutExtension(ThisDoc.Document.FullFileName)
     Dim tempFolder  As String = System.IO.Path.GetTempPath()
     Dim metaPath    As String = System.IO.Path.Combine(tempFolder, drawingName & "_meta.json")
@@ -305,7 +305,7 @@ Run on a part or assembly; documented in [Inventor 3D model](inventor-3d-model.m
 Everything Connect does appears in its **Activity** log:
 
 ```
-[publish-drawing] Profile: Inventor Main Item
+[publish-drawing] Profile: Inventor Model Item
 [publish-drawing] Profile resolved (id: 12)
 [publish-drawing] Update: Drawing D-1042 updated
 [publish-drawing] Publishing drawing document: D-1042.pdf

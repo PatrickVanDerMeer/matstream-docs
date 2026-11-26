@@ -1,5 +1,7 @@
 # Local workflow test: add ITM-00000
 
+> **Numbering note (22 November 2026).** This report was written before the engineering sample was renumbered. The sample system now has the Library name **ITM-00001** (it was ITM-00000), and the reducing tee is now **ITM-00023** (it was ITM-00001). Item numbers below are kept as they were when the test ran. Current numbers: see `EngineeringSampleArticles.cs` in MatStream.Web.Manage.
+
 Latest follow-up: [quantity-unit implementation and retest](engineering-project-quantity-unit-test.md) corrected the original assembly to 1 pc and added administrator-editable insertion defaults and engineer review. Blank-unit findings below describe the earlier test stage.
 
 Date: 14 November 2026. Local only; no online deployment. The initial test made no application changes; the category-rule repair below was subsequently implemented at the user's request.

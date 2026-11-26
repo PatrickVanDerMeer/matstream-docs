@@ -2,7 +2,7 @@
 
 Continue after the [wrong-fitting replacement](engineering-fitting-replacement.md) has reached **Ready for Pickup**. Production collects the inspected fitting, the responsible team clears the affected hold, and Production checks the operation before starting or resuming work.
 
-The example uses ITM-00001, a fitting needed for ITM-00006 header fabrication. ITM-00000 final assembly has its own prerequisites. Clearing the header's fitting hold does not clear the final assembly's blockers.
+The example uses ITM-00023, a fitting needed for ITM-00006 header fabrication. ITM-00001 final assembly has its own prerequisites. Clearing the header's fitting hold does not clear the final assembly's blockers.
 
 ## 1. Record collection on the non-conformance
 

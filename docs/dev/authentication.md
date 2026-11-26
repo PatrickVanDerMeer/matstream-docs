@@ -1,26 +1,21 @@
 # API authentication
 
-MatStream integrations exchange API credentials for a bearer access token.
+Workspace API keys authenticate an integration. Workspace-data access requires a separate, explicit executing user whose permissions MatStream checks.
 
-## Obtain credentials
+## Credentials and scope
 
-Ask your workspace administrator to create an API key and provide:
+Obtain the **Client ID**, **Client secret**, and workspace slug from your workspace administrator. No bound-account email is needed. For a data operation, also supply the real executing MatStream user's email. The account must be active, verified and an active Editor in the key's workspace, with the normal grants and entity/lifecycle permissions required by the operation. Free-plan Editors are supported.
 
-- **Client ID**
-- **Client secret**
-- **Bound user email**
-- **Workspace slug**
+Use the **Core API** for authentication (`https://core.matstream.com` on the hosted service). Use the returned tenant address for workspace data. For local testing, use your local Core address, such as `https://localhost:7273`, consistently for both authentication calls.
 
-See [Managing API keys](../admin/api-keys.md). The email supplied when requesting a token must match the email bound to the key.
+Keep secrets in a protected secret store. Run key-based integrations on trusted computers or servers; do not embed a secret in a public browser application. See [Managing API keys](../admin/api-keys.md).
 
-Keep the client secret in a secret store or environment variable. Run credential-based integrations on a trusted machine or server; do not embed secrets in a public webpage or browser application.
+## Validate a connection without a user session
 
-## Request a token
-
-Send a JSON request:
+Connection setup can check credentials and obtain routing for the key's own workspace:
 
 ```http
-POST https://api.matstream.com/api/auth/api-token
+POST https://core.matstream.com/api/auth/api-key/connection
 Content-Type: application/json
 ```
 
@@ -28,24 +23,45 @@ Content-Type: application/json
 {
   "clientId": "YOUR_CLIENT_ID",
   "clientSecret": "YOUR_CLIENT_SECRET",
-  "userEmail": "integration@example.com"
+  "workspaceSlug": "YOUR_WORKSPACE_SLUG"
 }
 ```
 
-On success, read `data.token` and `data.expiration` from the response. The response envelope also contains `ok`.
+A successful envelope contains `ok: true` and `data.workspaceId`, `data.slug`, `data.name` and `data.tenantApiBaseUrl`. This response contains **no bearer token** and gives no access to entities or files. A mismatched workspace, inactive workspace, invalid secret, or disabled/expired key is rejected.
 
-## Use the token
+This is the connection check used by MatStreamConnect's **API key login** tab. It requires no email.
 
-Include this header on authenticated requests:
+## Request a token for an executing user
+
+For each publication or workspace-data operation, exchange credentials with the initiating person's identity:
+
+```http
+POST https://core.matstream.com/api/auth/api-token
+Content-Type: application/json
+```
+
+```json
+{
+  "clientId": "YOUR_CLIENT_ID",
+  "clientSecret": "YOUR_CLIENT_SECRET",
+  "executingUserEmail": "engineer@example.com"
+}
+```
+
+Missing or unauthorized executing users receive no token. There is no integration-account fallback. Core signs the executing user's identity together with the key's workspace scope. The creator's permissions are not added.
+
+Read `data.token` and `data.expiration` from the successful response, then send:
 
 ```http
 Authorization: Bearer YOUR_ACCESS_TOKEN
 ```
 
-The access token is currently issued for one hour. Use the returned expiration time rather than assuming a fixed lifetime. API key authentication does not issue a refresh token; request another access token with the same credentials when needed.
+Tokens are currently issued for one hour; use the returned expiration rather than assuming a fixed lifetime. API-key tokens have no refresh token. Exchange the same key and executing identity again when needed. Never replace the captured job identity with a different default user during retry or renewal.
 
-## Rotate or revoke credentials
+The tenant API checks the signed workspace scope and revalidates the key and executing user with Core on each request. Normal endpoint grants, entity/category permissions and lifecycle rules still apply. Key tokens cannot manage accounts or API keys. Revoking a key prevents further authorized workspace requests, including requests with an earlier token.
 
-Create replacement credentials, update your integration, verify its connection, and revoke the old key. Revocation prevents new token requests using that key. An already issued access token can remain usable until it expires.
+## Connect and Vault identity
 
-Continue with [First API request](first-request.md) for a PowerShell example.
+Vault Client captures the releasing person's Autodesk email with the job. Job Processor passes that captured email to Connect, which requests a separate in-memory publishing token. The API key is remembered locally; the executing user is supplied separately for each job. A job without the required identity fails before publishing.
+
+Continue with [Your first API request](first-request.md) for a read-only example.

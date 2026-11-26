@@ -30,7 +30,7 @@ No automatic proof that every revised drawing/transmittal link is present. No ma
 
 ## Acceptance when implemented
 
-Subscribe the engineer/document controller to the configured drawing/issued-line review event before client submission. Return Approved with Comments plus PDF against ITM-00000 A/v1. Verify the mapped response state, one notification per configured subscription/delivery channel, accessible returned PDF and unchanged original. Test another configured result, a correction, retry, unauthorised/expired link and a non-subscriber. Verify administrator changes to mappings and recipients through UI. Do not claim Email/Task delivery based only on the prior in-app group test.
+Subscribe the engineer/document controller to the configured drawing/issued-line review event before client submission. Return Approved with Comments plus PDF against ITM-00001 A/v1. Verify the mapped response state, one notification per configured subscription/delivery channel, accessible returned PDF and unchanged original. Test another configured result, a correction, retry, unauthorised/expired link and a non-subscriber. Verify administrator changes to mappings and recipients through UI. Do not claim Email/Task delivery based only on the prior in-app group test.
 
 ## Inspected sources
 

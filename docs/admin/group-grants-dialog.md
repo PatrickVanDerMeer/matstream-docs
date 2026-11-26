@@ -53,6 +53,16 @@ The usual access decision has several layers:
 The system **Administrators** group is the exception: its members pass every grant check. Keep
 that group small and use ordinary groups for delegated administration.
 
+### Conditional and unconditional deletion
+
+Under **Entities**, **Delete conditionally (unused items)** retains the existing `entity.delete`
+grant. **Delete unconditionally (override where-used references)** adds
+`entity.delete.unconditionally`. Existing group assignments are retained; ordinary groups are not
+automatically given the new grant. Grant both capabilities to users who should be allowed to
+select the override checkbox in the [Library delete dialog](../features/library.md#deleting-items-and-reviewing-where-used).
+The override removes references, including those in historical versions, while retaining item,
+lifecycle and operational record restrictions.
+
 ---
 
 ## Layout

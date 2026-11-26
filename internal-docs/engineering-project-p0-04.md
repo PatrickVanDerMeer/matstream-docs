@@ -94,7 +94,7 @@ Invitation/expiry/access mechanics are already present; validate them rather tha
 
 ## Acceptance example
 
-Issue ITM-00000 revision 0 to a named client. Advance the Library drawing to a later revision. The original portal link must still download revision 0. Client returns tags and Approved with Comments plus a marked-up PDF against that issue; internal owner sees the exact response and evidence. The original drawing remains intact and production is not automatically released.
+Issue ITM-00001 revision 0 to a named client. Advance the Library drawing to a later revision. The original portal link must still download revision 0. Client returns tags and Approved with Comments plus a marked-up PDF against that issue; internal owner sees the exact response and evidence. The original drawing remains intact and production is not automatically released.
 
 Test rejected/revised responses, multiple recipients under the selected policy, retry/double submit, withdrawn/expired shares and wrong identities. Verify direct file-ID access cannot reach a later unissued version or unrelated material. Historical decisions remain linked to the issue reviewed after reissue.
 
@@ -144,7 +144,7 @@ Uploaded the tagged test PDF, issued client and Work Preparation replacements an
 
 ### Project drawing revision action fixed — 14 November 2026
 
-Inherited shared Library drawings now update through the regular revision save path; BOM occurrences retain project-copy handling. Administrator schemes, sequences, versioning and permissions remain in control. Signed-in browser saved B → BTEST → B on ITM-00000.pdf; current B/v5 retains the same PDF and issued packages remain pinned to B/v3 (original A/v1). 23 targeted tests passed. The earlier revision-action gap and helper workaround are superseded by [this fix and test record](engineering-project-drawing-revision-test.md). Other reissue gaps remain open.
+Inherited shared Library drawings now update through the regular revision save path; BOM occurrences retain project-copy handling. Administrator schemes, sequences, versioning and permissions remain in control. Signed-in browser saved B → BTEST → B on ITM-00001.pdf; current B/v5 retains the same PDF and issued packages remain pinned to B/v3 (original A/v1). 23 targeted tests passed. The earlier revision-action gap and helper workaround are superseded by [this fix and test record](engineering-project-drawing-revision-test.md). Other reissue gaps remain open.
 
 
 ## Subsequent project reference fix — 14 November 2026

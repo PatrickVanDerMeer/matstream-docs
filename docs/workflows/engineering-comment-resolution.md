@@ -2,7 +2,7 @@
 
 Use the **Document Review Response** to record who handles the comments, what was changed, who checked the result and which drawing versions and replacement transmittals address it. The client's decision, comments and returned PDF remain separate, read-only evidence.
 
-For ITM-00000.pdf, the client requested motor tag **M-101** and oil-pump tag **P-101**. Engineering owns applying the changes and explaining the result. Acknowledging receipt does not mean that work is complete.
+For ITM-00001.pdf, the client requested motor tag **M-101** and oil-pump tag **P-101**. Engineering owns applying the changes and explaining the result. Acknowledging receipt does not mean that work is complete.
 
 !!! note "Vault-led engineering workflow"
     Client responses now use [direct response lifecycle states and subscriptions](engineering-transmittal-review.md). The handling fields below remain available for traceability. Technical review, approval and release happen in Inventor/Vault; MatStream does not require this checking sequence as an additional release gate. A newly returned response can be acknowledged from its configured client-result state.
@@ -89,7 +89,7 @@ The **Reopen client comment resolution** script clears the old checker/date and 
 
 If Change State reports an automation warning, inspect the current state and the automation run history. A follow-up script can fail after the state has changed. Correct its configuration and confirm that the checker/date are blank and evidence confirmation is cleared before repeating the check.
 
-Client approval, engineering verification, replacement issuance and production release are separate decisions. Closing the response does not automatically release ITM-00000 or ITM-00006 for manufacture.
+Client approval, engineering verification, replacement issuance and production release are separate decisions. Closing the response does not automatically release ITM-00001 or ITM-00006 for manufacture.
 
 ## Workspace administrator — configuration
 
@@ -109,6 +109,6 @@ Document Control Setup installs the resolution configuration once, using a separ
 
 Browser testing on **14 November 2026** verified field editing, drawing and replacement links, reverse links, blocked closure, checking and reopening. The response was left **In Progress**, with its previous checker/date cleared and evidence confirmation reset. Verification and closure were exercised only as local control tests.
 
-The local test uses the existing ITM-00000.pdf and two clearly named draft replacement records to exercise resolution and traceability. A later-version pinning check runs in a transaction and is rolled back. This describes the initial traceability test. The subsequent [drawing update and local reissue](engineering-reissue-drawings.md) uploaded B/v3, issued both replacements, refreshed the evidence pins and moved the response to Ready for Check. Inventor changes, formal engineering verification and production release remain pending. The test links do not prove that tags were applied or drafts issued.
+The local test uses the existing ITM-00001.pdf and two clearly named draft replacement records to exercise resolution and traceability. A later-version pinning check runs in a transaction and is rolled back. This describes the initial traceability test. The subsequent [drawing update and local reissue](engineering-reissue-drawings.md) uploaded B/v3, issued both replacements, refreshed the evidence pins and moved the response to Ready for Check. Inventor changes, formal engineering verification and production release remain pending. The test links do not prove that tags were applied or drafts issued.
 
 Continue with [Engineering — Update and reissue drawings](engineering-reissue-drawings.md).

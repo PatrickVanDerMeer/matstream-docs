@@ -1,5 +1,7 @@
 # Project drawing revision action fix — 14 November 2026
 
+> **Numbering note (22 November 2026).** This report was written before the engineering sample was renumbered. The sample system now has the Library name **ITM-00001** (it was ITM-00000), and the reducing tee is now **ITM-00023** (it was ITM-00001). Item numbers below are kept as they were when the test ran. Current numbers: see `EngineeringSampleArticles.cs` in MatStream.Web.Manage.
+
 ## Problem and behavior
 
 Selecting ITM-00000.pdf beneath the project's inherited ITM-00000 assembly supplied an inherited link ID. EntityRevisionService treated every such row as a BOM occurrence and invoked ProjectLineCopyService. A Library drawing has no source occurrence/part-definition pair, so it was rejected as stale even though the inherited drawing link was valid.

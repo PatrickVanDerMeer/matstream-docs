@@ -26,6 +26,21 @@ This means:
 - A **Purchased Part** entity might have properties like Manufacturer, 
   Part Number, and Lead Time
 
+## Part Number and item number
+
+**Part Number** identifies the part within its manufacturer's range. Pair it with
+**Manufacturer** when different manufacturers use the same part number. The Inventor
+integration maps Inventor's **Part Number** to this property and **Company** to
+**Manufacturer**.
+
+The MatStream item **Name** is a separate internal item number. It can come from
+MatStream, an ERP system, or Inventor's **Stock Number**. Import Profile lookup rules
+decide how an incoming part is matched; updating a matched item preserves its existing
+MatStream number.
+
+Administrators can change the property label in **Configuration → Property Definitions**
+and configure mappings, lookup order and automations in **Import Definitions**.
+
 ## Property types
 
 MatStream supports the following property types:

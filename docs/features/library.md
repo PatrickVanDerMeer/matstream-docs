@@ -13,6 +13,31 @@ requires `entity.read`; opening stored files requires `file.read`.
 
 URL: `/w/{workspaceSlug}/library`
 
+## Deleting items and reviewing Where Used
+
+Select one or more items and choose **Delete**. If a selection is in use, a small dialog explains
+that it cannot be deleted because it is in use. Choose **Show where used** to expand the dialog
+and review the referencing items, including exact parent versions, revisions and historical
+references. This uses the standard Where Used grid, with its column chooser and saved layout,
+without a tab. **Hide where used** returns to the compact dialog and clears the override checkbox.
+Items without references get a normal delete confirmation. Deletion removes the selected items
+and all their versions.
+
+**Delete conditionally** (`entity.delete`) permits deletion when the item has no where-used
+references. To delete a referenced item, an administrator must also grant **Delete unconditionally**
+(`entity.delete.unconditionally`). This enables the dialog's override checkbox; it is never selected
+automatically. Grant both capabilities to users who should be able to use the override.
+
+An unconditional delete removes the listed links and leaf occurrences and clears item-reference
+properties. It deliberately changes historical structures that used the deleted item. It does not
+delete the parent assembly or other Library components. Item and lifecycle permissions still apply;
+the grant does not override operational record protections or purchasing deletion rules. An
+occurrence with its own contents must be removed explicitly through its appropriate workflow.
+
+The API rechecks permissions and usages when Delete is pressed. If the references changed after
+the dialog was opened, reopen it and review the new list. Unconditional deletion is logged with the
+workspace, executing user, selected item and reviewed-reference fingerprint.
+
 ---
 
 ## Quick search

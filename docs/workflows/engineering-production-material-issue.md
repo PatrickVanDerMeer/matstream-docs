@@ -2,7 +2,7 @@
 
 Use **Production Material Issues** on the production order when warehouse goods are physically taken for that work. This is separate from receiving purchased goods, reserving an MR, completing production and receiving the finished output.
 
-For example, reserve 3 tees for ITM-00006. Taking 1 tee reduces shelf stock by 1 and the MR reservation by 1. The order then shows **issued 1, remaining 2**. Taking the other 2 clears the reservation. For ITM-00000, taking the received ITM-00006 header removes the loose header from warehouse availability; it must not remain available after incorporation into the skid.
+For example, reserve 3 tees for ITM-00006. Taking 1 tee reduces shelf stock by 1 and the MR reservation by 1. The order then shows **issued 1, remaining 2**. Taking the other 2 clears the reservation. For ITM-00001, taking the received ITM-00006 header removes the loose header from warehouse availability; it must not remain available after incorporation into the skid.
 
 !!! info "Local verification — 17 November 2026"
     Native script and browser tests issued the header's 3 tees in two quantities (1 then 2), followed by the manufactured header, motor and pump/filter set into final assembly. All three MR reservations reached zero and the four pinned shelf positions reached zero. Synthetic inspection/document/material prerequisites were prepared locally; original current evidence, stock, reservations, settings and Draft fixture states were restored after the tests. No real manufacture or physical collection is implied.
@@ -39,7 +39,7 @@ The quantity input updates while typing. The browser test caught and corrected a
 
 ## 3. Issue the header, motor and pump to final assembly
 
-On the ITM-00000 production order, inspect the three independent rows. In this example the manufactured header uses pinned version 21644, the motor version 21739 and the pump/filter set version 21742. A newer Library version does not replace any of these pins. Once an MR has issued material, changing that demand to a different pin blocks further issue for review. A manufactured header also retains its recorded receipt unit; no implicit unit conversion is applied.
+On the ITM-00001 production order, inspect the three independent rows. In this example the manufactured header uses pinned version 21644, the motor version 21739 and the pump/filter set version 21742. A newer Library version does not replace any of these pins. Once an MR has issued material, changing that demand to a different pin blocks further issue for review. A manufactured header also retains its recorded receipt unit; no implicit unit conversion is applied.
 
 ![Final assembly material sources and issue controls](../images/engineering-project/220-final-assembly-materials-ready.png)
 
@@ -97,6 +97,6 @@ This existing Engineering workflow stores evidence in ordinary entities/properti
 
 ### Fresh full-BOM rehearsal — 19 November 2026
 
-The new wizard-seeded project consumed all 21 purchased BOM requirements and the manufactured header through the application. All production issues used explicitly pinned item versions; MR reservations were released only as their quantities were consumed. The tee requirement combined a partial ordinary issue, one collected replacement and the remaining ordinary issue, totaling exactly its original 3 pc demand. The header was received once, then consumed once by final assembly. Final Inventory held one ITM-00000 and no component stock, reservations or on-order quantity.
+The new wizard-seeded project consumed all 21 purchased BOM requirements and the manufactured header through the application. All production issues used explicitly pinned item versions; MR reservations were released only as their quantities were consumed. The tee requirement combined a partial ordinary issue, one collected replacement and the remaining ordinary issue, totaling exactly its original 3 pc demand. The header was received once, then consumed once by final assembly. Final Inventory held one ITM-00001 and no component stock, reservations or on-order quantity.
 
 Stock-covered BOM materials need demand MRs before they can be used as MR prerequisites. The earlier synthetic rehearsal prepared them with temporary opening-balance reversals/restorations. That workaround is superseded by [full-demand MR release](engineering-material-requirement-dates.md): record the complete quantity, reserve compatible stock, and purchase only shortages. New Engineering setups enable this policy; existing workspaces configure it through Automations. Production consumes the full demand through the existing issue action. Identify manual opening stock's actual revision through [Adjust Stock](engineering-production-readiness.md#opening-stock-and-pinned-item-versions); unidentified stock is deliberately refused against a pinned production issue. Real physical picking, returns and distinct Warehouse/Production identities remain separate checks.
