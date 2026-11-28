@@ -152,6 +152,7 @@ nav:
     - Uses & Where Used: features/where-used.md
   - Integrations:
     - Downloads and Inventor setup: integrations/inventor-downloads.md
+    - Lube Oil System sample: integrations/lube-oil-system-sample.md
     - MatStreamConnect: integrations/matstream-connect.md
     - Inventor BOM import: integrations/inventor-bom.md
     - Inventor 3D model: integrations/inventor-3d-model.md

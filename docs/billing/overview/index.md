@@ -1,71 +1,24 @@
-# Billing overview
+# Company billing
 
-MatStream uses a subscription model based on the number of editor seats 
-you purchase, plus a monthly hosting fee. Viewers are always free and 
-unlimited on all paid plans.
+Each company has one subscription, one payment mandate and one billing cycle. All its workspaces use that plan. Creating another workspace does not create another subscription or hosting charge.
 
----
+The Free plan permits one active workspace. Paid plans permit unlimited workspaces. Archived workspaces do not count towards this limit. The current plan catalogue and price preview in **Manage > Companies** show the available prices and limits.
 
-## Plans
+## Editor seats
 
-| Plan | Editors | Entities | Hosting |
-|---|---|---|---|
-| **Free** | 1 (owner only) | 10,000 | Shared |
-| **Team** | Purchased | 100,000 | Shared |
-| **Professional** | Purchased | 1,000,000 | Dedicated |
-| **Enterprise** | Purchased | Unlimited | Dedicated |
+A purchased seat belongs to one signed-in user. The same user can edit in several workspaces of the company while consuming one seat. Two different users consume two seats. Workspace memberships and group permissions remain separate: owning a seat does not grant access to any other workspace.
 
-Viewers can be added to any workspace on any plan at no extra cost.
+The company pays for its purchased seat capacity, plus its configured company hosting fee. Viewers do not consume editor seats. Hosting prices are taken from the configured plan version, not from the number of workspaces.
 
----
+## Manage billing
 
-## How billing works
+Open **Companies** in MatStream Manage, then select the company. The company Owner can purchase a plan or change seat capacity. The Owner and company Admins can maintain billing details and view company invoices.
 
-Your monthly bill has two parts:
+Additional paid seats become available after payment. A quotation waiting for payment does not increase capacity. Existing companies retain their plan version when the provider publishes new prices.
 
-- **Editor seats** — the number of editor licences you have purchased, 
-  billed at a fixed rate per seat per month
-- **Hosting** — a flat monthly fee depending on whether your workspace 
-  runs on a shared or dedicated server
+Recurring invoices are generated seven days before the next billing date. Payment is collected using the company's saved mandate.
 
-### Example (Team plan, 3 editor seats)
-3 editor seats × €19.95   = €59.85
-Shared hosting             = €9.95
-Subtotal                   = €69.80
-VAT (21% NL)               = €14.66
-Total                      = €84.46
-
----
-
-## Billing cycle
-
-Billing runs monthly on the same day each month — your **billing anchor 
-day**. This is set to the day of your first payment and never changes.
-
-Seven days before your billing date, MatStream sends you an invoice by 
-email so you know what is coming. On the billing date itself, the amount 
-is charged automatically to your payment method — no action is needed.
-
----
-
-## VAT
-
-MatStream is a Dutch company. VAT is applied as follows:
-
-| Your location | VAT number | Rate |
-|---|---|---|
-| Netherlands | Any | 21% Dutch BTW |
-| EU (outside NL) | Valid VAT number | 0% — reverse charge |
-| EU (outside NL) | No VAT number | 21% |
-| Outside EU | N/A | 0% |
-
-Your VAT number is stored on your organisation profile. See 
-[Organisation settings](../organisation.md) for how to add or update it.
-
----
-
-## Next steps
-
-- [Upgrading your plan](../upgrading.md) — choose a plan and set up payment
-- [Invoices](../invoices.md) — view and download your invoices
-- [Organisation settings](../organisation.md) — billing address and VAT number
+- [Choose or change a plan](../upgrading.md)
+- [Invoices and payment failures](../invoices.md)
+- [Company details and roles](../organisation.md)
+- [Workspaces and your account](../workspaces-and-account.md)

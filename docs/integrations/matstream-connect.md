@@ -296,3 +296,19 @@ Connect acts with the user's permissions. A configured profile, property ID, or 
 - [Inventor 3D model](inventor-3d-model.md) — the 3D model rule
 - [Import Definitions](../features/import-definitions.md) — what each publish profile does
 - [Files & documents](../entities/files.md) — opening and checking in files through Connect
+
+### Balanced 3D size target
+
+In **Inventor Model Item > model previews**, administrators can select **Balanced** and set **Balanced target size (MB)**. The default target is **10 MB** (1 MB = 1,000,000 bytes); set it to **0** to disable the size target. Full quality keeps the original export. Existing profile settings and customizations are retained when setup is rerun.
+
+Balanced starts with its normal reduction and, when necessary, progressively reduces detail toward the file size target. Each attempt starts from the original GLB and retains the same geometric deviation limit (approximately 0.1% of each mesh's extent). Every component, placement and material is retained. Files larger than the target are processed even if below the configured optimization threshold. A triangle count is also a goal, subject to these protections.
+
+If the target cannot be reached within the quality limit, Connect uploads the smallest acceptable result and returns a warning containing the target and actual size. Unsupported GLB features retain the original file with a warning when it exceeds the target. The publication receipt includes target bytes, whether the target was reached, actual bytes and component counts. The source CAD/export, BOM and drawing PDFs are unchanged.
+
+### Vault publishing settings
+
+**Tools > MatStream > iLogic rules** contains only the drawing and model iLogic rule paths. Test the same rules in desktop Inventor before using them in Job Processor. Set profile names in `ModelImportProfileName()` inside each rule and `BomImportProfileName()` inside the drawing rule. Defaults are **Inventor Model Item** and **Inventor Parts List**; lookup rules, mappings, classification and automations remain editable in those workspace profiles.
+
+Publishing always uses iLogic and is never validation-only. Attributed manual publishing of checked-in files before release is always allowed; automatic lifecycle jobs still require a released, consumable iteration. Legacy worker switches and profile overrides are ignored. Connect is discovered from its installation and supplies the active workspace and API key. Operational source identity and retry receipts are retained internally.
+
+Release account capture automatically follows configured lifecycle Custom Job Types, including multiple release transitions. Configure `MatStream.PublishReleasedDrawing` and `MatStream.PublishReleasedModel` using Vault's normal lifecycle administration. The **Release account status** window is informational: there are no client-side enable switches or transition selectors. Vault creates the jobs and the extension records the initiating Autodesk account for permission checks. No existing lifecycle Custom Job Types are removed or rewritten.

@@ -1,112 +1,37 @@
-# Managing workspaces and your account
+# Workspaces and your account
 
-**MatStream Manage** is where you create and look after workspaces, plans, organisations and your own account. This page covers the day-to-day controls and the destructive actions: transferring a workspace, deleting a workspace or an organisation, and deleting your account.
+## Create a workspace
 
-For plans and pricing see [Upgrading your plan](upgrading.md); for invoices see [Invoices](invoices.md).
+Open **Manage > Workspaces**, select the company, then choose **New workspace**. If you have no company, enter a company name before creating your first workspace.
 
----
+The company Owner can create workspaces. Company Admins can create them while the company setting permits it. Free permits one active workspace; paid plans permit unlimited workspaces. The server enforces the limit even if an old screen still offers the action.
 
-## The workspace card
+Each workspace has its own members and groups. The creator becomes workspace Owner and receives Editor access if they already hold a company seat or one is available; otherwise they become a Viewer. No other company user is automatically added.
 
-Each workspace you belong to appears as a card on the **Workspaces** page. A card shows:
+On Free, workspace names and slugs are locked after creation. Paid company plans unlock them. Changing a slug breaks existing workspace links.
 
-- the workspace name, its plan and, if you are not the owner, **Owner: *email*** so you know who to ask;
-- a blue notice when a plan change is scheduled, for example *Upgrading to … on 14 Nov 2026*;
-- usage figures — **Entities, Versions, Files, File size, Users** and **Categories**. Click the circular arrow to **Refresh stats**;
-- the workspace address, which opens the workspace in a new tab;
-- for the **owner** only, the actions **Setup Wizard**, **Upgrade plan** (or **Change plan** once on a paid plan), and a trash icon to **Delete workspace**.
+## Company Owners and workspace access
 
-Click **+ New workspace** to create another. The **Show the next-steps tour** checkbox beside it turns the first-workspace guidance back on.
+A company Owner can see the company's workspace list, archive a workspace, or assign another active workspace member as its Owner. A company role alone does not grant access to workspace data. Workspace administration continues to use workspace roles.
 
-### Workspace details
+## Transfer workspace ownership
 
-Open a workspace to edit its **Name**, **Slug** (used in the web address) and **Description**. The dialog also shows the **Plan**, **Last activity**, and who created and last modified the workspace and when.
+A workspace Owner or company Owner can transfer an active workspace to an existing active member. The outgoing workspace Owner becomes an Admin. The recipient keeps their current Editor or Viewer access.
 
-On the **Free** plan the name and slug are locked (a padlock appears with the tooltip *Not editable on FREE*). They unlock when you move to a paid plan. A new workspace's slug is generated from its name and checked for availability as you type: a green tick means it is free, a red cross means it is taken.
+Company billing does not change: the subscription, invoices, payment mandate and billing date stay with the company. This does not move the workspace to a different company.
 
-### Organisation
+## Archive a workspace
 
-The **Organisation** drop-down on the workspace dialog chooses which billing profile — company name, billing address, VAT number — the workspace is invoiced under. Next to it:
+Use the workspace card's delete action and confirm its slug. The workspace is archived, starts its retention period and stops counting towards active workspace and seat usage. Export anything needed before deletion; see [Backup and restore](../admin/backup-restore.md).
 
-| Button | Action |
-|---|---|
-| **+** | Add a new organisation. See [Organisation settings](organisation.md) for the fields and VAT validation. |
-| Pencil | Edit the selected organisation |
-| **×** | Delete the selected organisation. If the delete is refused, the dialog shows the reason. |
-
-For a brand-new workspace the organisation controls are disabled until the workspace has been saved once.
-
----
-
-## Make someone else the owner
-
-Only the **owner** can transfer a workspace. In **User Licenses**, every active member who is not already the owner has a **Make owner** link.
-
-1. Click **Make owner** beside the member.
-2. Read the confirmation: *the member will become the owner of the workspace*. It also lists what moves with it.
-3. Click **Transfer ownership**.
-
-What changes:
-
-- **You become an Admin** of the workspace.
-- **The subscription and its invoices follow the owner.** From now on the new owner is the billing contact.
-- **Only the new owner can transfer it back.**
-
-Transferring ownership is also the way to free yourself from a workspace before you [delete your account](#delete-your-account).
-
----
-
-## Delete a workspace
-
-Only the owner sees the trash icon on the card.
-
-1. Click the trash icon. The **Delete workspace** dialog opens.
-2. Read the warning: **this action cannot be undone**, and the workspace and all its configuration are archived immediately.
-3. Type the workspace **slug** exactly to confirm, then click **Delete workspace**. A mismatch shows *Slug does not match — please type it exactly.*
-
-Because deletion is permanent, export what you need first. See [Backup and restore](../admin/backup-restore.md).
-
-!!! tip "Free plan limit"
-    You can hold only one Free workspace. To move a second workspace to Free you must delete the existing Free workspace first; the plan dialog says so.
-
----
+Archiving a workspace never cancels the company subscription. Other workspaces and their billing continue. Manage company cancellation separately on **Companies**.
 
 ## Delete your account
 
-Open **Account** in Manage (**Your account**). The **Delete your account** card first checks whether anything stands in the way.
+Open **Account**. Closure is blocked while you own an active workspace or a company with workspaces, billing history or a paid plan. Transfer the relevant ownership first. Archived workspaces and retained company invoices also require a company Owner.
 
-### If you still own workspaces
+An unused Free company without workspaces or invoice history can be removed with the account. Other company and workspace memberships are removed. Existing workspace data and its history remain in the workspace.
 
-An account cannot be deleted while it owns a workspace, because a workspace must always have an owner. The card lists each workspace you own and asks you to either **delete it** or **hand it to another member** (*User Licenses → Make owner*). A **Go to workspaces** button takes you there. Once you own nothing, the card shows the delete controls.
+## Free-company limit
 
-### What deleting does
-
-- Your account, sign-in details and membership of every workspace are **permanently removed**.
-- **Issued invoices are kept** for legal retention, but you can no longer reach them in Manage.
-- **Work you created stays** in its workspace and remains attributed to your name in its history.
-- **Files or folders shared with you stop opening.** Whoever shared them can invite you again if you return.
-- **Share links sent to your address stop opening.**
-
-### Your API keys
-
-If you created API keys, the card lists them in a table with a **What happens** choice per key:
-
-| Choice | Result |
-|---|---|
-| **Revoke** (default) | The key stops working immediately. |
-| **Hand to *email*** | Available when another owner exists. Creator stewardship transfers to that person; the key stays scoped to the same workspace. |
-
-Workspace keys do not sign in as a bound account. Each data operation supplies its executing user, whose membership and permissions are checked separately. Revoking a key still interrupts integrations that use it. See [API keys](../admin/api-keys.md).
-
-### Confirm
-
-Click **Delete my account…**. In the dialog, type your email address exactly, enter your password, and click **Delete my account**. **This cannot be undone.** After it completes you are signed out.
-
----
-
-## Related
-
-- [Upgrading your plan](upgrading.md)
-- [Organisation settings](organisation.md)
-- [Editor seats](../admin/editor-seats.md)
-- [API keys](../admin/api-keys.md)
+A person may create or acquire at most one Free company, and cannot voluntarily downgrade another company to Free while already owning one. Automatic downgrade after non-payment is an exception; it does not delete data or prevent existing editors from working. Further growth is limited by each company's resulting plan.

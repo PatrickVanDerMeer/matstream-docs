@@ -1,5 +1,7 @@
 # Inventor BOM import
 
+For a complete downloadable CAD example, follow the [Lube Oil System sample](lube-oil-system-sample.md).
+
 For a step-by-step example using existing fittings and a new part, follow the [Inventor assembly and BOM workflow](../workflows/inventor-assembly-bom.md).
 
 MatStream imports drawings and their bills of materials straight from Autodesk Inventor: an iLogic rule exports what Inventor knows, and the [MatStreamConnect](matstream-connect.md) desktop app hands it to MatStream through an [Import Definition](../features/import-definitions.md). No manual data entry, no Excel round-trip by hand.
@@ -283,15 +285,272 @@ End Function
 ### `MatStream_PublishDrawing.iLogicVb`
 
 ```vb
+' Canonical drawing rule for desktop Inventor and Vault Inventor Server.
+' Test this file on the laptop, then copy the same file to the worker's configured rule path.
 Sub Main()
     If ThisDoc.Document.DocumentType <> DocumentTypeEnum.kDrawingDocumentObject Then
-        MsgBox("Open a drawing first.", vbExclamation, "MatStream")
-        Return
+        Throw New System.InvalidOperationException("Open a saved Inventor drawing first.")
     End If
-
-    iLogicVb.RunExternalRule("MatStream_PublishDrawingAsPdf.iLogicVb")
-    iLogicVb.RunExternalRule("MatStream_PublishDrawingPartsList.iLogicVb")
+    If String.IsNullOrWhiteSpace(ThisDoc.Document.FullFileName) Then
+        Throw New System.InvalidOperationException("Save the drawing before publishing.")
+    End If
+    Dim folder As String = Argument("MatStream.OutputDirectory", System.IO.Path.Combine(System.IO.Path.GetTempPath(), "MatStream", "iLogic", System.Guid.NewGuid().ToString("N")))
+    System.IO.Directory.CreateDirectory(folder)
+    Dim correlation As String = Argument("MatStream.CorrelationId", System.Guid.NewGuid().ToString("D"))
+    Dim action As String = Argument("MatStream.Action", "ExportAndPublish")
+    If action <> "Export" AndAlso action <> "Publish" AndAlso action <> "ExportAndPublish" Then
+        Throw New System.InvalidOperationException("Unknown MatStream rule action.")
+    End If
+    If action <> "Publish" AndAlso System.IO.File.Exists(System.IO.Path.Combine(folder,"rule-skip.json")) Then System.IO.File.Delete(System.IO.Path.Combine(folder,"rule-skip.json"))
+    If action <> "Publish" Then ExportBundle(folder, correlation)
+    If action <> "Publish" AndAlso System.IO.File.Exists(System.IO.Path.Combine(folder,"rule-skip.json")) Then Return
+    If action <> "Export" Then PublishBundle(folder, correlation)
 End Sub
+
+Function Argument(name As String, fallback As String) As String
+    If RuleArguments.Exists(name) Then Return System.Convert.ToString(RuleArguments(name))
+    Return fallback
+End Function
+
+Function PropertyText(setName As String, name As String) As String
+    Return DocumentProperty(ThisDoc.Document, setName, name)
+End Function
+
+Function DocumentProperty(document As Document, setName As String, name As String) As String
+    Try
+        Return System.Convert.ToString(document.PropertySets.Item(setName).Item(name).Value)
+    Catch
+        Return ""
+    End Try
+End Function
+
+Function JsonString(value As String) As String
+    Dim s As String = If(value, "")
+    s = s.Replace("\", "\\").Replace("""", "\""").Replace(vbCr, "\r").Replace(vbLf, "\n").Replace(vbTab, "\t")
+    Return """" & s & """"
+End Function
+
+Function JsonObject(values As System.Collections.Generic.Dictionary(Of String, String)) As String
+    Dim entries As New System.Collections.Generic.List(Of String)
+    For Each entry In values
+        entries.Add(JsonString(entry.Key) & ":" & JsonString(entry.Value))
+    Next
+    Return "{" & String.Join(",", entries) & "}"
+End Function
+
+Function ComponentMetadata(row As PartsListRow) As System.Collections.Generic.Dictionary(Of String, String)
+    Dim result As New System.Collections.Generic.Dictionary(Of String, String)(System.StringComparer.OrdinalIgnoreCase)
+    Dim paths As New System.Collections.Generic.HashSet(Of String)(System.StringComparer.OrdinalIgnoreCase)
+    Try
+        For Each reference As DrawingBOMRow In row.ReferencedRows
+            If reference.Custom OrElse reference.Virtual Then Throw New System.InvalidOperationException("No concrete model")
+            For Each definition As Object In reference.BOMRow.ComponentDefinitions
+                Dim document As Document = definition.Document
+                Dim kind As String = If(document.DocumentType = DocumentTypeEnum.kAssemblyDocumentObject, "Assembly", "Part")
+                If document.DocumentType <> DocumentTypeEnum.kAssemblyDocumentObject AndAlso document.DocumentType <> DocumentTypeEnum.kPartDocumentObject Then Throw New System.InvalidOperationException("Unsupported component")
+                Dim modelType As String = kind
+                If document.DocumentType = DocumentTypeEnum.kAssemblyDocumentObject AndAlso System.Convert.ToInt32(definition.Type) = CInt(ObjectTypeEnum.kWeldmentComponentDefinitionObject) Then modelType = "Weld Assembly"
+                Dim current As New System.Collections.Generic.Dictionary(Of String, String) From {
+                    {"Model Document Type", kind}, {"Model Type", modelType}, {"Model Subtype", document.SubType},
+                    {"Model BOM Structure", CType(System.Convert.ToInt32(reference.BOMRow.BOMStructure), BOMStructureEnum).ToString()}}
+                For Each entry In current
+                    If result.ContainsKey(entry.Key) AndAlso result(entry.Key) <> entry.Value Then Throw New System.InvalidOperationException("Conflicting merged models")
+                    result(entry.Key) = entry.Value
+                Next
+                If result("Model BOM Structure") = "kVariesBOMStructure" Then Throw New System.InvalidOperationException("Conflicting BOM structures")
+                paths.Add(document.FullFileName)
+            Next
+        Next
+        If paths.Count = 0 Then Throw New System.InvalidOperationException("No component model")
+        Dim quoted As New System.Collections.Generic.List(Of String)
+        For Each path In paths
+            quoted.Add(JsonString(path))
+        Next
+        result("Component Model Paths") = "[" & String.Join(",", quoted) & "]"
+        result("Component Metadata Status") = "Valid"
+    Catch
+        result.Clear()
+        result("Component Metadata Status") = "Unavailable or ambiguous"
+    End Try
+    Return result
+End Function
+
+Sub ExportBundle(folder As String, correlation As String)
+    Dim drawing As DrawingDocument = ThisDoc.Document
+    Dim host As Object = drawing.Parent
+    If RuleArguments.Exists("MatStream.Inventor") Then host = RuleArguments("MatStream.Inventor")
+    Dim stem As String = System.IO.Path.GetFileNameWithoutExtension(drawing.FullFileName)
+    Dim pdf As String = System.IO.Path.Combine(folder, stem & ".pdf")
+    Dim bom As String = System.IO.Path.Combine(folder, stem & "_BOM.xlsx")
+    Dim meta As String = System.IO.Path.Combine(folder, stem & "_meta.json")
+    Dim rowPath As String = System.IO.Path.Combine(folder, "parts-list.json")
+    Dim metadata As New System.Collections.Generic.Dictionary(Of String, String)
+    metadata.Add("Part Number", PropertyText("Design Tracking Properties", "Part Number"))
+    metadata.Add("Description", PropertyText("Design Tracking Properties", "Description"))
+    metadata.Add("Revision", PropertyText("Inventor Summary Information", "Revision Number"))
+    metadata.Add("Author", PropertyText("Inventor Summary Information", "Author"))
+    metadata.Add("Title", PropertyText("Inventor Summary Information", "Title"))
+    metadata.Add("Company", PropertyText("Inventor Document Summary Information", "Company"))
+    metadata.Add("Project", PropertyText("Design Tracking Properties", "Project"))
+
+    Dim parts As PartsList = Nothing
+    For Each sheet As Sheet In drawing.Sheets
+        For Each candidate As PartsList In sheet.PartsLists
+            If parts IsNot Nothing Then Throw New System.InvalidOperationException("Select a drawing with one populated parts list.")
+            parts = candidate
+        Next
+    Next
+    If parts Is Nothing OrElse parts.PartsListRows.Count = 0 Then Throw New System.InvalidOperationException("The drawing has no populated parts list.")
+    Dim model As Document = parts.ReferencedDocumentDescriptor.ReferencedDocument
+    If model Is Nothing OrElse (model.DocumentType <> DocumentTypeEnum.kAssemblyDocumentObject AndAlso model.DocumentType <> DocumentTypeEnum.kPartDocumentObject) Then
+        Throw New System.InvalidOperationException("The parts list must identify one saved part or assembly model.")
+    End If
+    For Each sheet As Sheet In drawing.Sheets
+        For Each view As DrawingView In sheet.DrawingViews
+            If view.ReferencedDocumentDescriptor IsNot Nothing AndAlso Not String.Equals(view.ReferencedDocumentDescriptor.ReferencedDocument.FullFileName, model.FullFileName, System.StringComparison.OrdinalIgnoreCase) Then
+                Throw New System.InvalidOperationException("Drawings referencing multiple root models need an explicit publishing policy.")
+            End If
+        Next
+    Next
+    If SkipUnidentifiedModel(model, folder, correlation, "Drawing") Then Return
+    If String.IsNullOrWhiteSpace(metadata("Part Number")) Then Throw New System.InvalidOperationException("The drawing's Part Number is missing.")
+    metadata.Add("Drawing Part Number", metadata("Part Number"))
+    metadata.Add("Drawing Revision", metadata("Revision"))
+    metadata.Add("Model File Path", model.FullFileName)
+    metadata.Add("Model Part Number", DocumentProperty(model, "Design Tracking Properties", "Part Number"))
+    metadata.Add("Model Revision", DocumentProperty(model, "Inventor Summary Information", "Revision Number"))
+    metadata.Add("Model Document Type", If(model.DocumentType = DocumentTypeEnum.kAssemblyDocumentObject, "Assembly", "Part"))
+    Dim modelType As String = metadata("Model Document Type")
+    If model.DocumentType = DocumentTypeEnum.kAssemblyDocumentObject AndAlso System.Convert.ToInt32(CType(model, Object).ComponentDefinition.Type) = CInt(ObjectTypeEnum.kWeldmentComponentDefinitionObject) Then modelType = "Weld Assembly"
+    metadata.Add("Model Type", modelType)
+    metadata.Add("Model Subtype", model.SubType)
+    metadata.Add("Model BOM Structure", CType(System.Convert.ToInt32(CType(model, Object).ComponentDefinition.BOMStructure), BOMStructureEnum).ToString())
+    If String.IsNullOrWhiteSpace(metadata("Model Part Number")) Then Throw New System.InvalidOperationException("The referenced model's Part Number is missing.")
+    metadata("Part Number") = metadata("Model Part Number")
+    metadata("Stock Number") = DocumentProperty(model, "Design Tracking Properties", "Stock Number")
+    metadata("Description") = DocumentProperty(model, "Design Tracking Properties", "Description")
+    metadata("Company") = DocumentProperty(model, "Inventor Document Summary Information", "Company")
+    Dim titles As New System.Collections.Generic.HashSet(Of String)(System.StringComparer.OrdinalIgnoreCase)
+    For Each column As PartsListColumn In parts.PartsListColumns
+        If Not titles.Add(column.Title) Then Throw New System.InvalidOperationException("Parts-list column headings must be unique.")
+    Next
+    Dim rows As New System.Collections.Generic.List(Of String)
+    For Each row As PartsListRow In parts.PartsListRows
+        Dim values As New System.Collections.Generic.Dictionary(Of String, String)
+        For index As Integer = 1 To parts.PartsListColumns.Count
+            values.Add(parts.PartsListColumns.Item(index).Title, System.Convert.ToString(row.Item(index).Value))
+        Next
+        For Each entry In ComponentMetadata(row)
+            values(entry.Key) = entry.Value
+        Next
+        rows.Add(JsonObject(values))
+    Next
+    Dim translator As TranslatorAddIn = host.ApplicationAddIns.ItemById("{0AC6FD96-2F4D-42CE-8BE0-8AEA580399E4}")
+    If Not translator.Activated Then translator.Activate()
+    Dim context As TranslationContext = host.TransientObjects.CreateTranslationContext()
+    context.Type = IOMechanismEnum.kFileBrowseIOMechanism
+    Dim options As NameValueMap = host.TransientObjects.CreateNameValueMap()
+    If translator.HasSaveCopyAsOptions(drawing, context, options) Then options.Value("Sheet_Range") = PrintRangeEnum.kPrintAllSheets
+    Dim medium As DataMedium = host.TransientObjects.CreateDataMedium()
+    medium.FileName = pdf
+    translator.SaveCopyAs(drawing, context, options, medium)
+    If System.IO.File.Exists(bom) Then System.IO.File.Delete(bom)
+    parts.Export(bom, PartsListFileFormatEnum.kMicrosoftExcel)
+    System.IO.File.WriteAllText(meta, JsonObject(metadata), New System.Text.UTF8Encoding(False))
+    System.IO.File.WriteAllText(rowPath, "[" & String.Join(",", rows) & "]", New System.Text.UTF8Encoding(False))
+
+    Dim bundle As New System.Collections.Generic.Dictionary(Of String, String)
+    bundle.Add("CorrelationId", correlation)
+    bundle.Add("MetadataPath", meta)
+    bundle.Add("PdfPath", pdf)
+    bundle.Add("BomPath", bom)
+    bundle.Add("PartsListPath", rowPath)
+    bundle.Add("MetadataProfile", ModelImportProfileName())
+    bundle.Add("BomProfile", BomImportProfileName())
+    bundle.Add("ExecutingUserEmail", Argument("MatStream.ExecutingUserEmail", ""))
+    bundle.Add("VaultContextPath", Argument("MatStream.VaultContextPath", ""))
+    Dim validationOnly As Boolean = False
+    Dim json As String = JsonObject(bundle)
+    json = json.Substring(0, json.Length - 1) & ",""SchemaVersion"":1,""ValidateOnly"":" & validationOnly.ToString().ToLowerInvariant() & "}"
+    System.IO.File.WriteAllText(System.IO.Path.Combine(folder, "rule-bundle.json"), json, New System.Text.UTF8Encoding(False))
+End Sub
+
+Function Quote(value As String) As String
+    If value.Contains("""") OrElse value.Contains(vbCr) OrElse value.Contains(vbLf) Then Throw New System.InvalidOperationException("Invalid command argument.")
+    Return """" & value & """"
+End Function
+
+Function ConnectExecutable() As String
+    Dim configured As String = Argument("MatStream.ConnectExecutable", "")
+    If Not String.IsNullOrWhiteSpace(configured) Then Return configured
+    ' iLogic 2025 does not automatically reference Microsoft.Win32.Registry.
+    ' Resolve the runtime type so the same rule also works without extra AddReference paths.
+    Dim registryType As System.Type = System.Type.GetType("Microsoft.Win32.Registry, Microsoft.Win32.Registry", False)
+    If registryType Is Nothing Then registryType = System.Type.GetType("Microsoft.Win32.Registry, mscorlib", True)
+    Dim path As Object = registryType.GetMethod("GetValue", New System.Type() {GetType(String), GetType(String), GetType(Object)}).Invoke(Nothing,
+        New Object() {"HKEY_CURRENT_USER\Software\MatStream\MatStreamConnect", "ExecutablePath", Nothing})
+    If path Is Nothing Then Throw New System.InvalidOperationException("Launch MatStream Connect first, or configure its executable path.")
+    Return path.ToString().Trim(""""c)
+End Function
+
+Sub PublishBundle(folder As String, correlation As String)
+    Dim bundle As String = System.IO.Path.Combine(folder, "rule-bundle.json")
+    Dim result As String = System.IO.Path.Combine(folder, "rule-result.json")
+    If System.IO.File.Exists(result) Then System.IO.File.Delete(result)
+    Dim unattended As Boolean = False
+    Boolean.TryParse(Argument("MatStream.Unattended", "False"), unattended)
+    Dim command As String = If(unattended, "--headless-bundle ", "--publish-bundle ") & Quote(bundle) & " --result " & Quote(result)
+    Dim start As New System.Diagnostics.ProcessStartInfo(ConnectExecutable(), command)
+    start.UseShellExecute = False
+    start.CreateNoWindow = True
+    start.WindowStyle = System.Diagnostics.ProcessWindowStyle.Hidden
+    Using process As System.Diagnostics.Process = System.Diagnostics.Process.Start(start)
+        If unattended AndAlso Not process.WaitForExit(330000) Then
+            process.Kill()
+            Throw New System.TimeoutException("MatStream Connect publishing timed out.")
+        End If
+        If unattended AndAlso process.ExitCode <> 0 Then Throw New System.InvalidOperationException("MatStream Connect rejected the rule bundle. Inspect rule-result.json and the worker log.")
+        Dim watch As System.Diagnostics.Stopwatch = System.Diagnostics.Stopwatch.StartNew()
+        While Not System.IO.File.Exists(result)
+            If watch.Elapsed.TotalMinutes > 6 Then Throw New System.TimeoutException("MatStream Connect did not return a completed result.")
+            System.Threading.Thread.Sleep(100)
+        End While
+    End Using
+    Dim response As String = System.IO.File.ReadAllText(result)
+    If Not System.Text.RegularExpressions.Regex.IsMatch(response, """CorrelationId""\s*:\s*""" & System.Text.RegularExpressions.Regex.Escape(correlation) & """") OrElse
+        Not System.Text.RegularExpressions.Regex.IsMatch(response, """Success""\s*:\s*true") Then
+        Throw New System.InvalidOperationException("MatStream Connect returned a failed or mismatched publication result.")
+    End If
+End Sub
+
+' Strict reads: an inaccessible property is an error, not an intentional empty identity.
+Function SkipUnidentifiedModel(model As Document, folder As String, correlation As String, operation As String) As Boolean
+    Dim partNumber As String = System.Convert.ToString(model.PropertySets.Item("Design Tracking Properties").Item("Part Number").Value)
+    Dim stockNumber As String = System.Convert.ToString(model.PropertySets.Item("Design Tracking Properties").Item("Stock Number").Value)
+    Return WriteSkipResult(folder, correlation, operation, partNumber, stockNumber)
+End Function
+
+Function WriteSkipResult(folder As String, correlation As String, operation As String, partNumber As String, stockNumber As String) As Boolean
+    If Not String.IsNullOrWhiteSpace(partNumber) OrElse Not String.IsNullOrWhiteSpace(stockNumber) Then Return False
+    Dim validationOnly As Boolean = False
+    Dim values As New System.Collections.Generic.Dictionary(Of String,String) From {
+        {"CorrelationId",correlation},{"Operation",operation},{"PartNumber",""},{"StockNumber",""},
+        {"Message","Skipped: both Part Number and Stock Number are empty."}}
+    Dim json As String = JsonObject(values)
+    json = json.Substring(0,json.Length-1) & ",""SchemaVersion"":1,""ValidationOnly"":" & validationOnly.ToString().ToLowerInvariant() & "}"
+    System.IO.File.WriteAllText(System.IO.Path.Combine(folder,"rule-skip.json"),json,New System.Text.UTF8Encoding(False))
+    System.Diagnostics.Trace.WriteLine("Skipped: both Part Number and Stock Number are empty.")
+    Return True
+End Function
+
+' Import Profile selection belongs to this tested rule (desktop and Job Processor).
+Function ModelImportProfileName() As String
+    Return "Inventor Model Item"
+End Function
+
+Function BomImportProfileName() As String
+    Return "Inventor Parts List"
+End Function
 ```
 
 ### `MatStream_Publish3DModel.iLogicVb`

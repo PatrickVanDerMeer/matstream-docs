@@ -25,16 +25,24 @@ Extract the package to a writable folder, run `MatStreamConnect.exe`, and add it
 
 ## Inventor external rules
 
-[Download the five iLogic rules](../downloads/MatStream-Inventor-iLogic.zip)
+[Download the shared iLogic rules](../downloads/MatStream-Inventor-iLogic.zip)
 
-1. Extract all five `.iLogicVb` files into a permanent folder, such as `%LOCALAPPDATA%\MatStream\iLogic`.
+1. Extract all six `.iLogicVb` files into a permanent folder, such as `%LOCALAPPDATA%\MatStream\iLogic`.
 2. In Inventor, open **Tools → Options → iLogic Configuration** and add the folder to **External Rule Directories**. Find the rules on the iLogic browser's **External Rules** tab.
-3. Keep all five files together: the drawing rules call each other. Launch Connect once before running them.
+3. Keep all six files together: the drawing rules call each other. Launch Connect once before running them.
 4. Configure [Import Definitions](inventor-bom.md#import-definitions): the default profile names are **Inventor Model Item** and **Inventor Parts List**. Match the profile names and field mappings to your workspace.
-5. With a saved drawing active, run **MatStream_PublishDrawing**. With a saved part or assembly active, run **MatStream_Publish3DModel**; its configured key must identify an existing MatStream entity. See [3D prerequisites](inventor-3d-model.md#prerequisites).
+5. With a saved drawing active, run **MatStream_PublishDrawing**. With a saved part or assembly active, run **MatStream_PublishModel** to publish metadata and enabled previews. **MatStream_Publish3DModel** is a separate legacy viewer-asset command; its configured key must identify an existing MatStream entity. See [3D prerequisites](inventor-3d-model.md#prerequisites).
 6. Check Connect's **Activity** log and the resulting records. After a successful manual test, optionally assign the appropriate rule to **After Save Document**.
 
 The package also contains **MatStream_WriteMetadata**, **MatStream_PublishDrawingAsPdf**, and **MatStream_PublishDrawingPartsList** for the individual drawing steps.
+
+## Lube Oil System CAD sample
+
+[Download the complete Lube Oil System for Inventor 2025 or later (42.4 MB)](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip) · [SHA-256 checksum](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip.sha256)
+
+Includes **3 assemblies, 25 parts and 2 drawings**, a standalone Inventor project and a file-checksum manifest. The simplified pump has three independent child parts with empty Part Number and Stock Number values for testing the skip-publishing behavior.
+
+Follow the [Lube Oil System sample walkthrough](lube-oil-system-sample.md) to open the project, publish models/PDFs/BOMs through Connect, and optionally test Vault Job Processor. The CAD ZIP contains no Connect installation, API keys or Vault credentials.
 
 ## Updates and moving folders
 
