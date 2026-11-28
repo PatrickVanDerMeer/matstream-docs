@@ -2,7 +2,7 @@
 
 For installation and login, start with [MatStream Connect](matstream-connect.md). For a guided CAD setup, use [Inventor](inventor/index.md).
 
-MatStreamConnect is a small Windows desktop app that bridges local tools — Autodesk Inventor via iLogic, the browser's *Open* links — and the MatStream API. It does what a browser cannot: run commands from a CAD rule, open a stored file in its native application and check it back in, and push files that were just exported on the workstation.
+MatStreamConnect runs in the background on Windows, is accessed through the system tray, and bridges local tools — Autodesk Inventor via iLogic, the browser's *Open* links — and the MatStream API. It does what a browser cannot: run commands from a CAD rule, open a stored file in its native application and check it back in, and push files that were just exported on the workstation.
 
 ---
 
@@ -265,7 +265,7 @@ This endpoint reports status; it does not publish or check files in. It starts i
 
 ## Integration diagnostics reference
 
-The desktop app source is in `MatStreamConnect`. Important implementation entry points:
+The background application source is in `MatStreamConnect`. Important implementation entry points:
 
 | Source file | Responsibility |
 |---|---|

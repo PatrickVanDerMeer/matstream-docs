@@ -46,7 +46,7 @@ The multi-file upload dialog lets you queue and upload several files at once. A 
 
 ## File check-out and check-in (via MatStreamConnect)
 
-For users who need to edit files locally (e.g. open a drawing in AutoCAD and save changes back), MatStream supports a check-out / check-in workflow via the [MatStreamConnect](../integrations/matstream-connect.md) desktop app.
+For users who need to edit files locally (e.g. open a drawing in AutoCAD and save changes back), MatStream supports a check-out / check-in workflow via the [MatStreamConnect](../integrations/matstream-connect.md) background application.
 
 ### Checking out a file
 
@@ -143,7 +143,7 @@ Stored content that no entity version references any longer is cleaned up by a b
 
 ## Related
 
-- [MatStreamConnect](../integrations/matstream-connect.md) — desktop companion for check-out / check-in
+- [MatStreamConnect](../integrations/matstream-connect.md) — background application for check-out / check-in
 - [Explorer](../features/explorer.md) — folder and file navigation
 - [Folders](../features/folders.md) — attach files to project folders
 - [Revisions](revisions.md) — how new revisions relate to file attachments

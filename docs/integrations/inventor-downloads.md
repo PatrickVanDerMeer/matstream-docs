@@ -4,7 +4,7 @@ Start with the [Inventor overview](inventor/index.md) if you are unsure which se
 
 ## 1. MatStream Connect
 
-[Download and install MatStream Connect](matstream-connect.md#installation) on the computer that publishes to MatStream. Connect is the general desktop application; its page covers installation, User login and API key login.
+[Download and install MatStream Connect](matstream-connect.md#installation) on the computer that publishes to MatStream. Connect is the general background application; its page covers installation, User login and API key login.
 
 For desktop publishing, install it on your Inventor workstation. For Vault jobs, install it under the Windows account running Job Processor.
 

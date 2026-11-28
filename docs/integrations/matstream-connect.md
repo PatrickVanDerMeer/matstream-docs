@@ -1,8 +1,24 @@
 # MatStream Connect
 
-MatStream Connect is the Windows companion application for MatStream. It supports browser file opening, check-out/check-in and publishing from desktop tools. **It is a general MatStream application; Inventor is one integration that uses it.**
+MatStream Connect runs in the background on Windows and is accessed through the system tray. It connects MatStream files to the applications installed on your computer: download and check out a file, open it in the default Windows application, edit it, then upload and check it back into MatStream. It also supports publishing from applications such as Inventor.
 
 For Inventor rules and Vault setup, follow the [Inventor integration guide](inventor/index.md).
+
+## Edit a file from MatStream
+
+Use **User login** in Connect for this workflow.
+
+1. In MatStream, click the file attachment's **Open** link and allow the browser to open MatStream Connect if prompted.
+2. Connect downloads a local copy, checks the file out in MatStream and opens it in your default Windows application for that file type, such as Word, Excel or a CAD application.
+3. Edit the file and **save** your changes in that application.
+4. Close the file. When the application releases the local file, Connect automatically uploads the changed copy and checks it back into MatStream as a new file version.
+5. Refresh the file in MatStream and check the result.
+
+Leave Connect running until check-in finishes. If the file was not changed, Connect undoes the checkout instead of creating another version. Automatic handling detects whether the application is holding the file open; you can also select the file in Connect's tray menu and choose **Check in…** manually.
+
+See [file check-out and check-in](../entities/files.md#file-check-out-and-check-in-via-matstreamconnect) for details and recovery after a failed upload.
+
+<!-- Media: connect-edit-file; show Open in MatStream, editing in Windows, and the checked-in result. -->
 
 ## Installation
 
@@ -15,13 +31,13 @@ This portable build includes workspace API-key login and the shared Inventor/Vau
 1. Extract **the entire ZIP** to a permanent folder you can write to. Recommended: `%LOCALAPPDATA%\Programs\MatStream Connect`.
 2. Run **MatStreamConnect.exe**. Keep its supporting files and **Assets** folder beside it.
 3. Complete login below, then confirm the workspace displayed in Connect.
-4. Keep Connect running while a browser action or integration needs it. You can close its window and use its tray icon.
+4. Leave Connect running in the background while a browser action or integration needs it. Use its system-tray icon to open the Activity window or login/settings when needed.
 
 No separate .NET installation or administrator rights are required for this portable application. Windows startup is optional; you do not need to enable it for Inventor rule discovery.
 
 | Where do I install it? | Which account runs it? |
 |---|---|
-| Your workstation, for browser actions or desktop tools | Your Windows account; normally use **User login**. |
+| Your workstation, for browser actions or Windows applications | Your Windows account; normally use **User login**. |
 | The computer running Vault Job Processor | The Windows account that runs Job Processor; use **API key login** for jobs. |
 
 Use one stable installation per Windows account. A computer can have both roles; the integration must use the active login mode and workspace appropriate for its task. Connect does not need to run on the Vault server unless that server also runs Job Processor.
@@ -61,9 +77,9 @@ For Vault jobs, the email comes from the Autodesk account signed into the submit
 
 Use the complete workspace address from your browser. For local development, use the explicit localhost address rather than only a workspace slug. Check the selected workspace before publishing: integrations use the active Connect destination.
 
-## Main window and tray
+## System tray and Activity window
 
-Connect's Activity log shows progress and errors. Refresh the relevant MatStream record after a completed publication to inspect its files and data.
+Open Connect from its system-tray icon when you want to view its Activity log, change settings or sign in. The Activity log shows progress and errors. Refresh the relevant MatStream record after a completed publication to inspect its files and data.
 
 Closing the window can leave Connect running in the Windows notification area. Use its tray icon to reopen it, or **File → Exit** / the tray exit command to stop it completely.
 
@@ -108,3 +124,5 @@ Launch Connect once after moving its folder so browser links and desktop tools d
 <span id="desktop-and-job-processor-installation"></span>
 <span id="troubleshooting"></span>
 <span id="browser-connection-detection"></span>
+
+<span id="main-window-and-tray"></span>

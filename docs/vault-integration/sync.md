@@ -150,5 +150,5 @@ The API key is missing or revoked. Generate a new key under MatStream Manage →
 ## Related
 
 - [Import Definitions](../features/import-definitions.md) — alternative import path using Excel files
-- [MatStreamConnect](../integrations/matstream-connect.md) — desktop companion for Inventor BOM imports
+- [MatStreamConnect](../integrations/matstream-connect.md) — background application for Inventor BOM imports
 - [API Keys](../admin/api-keys.md) — create and manage API keys for integration access

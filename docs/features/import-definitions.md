@@ -133,7 +133,7 @@ Records that exist in MatStream but are not present in the import file are **not
 
 ## Inventor Drawing BOM import (via MatStreamConnect)
 
-Drawings and their parts lists can be published straight from Autodesk Inventor: an iLogic rule writes the drawing's iProperties to a metadata file, exports the PDF and the parts list, and calls the **MatStreamConnect** desktop app, which runs the matching Import Definitions:
+Drawings and their parts lists can be published straight from Autodesk Inventor: an iLogic rule writes the drawing's iProperties to a metadata file, exports the PDF and the parts list, and calls the **MatStreamConnect** background application, which runs the matching Import Definitions:
 
 ```
 Inventor (iLogic rule)
@@ -147,7 +147,7 @@ Inventor (iLogic rule)
 
 Two definitions are involved: a **Main Item** profile for the drawing (`--profile "Inventor Model Item"`) and a **Parts List** profile for its rows (`--profile "Inventor Parts List"`). The `--profile` names must match the definitions' **Name** fields exactly.
 
-The rules, the argument reference and the definition settings are in [Inventor BOM import](../integrations/inventor-bom.md); installation and setup of the desktop app in [MatStreamConnect](../integrations/matstream-connect.md).
+The rules, the argument reference and the definition settings are in [Inventor BOM import](../integrations/inventor-bom.md); installation and setup of the background application in [MatStreamConnect](../integrations/matstream-connect.md).
 
 ---
 
@@ -207,5 +207,5 @@ workspace grant model.
 
 - [Categories](../admin/categories.md) — configure the target categories for imported entities
 - [Numbering schemes](../admin/numbering.md) — schemes used when creating new entities during import
-- [MatStreamConnect](../integrations/matstream-connect.md) — the desktop companion for CAD-triggered imports
+- [MatStreamConnect](../integrations/matstream-connect.md) — the background application for CAD-triggered imports
 - [Vault integration](../vault-integration/sync.md) — alternative import path for Autodesk Vault users
