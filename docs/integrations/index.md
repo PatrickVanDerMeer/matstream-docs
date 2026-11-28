@@ -25,4 +25,4 @@ With Connect, you can open a file from MatStream for editing: the file is downlo
 3. Complete the connection settings and try the first action.
 4. Check the result in MatStream before enabling an automatic workflow.
 
-For a complete business process after importing engineering data, see [Work Flows](../workflows/index.md).
+For a guided setup and first publication, follow the [Autodesk Inventor Integration Workflow](../workflows/inventor-integration/index.md). For a complete business process after importing engineering data, see [Work Flows](../workflows/index.md).

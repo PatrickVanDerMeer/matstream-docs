@@ -2,7 +2,7 @@
 
 Download a complete Inventor example and use it to test model, PDF and BOM publishing to your own MatStream workspace.
 
-[Download the Lube Oil System ZIP (42.4 MB)](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip)
+[Download the Lube Oil System ZIP (42.2 MB)](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip)
 
 [Download the SHA-256 checksum](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip.sha256)
 
@@ -11,7 +11,7 @@ Download a complete Inventor example and use it to test model, PDF and BOM publi
 | Content | Quantity |
 |---|---:|
 | Assemblies | 3 |
-| Parts | 25 |
+| Parts | 24 |
 | Drawings | 2 |
 
 The ZIP also includes a standalone Inventor project, opening instructions and a file-checksum manifest. It preserves the **Designs / MatStream Sample** hierarchy. Both drawings and all assemblies and parts were opened using Autodesk Apprentice **2025.5** after extraction to a different folder, with no missing references or references resolving outside that extraction.
@@ -53,7 +53,7 @@ MatStream-Lube-Oil-System/
             ITM-00006.idw
 ```
 
-The header assembly and drawing are **ITM-00006.iam** and **ITM-00006.idw**. Keep the folder hierarchy intact: two different component files are named **ITM-00005.ipt**. Flattening the folders would overwrite one of them or resolve the wrong component.
+The header assembly and drawing are **ITM-00006.iam** and **ITM-00006.idw**. Keep the folder hierarchy intact so Inventor can resolve the saved component references.
 
 ## Prepare MatStream and Connect
 
@@ -112,7 +112,7 @@ Use a machine with the matching MatStream Vault Client extension, publishing wor
     | IPT / IAM model | `MatStream.PublishReleasedModel` |
     | IDW drawing | `MatStream.PublishReleasedDrawing` |
 
-6. Sign into Autodesk in the releasing **Vault Client**. That Autodesk email must identify a MatStream account allowed to perform the same publishing actions manually. Account capture follows the configured lifecycle jobs automatically; check **Tools → MatStream → Release account status**. Regular Vault users need **Object Get Attributes** and **Object Set Attributes** in addition to their normal file/lifecycle permissions.
+6. Sign into the **MatStream Connect User login** connection on the releasing computer. This MatStream user must be allowed to perform the same publishing actions manually. The Autodesk email is not used for publishing attribution. Account capture follows the configured lifecycle jobs automatically; check **Tools → MatStream → Release account status**. Regular Vault users need **Object Get Attributes** and **Object Set Attributes** in addition to their normal file/lifecycle permissions.
 7. Release a test file and check the job result, captured executing email and published model/PDF/BOM. The API key provides the connection; it does not bypass the executing user's permissions.
 
 Publishing always runs with validation-only off. If you queue one of the three unidentified child parts individually, the worker should complete successfully with the **Skipped** result and no MatStream item creation.

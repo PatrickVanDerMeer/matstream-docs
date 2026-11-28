@@ -33,7 +33,7 @@ Paste the workspace address from your browser, such as `https://app.matstream.co
 
 Create a key in [Manage → Workspaces → API Keys](../admin/api-keys.md), copy its one-time secret, and enter the Client ID and secret on **API key login**. Connect verifies the key and returns only its workspace routing; it receives no user session or bearer token at this stage. The status bar reports an **API key connection**, not an integration user's email.
 
-For a Vault job, the releasing person's Autodesk email travels with the job. Connect exchanges the key plus that executing email for a workspace-scoped token and MatStream checks that person's active account, Editor membership and normal publishing permissions. Free-plan Editors are supported. Missing or unauthorized executing users stop publishing; neither the key creator nor Job Processor's Vault account is used as a fallback.
+For a Vault job, the initiating MatStream Connect User login ID and email travel with the job. Connect exchanges the key plus that executing email for a workspace-scoped token and MatStream checks that person's active account, Editor membership and normal publishing permissions. Free-plan Editors are supported. Missing or unauthorized executing users stop publishing; neither the key creator nor Job Processor's Vault account is used as a fallback.
 
 The key belongs directly to the workspace. Manage has no **Bound User** field or **Publish as releasing user** toggle. Changing workspaces requires a key for the intended workspace. Use **User login** for interactive file check-out/check-in, which needs a normal user session.
 
@@ -49,7 +49,7 @@ A **slug alone always selects the internet service**, even after a local test: `
 
 ## Configuration file
 
-Connection settings are stored next to the executable in `MatStreamConnect.json` and written by the setup window — there is normally no reason to edit the file.
+Worker connection settings remain next to the executable in `MatStreamConnect.json`. User connection settings are stored separately in `%APPDATA%/MatStream/MatStreamConnect/User/connection.json`. The setup window manages both profiles; there is normally no reason to edit these files. Their encrypted credentials are also stored separately, so signing out of the User connection does not remove the worker API key.
 
 | Field | Description |
 |---|---|
@@ -145,7 +145,7 @@ If normal startup cannot establish a connection and setup is cancelled, Connect 
 
 ## Commands
 
-Connect accepts commands on its command line. A running instance receives them (single instance), shows its window and processes them in order; if Connect is not running the command starts it. Everything is reported in the **Activity** log.
+Connect accepts commands on its command line. The appropriate running User or Worker instance receives them, shows its window and processes them in order; if Connect is not running the command starts it. Everything is reported in the **Activity** log.
 
 | Command | Purpose | Documented in |
 |---|---|---|
@@ -251,7 +251,7 @@ Open the main window — the **Activity** tab shows the command and its outcome.
 
 ## Browser connection detection
 
-Connect exposes a local status service on `http://127.0.0.1:38610/` and, where supported, IPv6 loopback `::1` on the same port. The browser uses it to detect Connect and its active connection. The JSON response contains `app`, `loggedIn`, `userEmail`, `workspaceSlug`, `workspaceId`, and `workspaceName`. In User login mode, a status request also attempts to refresh an expired access token. In API-key mode, `loggedIn` indicates a configured key connection; `userEmail` is empty and there is no general bearer session. It does not prove that any particular user may publish.
+The User connection exposes a local status service on `http://127.0.0.1:38610/` (the separate Worker connection uses port `38611`) and, where supported, IPv6 loopback `::1` on the same port. The browser uses it to detect Connect and its active connection. The JSON response contains `app`, `loggedIn`, `userEmail`, `workspaceSlug`, `workspaceId`, and `workspaceName`. In User login mode, a status request also attempts to refresh an expired access token. In API-key mode, `loggedIn` indicates a configured key connection; `userEmail` is empty and there is no general bearer session. It does not prove that any particular user may publish.
 
 This endpoint reports status; it does not publish or check files in. It starts in the normal application startup path; a fresh launch directly with a publish command does not start this service in the current implementation. If the browser cannot detect an otherwise running Connect, inspect the log for a port-binding error and try a normal restart. A successful status response does not prove that a specific checkout or publish succeeded.
 
@@ -313,4 +313,4 @@ If the target cannot be reached within the quality limit, Connect uploads the sm
 
 Publishing always uses iLogic and is never validation-only. Attributed manual publishing of checked-in files before release is always allowed; automatic lifecycle jobs still require a released, consumable iteration. Legacy worker switches and profile overrides are ignored. Connect is discovered from its installation and supplies the active workspace and API key. Operational source identity and retry receipts are retained internally.
 
-Release account capture automatically follows configured lifecycle Custom Job Types, including multiple release transitions. Configure `MatStream.PublishReleasedDrawing` and `MatStream.PublishReleasedModel` using Vault's normal lifecycle administration. The **Release account status** window is informational: there are no client-side enable switches or transition selectors. Vault creates the jobs and the extension records the initiating Autodesk account for permission checks. No existing lifecycle Custom Job Types are removed or rewritten.
+Release account capture automatically follows configured lifecycle Custom Job Types, including multiple release transitions. Configure `MatStream.PublishReleasedDrawing` and `MatStream.PublishReleasedModel` using Vault's normal lifecycle administration. The **Release account status** window is informational: there are no client-side enable switches or transition selectors. Vault creates the jobs and the extension records the signed-in MatStream Connect user for permission checks. No existing lifecycle Custom Job Types are removed or rewritten.

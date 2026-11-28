@@ -43,6 +43,11 @@ nav:
     - Your account menu: getting-started/account-menu.md
   - Work Flows:
     - workflows/index.md
+    - Autodesk Inventor / Vault Integration Workflow:
+      - workflows/inventor-vault-integration/index.md
+      - Autodesk Inventor: workflows/inventor-integration/index.md
+      - Autodesk Job Server: workflows/autodesk-job-server-integration/index.md
+      - Autodesk Vault: workflows/autodesk-vault-integration/index.md
     - Sales Order Workflow:
       - workflows/sales-order/index.md
       - Sales - Create a Sales Order: workflows/create-sales-order.md
@@ -155,10 +160,10 @@ nav:
     - Inventor:
       - integrations/inventor/index.md
       - Publish from Inventor: integrations/inventor/desktop-publishing.md
-      - Vault Workgroup and Professional: integrations/inventor/vault-publishing.md
       - Downloads: integrations/inventor-downloads.md
       - Lube Oil System sample: integrations/lube-oil-system-sample.md
       - Reference:
+        - Vault version compatibility: integrations/inventor/vault-publishing.md
         - PDF and BOM profiles: integrations/inventor-bom.md
         - Legacy 3D-only and check-in previews: integrations/inventor-3d-model.md
         - Separate Vault sync API: vault-integration/sync.md

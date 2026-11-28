@@ -23,7 +23,7 @@ There is no **Bound User** field and no **Publish as releasing user** toggle. Su
 
 Open Connect's **API key login** tab, enter the workspace address, **Client ID** and **Client secret**, and select **Remember me** if the connection must survive a restart. No email is entered on this tab.
 
-Connect checks the key and its workspace routing without creating a user session or obtaining a bearer token. When a Vault job publishes, it sends the Autodesk email captured with that job as the executing user. That email must identify an active, verified MatStream account with an active Editor membership and the permissions required for the operation. Free-plan Editors are supported; a paid subscription is not an extra publishing requirement.
+Connect checks the key and its workspace routing without creating a user session or obtaining a bearer token. When a Vault job publishes, it sends the MatStream user identity captured from Connect User login on the submitting/releasing computer as the executing user. That user must have an active, verified MatStream account with an active Editor membership and the permissions required for the operation. Free-plan Editors are supported; a paid subscription is not an extra publishing requirement.
 
 Use **User login** for interactive file opening, check-out and check-in. See [MatStreamConnect](../integrations/matstream-connect.md#setup-window) for both tabs and saved-credential behavior.
 

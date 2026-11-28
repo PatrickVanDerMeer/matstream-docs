@@ -1,6 +1,8 @@
 # Inventor integration media plan
 
-The public setup instructions work without media. HTML comments mark useful insertion points; do not publish empty image or video placeholders.
+The Inventor Integration workflow now includes actual screenshots captured during the local test on 28 November 2026. They cover wizard selection, Connect connection, the open sample, the configured rule directory, external rules, both first-run security prompts, Library results, the complete 3D model and the header BOM. Files are in `docs/images/inventor-integration/`. No empty media placeholders are published.
+
+The remaining suggestions below are optional additions for the separate installation and Vault guides.
 
 | Guide/step | Suggested media | Show the outcome |
 |---|---|---|

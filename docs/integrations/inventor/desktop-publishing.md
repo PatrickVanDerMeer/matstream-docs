@@ -1,6 +1,6 @@
 # Publish from Inventor
 
-Use this setup to publish from the Inventor computer you work on. Vault is optional. Files managed in Vault Basic, Workgroup or Professional can use this route once you have obtained them locally through your normal Vault workflow.
+Use this setup to publish from the Inventor computer you work on. Vault is optional. Files managed in Vault Basic or Professional can use this route once you have obtained them locally through your normal Vault workflow.
 
 ## 1. Install on the Inventor workstation
 
@@ -41,7 +41,7 @@ The profile names are stored in the rules. `ModelImportProfileName()` selects **
 3. Select **User login** and sign in as yourself.
 4. Confirm that Connect shows the intended workspace before publishing.
 
-Use User login for this first interactive test. The [Vault Job Processor setup](vault-publishing.md) uses a workspace API key and the initiating user's captured email instead.
+Use User login for this first interactive test. The [Autodesk Vault Integration Workflow](../../workflows/autodesk-vault-integration/index.md) uses a workspace API key and the initiating user's captured email instead.
 
 ## 5. Publish one model
 
@@ -65,4 +65,4 @@ Publishing runs immediately; there is no validation-only switch. It does not by 
 
 ## Next step
 
-Use the [Lube Oil System sample](../lube-oil-system-sample.md) for a complete exercise, including three unnamed parts that demonstrate skipping. If desktop publishing is correct and your Vault edition supports jobs, continue with [Vault Workgroup / Professional setup](vault-publishing.md).
+Use the [Lube Oil System sample](../lube-oil-system-sample.md) for a complete exercise, including three unnamed parts that demonstrate skipping. If desktop publishing is correct and your Vault edition supports jobs, continue with the [Autodesk Vault Integration Workflow](../../workflows/autodesk-vault-integration/index.md).

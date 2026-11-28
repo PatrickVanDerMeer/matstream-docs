@@ -26,7 +26,7 @@ See [file check-out and check-in](../entities/files.md#file-check-out-and-check-
 
 [Download the SHA-256 checksum](../downloads/MatStreamConnect-2026-11-28.zip.sha256)
 
-This portable build includes workspace API-key login and the shared Inventor/Vault publishing support described in these guides. The [older GitHub 1.4.0 release](https://github.com/PatrickVanDerMeer/matstream-docs/releases/tag/connect-v1.4.0) predates those updates; use the download above for this setup.
+This portable build includes separate User and Worker API key connections, MatStream user capture for Vault, and shared Inventor/Vault publishing support. The [older GitHub 1.4.0 release](https://github.com/PatrickVanDerMeer/matstream-docs/releases/tag/connect-v1.4.0) predates those updates; use the download above for this setup.
 
 1. Extract **the entire ZIP** to a permanent folder you can write to. Recommended: `%LOCALAPPDATA%\Programs\MatStream Connect`.
 2. Run **MatStreamConnect.exe**. Keep its supporting files and **Assets** folder beside it.
@@ -40,7 +40,7 @@ No separate .NET installation or administrator rights are required for this port
 | Your workstation, for browser actions or Windows applications | Your Windows account; normally use **User login**. |
 | The computer running Vault Job Processor | The Windows account that runs Job Processor; use **API key login** for jobs. |
 
-Use one stable installation per Windows account. A computer can have both roles; the integration must use the active login mode and workspace appropriate for its task. Connect does not need to run on the Vault server unless that server also runs Job Processor.
+Use one stable installation per Windows account. The **User** and **Worker** connections run separately from that same executable, with separate saved settings and credentials. A computer can run both at once. Use the tray menu or login-window button to open the other connection. Connect does not need to run on the Vault server unless that server also runs Job Processor.
 
 <!-- Media: connect-install-folder; show the complete extracted folder and executable. -->
 
@@ -63,13 +63,13 @@ Your normal workspace permissions apply to opening, changing and publishing file
 
 ### API-key connection and publishing
 
-1. A workspace administrator creates an [API key in MatStream Manage](../admin/api-keys.md).
+1. Open the separate **Worker API key connection** from the tray or login window, or start `MatStreamConnect.exe --worker`. A workspace administrator creates an [API key in MatStream Manage](../admin/api-keys.md).
 2. On **API key login**, enter its **Client ID** and one-time **Client secret**, then connect.
 3. Use **Remember me** if the integration should reconnect after restart. The saved key is encrypted for the current Windows user.
 
 There is no Bound User or Executing user email field on this login tab. The key identifies the workspace; the integration provides the initiating user's email with the publication. MatStream checks that user's account and normal publishing permissions. The key does not give them extra permissions or substitute the key creator's identity.
 
-For Vault jobs, the email comes from the Autodesk account signed into the submitting/releasing Vault Client. Follow the [Vault setup guide](inventor/vault-publishing.md) to configure capture and the worker.
+For new Vault jobs, the user ID and email come from **MatStream Connect User login on the submitting/releasing computer**, not the Autodesk account. The worker uses its separate API key connection and applies the captured user’s permissions. Follow the [Autodesk Vault Integration Workflow](../workflows/autodesk-vault-integration/index.md) to configure client account capture and job submission.
 
 <!-- Media: connect-login-tabs; use example values and keep API secrets masked. -->
 
@@ -105,7 +105,7 @@ Launch Connect once after moving its folder so browser links and desktop tools d
 | API key login is rejected | Check the key belongs to that workspace, remains enabled and has the correct secret. |
 | Login works, but publishing is denied | Check the executing user's workspace access and permissions; an API key does not bypass them. |
 | Inventor cannot find Connect | Run Connect once from its permanent installation folder. |
-| Vault job stays pending or fails | Follow the [Job Processor checks](inventor/vault-publishing.md#7-verify-the-first-release) and inspect the job result and Connect Activity. |
+| Vault job stays pending or fails | Follow the [Vault Client checks](../workflows/autodesk-vault-integration/index.md#if-a-job-does-not-finish) and inspect the job result and Connect Activity. |
 
 ## Integration setup and reference
 
