@@ -1,4 +1,6 @@
-# Inventor 3D model
+# Inventor 3D model reference
+
+For the current model-publishing workflow, start with [Publish from Inventor](inventor/desktop-publishing.md). This reference describes the separate older 3D-only command and file check-in previews.
 
 An iLogic rule exports the open part or assembly to GLB and hands it to [MatStreamConnect](matstream-connect.md), which attaches it as the **3D model** of the matching MatStream item. Nothing is checked out or in — MatStream keeps the item, Inventor keeps the file, and the model is just the picture that links them.
 
@@ -27,7 +29,7 @@ Automatic preview requires Inventor installed with a working glTF translator. Co
 
 File check-in is already complete before preview generation runs. Export/upload failures are recorded under `Preview3D` in the log; they do not roll back check-in or produce a file check-in failure. Enable Debug mode to inspect normal export progress, and refresh/reopen the entity to view the result. Missing references or unavailable Inventor/translator can prevent generation; inspect the logged error before retrying.
 
-Optional embedded thumbnail extraction runs in the same post-check-in workflow but independently of GLB generation. Configure its Thumbnail property ID and target in [Connect application settings](matstream-connect.md#application-settings-and-inventor-thumbnails). A thumbnail failure does not prevent a GLB attempt. The iLogic `--publish-model` command itself does not extract or upload thumbnails.
+Optional embedded thumbnail extraction runs in the same post-check-in workflow but independently of GLB generation. Configure its Thumbnail property ID and target in [Connect application settings](matstream-connect-reference.md#application-settings-and-inventor-thumbnails). A thumbnail failure does not prevent a GLB attempt. The iLogic `--publish-model` command itself does not extract or upload thumbnails.
 
 ## Prerequisites
 

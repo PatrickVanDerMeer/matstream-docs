@@ -1,4 +1,6 @@
-# Inventor BOM import
+# Inventor BOM import reference
+
+For installation and a first publication, start with [Publish from Inventor](inventor/desktop-publishing.md). The sections below contain command and mapping details, including the older individual export commands.
 
 For a complete downloadable CAD example, follow the [Lube Oil System sample](lube-oil-system-sample.md).
 
@@ -119,7 +121,7 @@ Four external rules in Inventor's rules folder. One does the work per step; `Mat
 | `MatStream_PublishDrawingPartsList` | metadata → parts-list Excel export → `--publish-children --profile "Inventor Parts List"` |
 | `MatStream_PublishDrawing` | runs the two above; attach it to **After Save Document** to publish on every save |
 
-The shared helper `FindMatStreamConnectExe` (registry lookup through `WScript.Shell`) is shown on the [MatStreamConnect](matstream-connect.md#calling-connect-from-ilogic) page and repeated in each rule so every rule stands on its own.
+The shared helper `FindMatStreamConnectExe` (registry lookup through `WScript.Shell`) is shown on the [MatStreamConnect](matstream-connect-reference.md#calling-connect-from-ilogic) page and repeated in each rule so every rule stands on its own.
 
 ### `MatStream_WriteMetadata.iLogicVb`
 

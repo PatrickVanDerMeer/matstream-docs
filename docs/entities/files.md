@@ -82,7 +82,7 @@ A warning displays the recovered path. If moving the file fails, the local copy 
 
 ### Inventor assets after check-in
 
-A successful check-in of `.ipt` or `.iam` starts background GLB generation for the version returned by check-in. With an Inventor Thumbnail property configured, Connect also extracts and uploads the embedded thumbnail. Asset failures are logged and do not undo the file check-in. See [Inventor automatic previews](../integrations/inventor-3d-model.md#automatic-preview-after-inventor-check-in) and [Connect application settings](../integrations/matstream-connect.md#application-settings-and-inventor-thumbnails).
+A successful check-in of `.ipt` or `.iam` starts background GLB generation for the version returned by check-in. With an Inventor Thumbnail property configured, Connect also extracts and uploads the embedded thumbnail. Asset failures are logged and do not undo the file check-in. See [Inventor automatic previews](../integrations/inventor-3d-model.md#automatic-preview-after-inventor-check-in) and [Connect application settings](../integrations/matstream-connect-reference.md#application-settings-and-inventor-thumbnails).
 
 ### Undo checkout
 

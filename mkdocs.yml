@@ -151,12 +151,18 @@ nav:
     - Unit Converter: features/unit-converter.md
     - Uses & Where Used: features/where-used.md
   - Integrations:
-    - Downloads and Inventor setup: integrations/inventor-downloads.md
-    - Lube Oil System sample: integrations/lube-oil-system-sample.md
-    - MatStreamConnect: integrations/matstream-connect.md
-    - Inventor BOM import: integrations/inventor-bom.md
-    - Inventor 3D model: integrations/inventor-3d-model.md
-    - Syncing with Vault: vault-integration/sync.md
+    - integrations/index.md
+    - Inventor:
+      - integrations/inventor/index.md
+      - Publish from Inventor: integrations/inventor/desktop-publishing.md
+      - Vault Workgroup and Professional: integrations/inventor/vault-publishing.md
+      - Downloads: integrations/inventor-downloads.md
+      - Lube Oil System sample: integrations/lube-oil-system-sample.md
+      - Reference:
+        - PDF and BOM profiles: integrations/inventor-bom.md
+        - Legacy 3D-only and check-in previews: integrations/inventor-3d-model.md
+        - Separate Vault sync API: vault-integration/sync.md
+    - MatStream Connect: integrations/matstream-connect.md
   - Billing:
     - billing/overview/index.md
     - Upgrading your plan: billing/upgrading.md
