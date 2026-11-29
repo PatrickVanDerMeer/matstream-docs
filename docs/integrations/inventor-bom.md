@@ -2,7 +2,7 @@
 
 For installation and a first publication, start with [Publish from Inventor](inventor/desktop-publishing.md). The sections below contain command and mapping details, including the older individual export commands.
 
-For a complete downloadable CAD example, follow the [Lube Oil System sample](lube-oil-system-sample.md).
+For a complete downloadable CAD example, follow the [Inventor CAD sample](lube-oil-system-sample.md).
 
 For a step-by-step example using existing fittings and a new part, follow the [Inventor assembly and BOM workflow](../workflows/inventor-assembly-bom.md).
 

@@ -157,19 +157,19 @@ nav:
     - Uses & Where Used: features/where-used.md
   - Integrations:
     - integrations/index.md
+    - MatStream Connect: integrations/matstream-connect.md
     - Autodesk Inventor / Vault:
       - integrations/inventor/index.md
       - Autodesk Inventor: integrations/inventor/desktop-publishing.md
       - Autodesk Job Server: integrations/inventor/job-server.md
       - Autodesk Vault: integrations/inventor/vault-client.md
       - Downloads: integrations/inventor-downloads.md
-      - Lube Oil System sample: integrations/lube-oil-system-sample.md
+      - Inventor CAD sample: integrations/lube-oil-system-sample.md
       - Reference:
-        - Vault version compatibility: integrations/inventor/vault-publishing.md
+        - Vault installation and troubleshooting: integrations/inventor/vault-client-reference.md
         - PDF and BOM profiles: integrations/inventor-bom.md
         - Legacy 3D-only and check-in previews: integrations/inventor-3d-model.md
         - Separate Vault sync API: vault-integration/sync.md
-    - MatStream Connect: integrations/matstream-connect.md
   - Billing:
     - billing/overview/index.md
     - Upgrading your plan: billing/upgrading.md

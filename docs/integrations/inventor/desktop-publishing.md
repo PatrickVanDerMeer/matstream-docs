@@ -4,7 +4,7 @@ Publish models, drawing PDFs and BOMs directly from Inventor to your MatStream L
 
 Complete the [shared MatStream setup](index.md) first. It covers the workspace wizard, downloads, Connect installation and shared iLogic files.
 
-The steps below use the Lube Oil System sample. You can use your own saved `.ipt`, `.iam` and `.idw` files instead, with their references available. Files managed in Vault Basic or Professional can use this direct route after you obtain them locally through your normal Vault workflow.
+The steps below use the Inventor CAD sample. You can use your own saved `.ipt`, `.iam` and `.idw` files instead, with their references available. Files managed in Vault Basic or Professional can use this direct route after you obtain them locally through your normal Vault workflow.
 
 <span id="sign-into-matstream-connect"></span>
 
@@ -23,7 +23,7 @@ Open the installed Connect application and use **User login** to sign into the d
 3. Browse to the extracted **MatStream-Lube-Oil-System.ipj** and make it active.
 4. Open **Designs / MatStream Sample / Standards / Lube Oil / ITM-00001.iam**.
 
-![The extracted Lube Oil System open in Inventor 2025](../../images/inventor-integration/03-open-lube-oil-system.png)
+![The Inventor CAD sample open in Inventor 2025](../../images/inventor-integration/03-open-lube-oil-system.png)
 
 The complete system opens with its referenced components. Keep the folder hierarchy intact so Inventor can resolve the saved component references.
 
@@ -64,7 +64,7 @@ Inventor may then open a separate **iLogic Security Advisor** window. For the ru
 
 Check the model names, descriptions and categories. If their profile enables previews, check the thumbnail and open the 3D model. The model rule publishes model information and previews; it does not build an assembly BOM.
 
-[![The complete Lube Oil System in MatStream's 3D viewer](../../images/inventor-integration/08-published-system-3d-full.png)](../../images/inventor-integration/08-published-system-3d-full.png)
+[![The complete Inventor CAD sample in MatStream's 3D viewer](../../images/inventor-integration/08-published-system-3d-full.png)](../../images/inventor-integration/08-published-system-3d-full.png)
 
 <span id="7-publish-the-drawings-and-check-the-bom"></span>
 

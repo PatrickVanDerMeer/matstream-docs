@@ -28,7 +28,7 @@ Give publishing users workspace access and the permissions needed to create or u
 |---|---|
 | [MatStream Connect](../matstream-connect.md#installation) | Background Windows application that sends files and information to MatStream. |
 | [Shared Inventor iLogic rules](../../downloads/MatStream-Inventor-iLogic.zip) | Six rule files used by both Inventor and Job Processor. |
-| [Lube Oil System sample](../lube-oil-system-sample.md) | Example project with 3 assemblies, 24 parts and 2 drawings, for Inventor 2025 or later. Inventor 2025.5 is the recommended baseline. |
+| [Inventor CAD sample](../lube-oil-system-sample.md) | Example project with 3 assemblies, 24 parts and 2 drawings, for Inventor 2025 or later. Inventor 2025.5 is the recommended baseline. |
 | [Vault extensions with source](../inventor-downloads.md#vault-extension-and-worker-packages) | Additional components for Vault publishing; choose the package matching each Vault Client or Job Processor. |
 
 The Vault packages include the shared rules too. Use one current set of rules and keep all supporting files together.

@@ -23,13 +23,13 @@ The other files provide supporting drawing steps and the older standalone 3D-onl
 
 Follow [Publish from Inventor](inventor/desktop-publishing.md) for the exact External Rule Directories setting, workspace setup and first test. For Vault processing, select these rules using the worker settings described in the [extension package installation instructions](#install-a-vault-package).
 
-## 3. Lube Oil System CAD sample
+## 3. Inventor CAD sample
 
-[Download the complete Lube Oil System for Inventor 2025 or later (42.2 MB)](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip) · [SHA-256 checksum](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip.sha256)
+[Download the complete Inventor CAD sample for Inventor 2025 or later (42.2 MB)](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip) · [SHA-256 checksum](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip.sha256)
 
 Includes **3 assemblies, 24 parts and 2 drawings**, a standalone Inventor project and a file-checksum manifest. Three independent pump child parts have empty Part Number and Stock Number values for testing skip behavior.
 
-Follow the [Lube Oil System walkthrough](lube-oil-system-sample.md) to open the project and test publishing. This CAD ZIP does not install Connect or any Vault extension.
+Follow the [Inventor CAD sample walkthrough](lube-oil-system-sample.md) to open the project and test publishing. This CAD ZIP does not install Connect or any Vault extension.
 
 ## Vault extension and worker packages
 

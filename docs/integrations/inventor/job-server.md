@@ -124,7 +124,7 @@ If your Vault also queues property-synchronization jobs, configure the account's
 
 ## 6. Continue with Vault publishing
 
-Follow the [Autodesk Vault Integration Workflow](vault-client.md) to install the client extension, sign into **MatStream Connect User login**, check in the Lube Oil System files and choose either publishing route:
+Follow the [Autodesk Vault Integration Workflow](vault-client.md) to install the client extension, sign into **MatStream Connect User login**, check in the Inventor CAD sample files and choose either publishing route:
 
 - **Manual:** select checked-in files and choose **MatStream → Publish (job processor)**. Work in Progress files can also be published.
 - **Automatic:** add the standard custom job types to the chosen lifecycle transitions.

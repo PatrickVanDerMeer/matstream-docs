@@ -1,8 +1,8 @@
-# Lube Oil System sample
+# Inventor CAD sample
 
 Download a complete Inventor example and use it to test model, PDF and BOM publishing to your own MatStream workspace.
 
-[Download the Lube Oil System ZIP (42.2 MB)](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip)
+[Download the Inventor CAD sample ZIP (42.2 MB)](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip)
 
 [Download the SHA-256 checksum](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip.sha256)
 
