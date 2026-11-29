@@ -22,16 +22,6 @@ Follow a customer order across departments, from creation and procurement throug
 
 [Open the Sales Order Workflow](sales-order/index.md) for the complete sequence and setup guidance.
 
-### Autodesk Inventor / Vault Integration Workflow
-
-Prepare the shared MatStream workspace configuration, download the components and install Connect and the iLogic rules once. Then choose direct Inventor publishing or queued publishing through Vault.
-
-[Start with the shared setup](inventor-vault-integration/index.md), then follow the relevant child workflow:
-
-- [Autodesk Inventor](inventor-integration/index.md): publish directly from Inventor.
-- [Autodesk Job Server](autodesk-job-server-integration/index.md): configure the worker and workspace API key connection.
-- [Autodesk Vault](autodesk-vault-integration/index.md): publish checked-in files manually or on a lifecycle change.
-
 ### Engineering Project Workflow
 
 Plan the complete lube-oil system project: quotation, project BOM, client approval, long-lead procurement, supplier documentation, payment milestones, production release, quality exceptions, and final handover.

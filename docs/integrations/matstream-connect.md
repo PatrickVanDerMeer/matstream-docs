@@ -69,7 +69,7 @@ Your normal workspace permissions apply to opening, changing and publishing file
 
 There is no Bound User or Executing user email field on this login tab. The key identifies the workspace; the integration provides the initiating user's email with the publication. MatStream checks that user's account and normal publishing permissions. The key does not give them extra permissions or substitute the key creator's identity.
 
-For new Vault jobs, the user ID and email come from **MatStream Connect User login on the submitting/releasing computer**, not the Autodesk account. The worker uses its separate API key connection and applies the captured user’s permissions. Follow the [Autodesk Vault Integration Workflow](../workflows/autodesk-vault-integration/index.md) to configure client account capture and job submission.
+For new Vault jobs, the user ID and email come from **MatStream Connect User login on the submitting/releasing computer**, not the Autodesk account. The worker uses its separate API key connection and applies the captured user’s permissions. Follow the [Autodesk Vault Integration Workflow](inventor/vault-client.md) to configure client account capture and job submission.
 
 <!-- Media: connect-login-tabs; use example values and keep API secrets masked. -->
 
@@ -105,7 +105,7 @@ Launch Connect once after moving its folder so browser links and desktop tools d
 | API key login is rejected | Check the key belongs to that workspace, remains enabled and has the correct secret. |
 | Login works, but publishing is denied | Check the executing user's workspace access and permissions; an API key does not bypass them. |
 | Inventor cannot find Connect | Run Connect once from its permanent installation folder. |
-| Vault job stays pending or fails | Follow the [Vault Client checks](../workflows/autodesk-vault-integration/index.md#if-a-job-does-not-finish) and inspect the job result and Connect Activity. |
+| Vault job stays pending or fails | Follow the [Vault Client checks](inventor/vault-client.md#if-a-job-does-not-finish) and inspect the job result and Connect Activity. |
 
 ## Integration setup and reference
 

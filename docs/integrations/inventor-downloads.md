@@ -61,7 +61,7 @@ The installer checks the Vault year and payload checksums, backs up existing com
 
 The source includes the required Connect source dependencies and build scripts. Autodesk SDK DLLs, private signing keys, credentials and live Vault settings are excluded. Source builds generate a local development signing key; the included README explains the SDK paths, commands and isolated tests.
 
-The Connect, rule and CAD downloads above do not install Vault extensions. Follow the [Autodesk Vault Integration Workflow](../workflows/autodesk-vault-integration/index.md) for the installation locations and configuration.
+The Connect, rule and CAD downloads above do not install Vault extensions. Follow the [Autodesk Vault Integration Workflow](inventor/vault-client.md) for the installation locations and configuration.
 
 ## Workspace setup wizard
 

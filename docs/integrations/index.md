@@ -4,11 +4,11 @@ Connect the applications you already use to MatStream. These guides explain what
 
 ## Available integrations
 
-### Autodesk Inventor
+### Autodesk Inventor / Vault
 
 Publish parts and assemblies, drawing PDFs and drawing parts lists to MatStream. Start from your own Inventor workstation, then use the same tested iLogic rules with Vault Job Processor if you want publishing from Vault.
 
-[Open the Inventor integration guide](inventor/index.md)
+[Open the shared setup and integration guides](inventor/index.md)
 
 ## Shared background application
 
@@ -25,4 +25,4 @@ With Connect, you can open a file from MatStream for editing: the file is downlo
 3. Complete the connection settings and try the first action.
 4. Check the result in MatStream before enabling an automatic workflow.
 
-For a guided setup and first publication, follow the [Autodesk Inventor Integration Workflow](../workflows/inventor-integration/index.md). For a complete business process after importing engineering data, see [Work Flows](../workflows/index.md).
+Start with the [shared MatStream configuration, downloads and installation](inventor/index.md), then follow [Autodesk Inventor](inventor/desktop-publishing.md), [Autodesk Job Server](inventor/job-server.md) and [Autodesk Vault](inventor/vault-client.md) as needed. For a complete business process after importing engineering data, see [Work Flows](../workflows/index.md).

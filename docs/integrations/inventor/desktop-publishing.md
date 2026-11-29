@@ -1,68 +1,96 @@
-# Publish from Inventor
+# Autodesk Inventor Integration Workflow
 
-Use this setup to publish from the Inventor computer you work on. Vault is optional. Files managed in Vault Basic or Professional can use this route once you have obtained them locally through your normal Vault workflow.
+Publish models, drawing PDFs and BOMs directly from Inventor to your MatStream Library.
 
-## 1. Install on the Inventor workstation
+Complete the [shared MatStream setup](index.md) first. It covers the workspace wizard, downloads, Connect installation and shared iLogic files.
 
-| What | Where | What to do |
-|---|---|---|
-| Autodesk Inventor | Your CAD workstation | Install the Inventor version required by your files. The Lube Oil sample uses Inventor 2025 or later. |
-| MatStream Connect | The same workstation, under your Windows account | Follow [Connect installation](../matstream-connect.md#installation). The recommended folder is `%LOCALAPPDATA%\Programs\MatStream Connect`. |
-| Shared Inventor iLogic rules | A permanent local folder on that workstation | [Download the rules](../../downloads/MatStream-Inventor-iLogic.zip) and extract them together, for example to `%LOCALAPPDATA%\MatStream\iLogic`. |
+The steps below use the Lube Oil System sample. You can use your own saved `.ipt`, `.iam` and `.idw` files instead, with their references available. Files managed in Vault Basic or Professional can use this direct route after you obtain them locally through your normal Vault workflow.
 
-You do not need a Job Processor, a MatStream Vault extension or a workspace API key for this desktop setup.
+<span id="sign-into-matstream-connect"></span>
 
-## 2. Prepare the workspace
+## 1. Sign into MatStream Connect
 
-A workspace administrator performs this once:
+Open the installed Connect application and use **User login** to sign into the destination workspace as yourself. Check the workspace and leave Connect running in the system tray. No workspace API key or Job Processor is required for this route.
 
-1. Open the workspace setup wizard in **MatStream Manage**.
-2. Select **Integrations → Autodesk Inventor / MatStreamConnect** and apply the setup.
-3. In the workspace, open **Configuration → Import Definitions**. Check that **Inventor Model Item** and **Inventor Parts List** exist and are enabled.
-4. Review their lookup rules, mappings and automations. These determine how incoming files reuse or create MatStream items and which categories and properties are applied.
+<img src="../../images/inventor-integration/06-connect-user-login.png" alt="MatStream Connect Login with the User login tab selected; email hidden" width="376">
 
-Rerunning setup preserves existing profile customizations. Your publishing account must have the normal permissions to create/update the target records and upload their files.
+<span id="4-unpack-the-sample-and-open-its-inventor-project"></span>
 
-## 3. Configure Inventor's external rules
+## 2. Unpack the sample and open its Inventor project
 
-1. In Inventor, open **Tools → Options → iLogic Configuration**.
-2. Add the folder containing the extracted rules to **External Rule Directories**.
-3. Open the iLogic browser and select **External Rules**.
-4. Check that **MatStream_PublishModel** and **MatStream_PublishDrawing** are available. Keep the supporting rule files in the same folder.
+1. Extract the **whole sample ZIP** to a writable local folder. Keep **Designs / MatStream Sample** intact.
+2. In Inventor, close open documents and open **Projects**.
+3. Browse to the extracted **MatStream-Lube-Oil-System.ipj** and make it active.
+4. Open **Designs / MatStream Sample / Standards / Lube Oil / ITM-00001.iam**.
 
-<!-- Media: inventor-external-rule-directories; show the folder setting and External Rules browser. -->
+![The extracted Lube Oil System open in Inventor 2025](../../images/inventor-integration/03-open-lube-oil-system.png)
 
-The profile names are stored in the rules. `ModelImportProfileName()` selects **Inventor Model Item** in both main rules; `BomImportProfileName()` selects **Inventor Parts List** in the drawing rule. Change these functions only if your workspace uses different profile names. Maintain the mappings and automations in MatStream itself.
+The complete system opens with its referenced components. Keep the folder hierarchy intact so Inventor can resolve the saved component references.
 
-## 4. Sign into Connect
+<span id="5-tell-inventor-where-the-ilogic-rules-are"></span>
 
-1. Start **MatStreamConnect.exe** and keep it running.
-2. Enter your workspace address, such as `https://app.matstream.com/w/<your-workspace>`.
-3. Select **User login** and sign in as yourself.
-4. Confirm that Connect shows the intended workspace before publishing.
+## 3. Tell Inventor where the iLogic rules are
 
-Use User login for this first interactive test. The [Autodesk Vault Integration Workflow](../../workflows/autodesk-vault-integration/index.md) uses a workspace API key and the initiating user's captured email instead.
+1. Open **Tools → Options → iLogic Configuration**.
+2. Under **External Rule Directories**, add `%LOCALAPPDATA%\MatStream\iLogic` from the shared setup.
+3. In the iLogic browser, select **External Rules**. Check that **MatStream_PublishModel** and **MatStream_PublishDrawing** are listed.
 
-## 5. Publish one model
+![Inventor's iLogic Configuration and External Rule Directories](../../images/inventor-integration/04-ilogic-configuration.png)
 
-1. Open a saved `.ipt` or `.iam` file with all its references available.
-2. Run **MatStream_PublishModel** from **External Rules**.
-3. Check Connect's Activity log.
-4. In MatStream Library, open the resulting item and check its metadata, category and enabled thumbnail/3D preview.
+The screenshot shows the folder used on the test computer. Select your own extracted rule folder from the shared setup.
 
-The model rule does not create a BOM. A model whose **Part Number and Stock Number are both empty** is skipped before it is sent to Connect.
+![The MatStream publishing rules in Inventor's External Rules browser](../../images/inventor-integration/12-external-publishing-rules.png)
 
-## 6. Publish one drawing
+The rules already select **Inventor Model Item** and **Inventor Parts List**. If an administrator renamed those profiles, update the profile-name functions in the rule copies. Lookup rules, mappings and automations stay configurable in MatStream.
 
-1. Open a saved `.idw` with a parts list and resolved model references.
-2. Run **MatStream_PublishDrawing**.
-3. Check the result in MatStream: the PDF should be a Drawing document linked to the referenced model's item, with the drawing's parts-list rows imported as its BOM.
-4. Compare the quantities and units with the drawing, then repeat the publication to check that your lookup rules reuse the intended items.
+<span id="6-publish-the-models-and-check-the-library"></span>
 
-Publishing runs immediately; there is no validation-only switch. It does not by itself release MatStream items or procurement demand unless you configured a profile automation to do so.
+## 4. Publish the models and check the Library
 
-<!-- Media: inventor-publish-drawing; show the rule, Connect activity and the resulting PDF/BOM. -->
+1. With **ITM-00001.iam** open, run **MatStream_PublishModel** from **External Rules**.
+2. Repeat for **ITM-00006.iam**, found in **Standards / Lube Oil / Lube Oil Header**.
+3. Repeat for **APL-100880.iam**, found in **Purchase Parts / Acme**.
+4. Open **Library** in MatStream and refresh.
 
-## Next step
+On the first run, Inventor may display an iLogic **Security Alert**. Review the rule and choose **Run the rule** only for the MatStream rule you downloaded and trust. Keep Inventor's general security protection enabled.
 
-Use the [Lube Oil System sample](../lube-oil-system-sample.md) for a complete exercise, including three unnamed parts that demonstrate skipping. If desktop publishing is correct and your Vault edition supports jobs, continue with the [Autodesk Vault Integration Workflow](../../workflows/autodesk-vault-integration/index.md).
+![First-run iLogic prompt for the MatStream drawing rule](../../images/inventor-integration/05-first-run-rule-prompt.png)
+
+Inventor may then open a separate **iLogic Security Advisor** window. For the rule you reviewed, select **Assume that this external rule is safe** and confirm. Repeat for the other publishing rule when first used. You do not need to trust every rule in the folder.
+
+![Remember trust for the reviewed external rule only](../../images/inventor-integration/11-trust-this-rule.png)
+
+![Published models and their thumbnails in MatStream Library](../../images/inventor-integration/07-models-in-library.jpg)
+
+Check the model names, descriptions and categories. If their profile enables previews, check the thumbnail and open the 3D model. The model rule publishes model information and previews; it does not build an assembly BOM.
+
+[![The complete Lube Oil System in MatStream's 3D viewer](../../images/inventor-integration/08-published-system-3d-full.png)](../../images/inventor-integration/08-published-system-3d-full.png)
+
+<span id="7-publish-the-drawings-and-check-the-bom"></span>
+
+## 5. Publish the drawings and check the BOM
+
+1. Open **ITM-00006.idw** and run **MatStream_PublishDrawing**.
+2. Open **ITM-00001.idw** and run the same rule.
+3. Return to MatStream Library and refresh. Open each assembly and select **Bill of Materials (BOM)**.
+4. Compare the position numbers, rows, quantities and units with the corresponding drawing's parts list. Check that each assembly also has its drawing PDF attached.
+
+[![The Lube Oil Header BOM in the shared Engineering BOM tab](../../images/inventor-integration/10-header-bom-full.png)](../../images/inventor-integration/10-header-bom-full.png)
+
+The header drawing has five BOM rows, including **496 mm** of pipe. The system drawing has seventeen rows, including **1135 mm** of hose and **1672 mm** of tubing. Existing items keep their categories unless the Import Profile explicitly allows category changes.
+
+Check **Pos Nr** against the drawing's **POS** column: **1–5** for the header, and **1–15, 50, 51** for the complete system. The position belongs to the assembly's BOM row, so the same Library item can have a different position in another assembly.
+
+You now have the model information, drawing PDFs and BOMs in MatStream. Each publication applies the Import Profile lookup rules to reuse matching items and retain their MatStream item numbers.
+
+Publishing runs immediately. It applies your Import Profile mappings and automations; it does not by itself release items for procurement.
+
+## Try the empty-number example
+
+Inside **APL-100880**, the three child files **Solid001.ipt**, **Solid002.ipt** and **Solid003.ipt** intentionally have empty **Part Number** and **Stock Number** values. Open one and run **MatStream_PublishModel**. It is skipped before sending anything to MatStream, so no Library item is created for it. The parent assembly can still publish with its complete preview geometry.
+
+## Next steps
+
+- [Autodesk Vault Integration Workflow](vault-client.md): copy the sample into your Vault working folder, check it in, then test manual and lifecycle publishing using these same rules. Vault Basic users can continue publishing from Inventor.
+- [Use the assemblies in an Engineering Project](../../workflows/engineering-project/index.md) to test engineering and procurement release.
+- [More sample details and expected results](../lube-oil-system-sample.md).

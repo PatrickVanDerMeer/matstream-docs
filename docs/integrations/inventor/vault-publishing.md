@@ -1,12 +1,12 @@
 # Vault version compatibility
 
-Start with the [Autodesk Job Server Integration Workflow](../../workflows/autodesk-job-server-integration/index.md) to install the worker, select the iLogic rules and connect using a workspace API key. Then follow the [Autodesk Vault Integration Workflow](../../workflows/autodesk-vault-integration/index.md) for client setup and publishing.
+Start with the [Autodesk Job Server Integration Workflow](job-server.md) to install the worker, select the iLogic rules and connect using a workspace API key. Then follow the [Autodesk Vault Integration Workflow](vault-client.md) for client setup and publishing.
 
 The workflow starts with an existing, working Vault: categories, category-assignment rules, working folders, Inventor project mappings and the normal approval process are already configured. It then adds the MatStream components and explains both publishing routes: manual publishing and automatic publishing through standard lifecycle Custom Job Types.
 
 ## Editions and components
 
-Vault Professional provides the Job Server / Job Processor route described in the workflow. Vault Basic users should follow the [Autodesk Inventor Integration Workflow](../../workflows/inventor-integration/index.md).
+Vault Professional provides the Job Server / Job Processor route described in the workflow. Vault Basic users should follow the [Autodesk Inventor Integration Workflow](desktop-publishing.md).
 
 Job Server is the Vault queue. Job Processor is the Windows application that performs the work, using the matching MatStream worker, Inventor Server and the tested iLogic rules. Connect runs under the Job Processor Windows account.
 
@@ -20,7 +20,7 @@ See Autodesk's [Job Processor overview](https://help.autodesk.com/cloudhelp/2026
 
 ## Continue with the workflow
 
-- [Copy the sample into the Vault working folder and check it in](../../workflows/autodesk-vault-integration/index.md#2-copy-the-sample-into-the-vault-working-folder).
-- [Check the Vault prerequisites](../../workflows/autodesk-vault-integration/index.md#3-check-the-vault-prerequisites).
-- [Install the client extension](../../workflows/autodesk-vault-integration/index.md#4-install-matstream-connect-and-the-vault-client-extension).
-- [Configure lifecycle publishing](../../workflows/autodesk-vault-integration/index.md#7-add-the-standard-lifecycle-custom-job-types).
+- [Copy the sample into the Vault working folder and check it in](vault-client.md#2-copy-the-sample-into-the-vault-working-folder).
+- [Check the Vault prerequisites](vault-client.md#3-check-the-vault-prerequisites).
+- [Install the client extension](vault-client.md#4-install-matstream-connect-and-the-vault-client-extension).
+- [Configure lifecycle publishing](vault-client.md#7-add-the-standard-lifecycle-custom-job-types).
