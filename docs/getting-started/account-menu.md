@@ -67,7 +67,7 @@ The same complexity rules apply as at sign-up. If you have forgotten your passwo
 
 ## Default workspace
 
-If you belong to several workspaces, **Set *workspace name* as default** asks you to confirm and then makes the workspace you are in the one MatStream opens after sign-in. See [Accessing a workspace](workspace-access.md) for how the default interacts with the workspace picker.
+If you belong to several workspaces, **Set *workspace name* as default** asks you to confirm and then makes the workspace you are in the one MatStream opens after sign-in. See [Open MatStream](workspace-access.md) for how the default interacts with the workspace picker.
 
 ---
 
@@ -80,5 +80,5 @@ If you belong to several workspaces, **Set *workspace name* as default** asks yo
 ## Related
 
 - [Reset your password](reset-password.md)
-- [Accessing a workspace](workspace-access.md)
+- [Open MatStream](workspace-access.md)
 - [Grids, columns & defaults](../features/grid-defaults.md)

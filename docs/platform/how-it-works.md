@@ -193,8 +193,8 @@ Same platform. Same core loop. Different category configuration.
 
 ## Next steps
 
-- [Core concepts](core-concepts.md) — the building blocks in detail
-- [Solutions](../solutions/plm.md) — see how MatStream applies to 
+- [Core concept](core-concepts.md) — the building blocks in detail
+- [Solutions](../solutions/plm/index.md) — see how MatStream applies to 
   your specific use case
 - [Quick start](../getting-started/quick-start.md) — get hands-on 
   with the platform

@@ -15,9 +15,9 @@ Find instructions, follow a workflow, or explore a feature. Use **Search** above
 
 Your first steps in MatStream.
 
-- [What is MatStream?](platform/what-is-matstream.md)
-- [Quick start](getting-started/quick-start.md)
-- [Create an account](getting-started/create-account.md)
+- [What is MatStream?](platform/index.md)
+- [Getting started](getting-started/index.md)
+- [Create an account](getting-started/create-account/index.md)
 - [Access your workspace](getting-started/workspace-access.md)
 
 </section>
@@ -55,7 +55,7 @@ Follow the steps to complete a task from start to finish.
 Set up access and configure your processes.
 
 - [Users and groups](admin/users-groups.md)
-- [Workspace setup](getting-started/workspace-setup.md)
+- [Workspace setup](getting-started/workspace-setup/index.md)
 - [Categories](admin/categories.md)
 - [Lifecycle definitions](admin/lifecycle.md)
 - [Time tracking and approvals](features/time-tracking.md)

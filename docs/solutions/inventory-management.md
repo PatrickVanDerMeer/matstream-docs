@@ -291,11 +291,11 @@ Product made available on webshop
 
 ## Next steps
 
-- [PLM](plm.md) — manage engineering parts and assemblies linked to
+- [PLM](plm/index.md) — manage engineering parts and assemblies linked to
   your products
 - [Quality Management](quality-management.md) — manage NCRs and CAPAs
   linked to your inventory records
 - [Document Control](document-control.md) — manage specifications and
   procedures linked to your products
-- [Core concepts](../platform/core-concepts.md) — the building blocks
+- [Core concept](../platform/core-concepts.md) — the building blocks
   of the platform

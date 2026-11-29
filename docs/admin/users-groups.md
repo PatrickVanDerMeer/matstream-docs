@@ -238,7 +238,7 @@ yourself.
 
 ### Definition Lifecycle permissions
 
-The [Setup Wizard](../getting-started/workspace-setup.md) seeds a worked 
+The [Setup Wizard](../getting-started/workspace-setup/index.md) seeds a worked 
 example. It creates **Engineering Authors** and **Engineering Approvers** and configures the
 Definition Lifecycle so that every one
 of its 20 transitions is granted to Administrators, with these additions:
@@ -291,7 +291,7 @@ See [Categories](categories.md) for details.
 
 ### Property permissions seeded by the wizard
 
-The [Setup Wizard](../getting-started/workspace-setup.md) governs two
+The [Setup Wizard](../getting-started/workspace-setup/index.md) governs two
 sets of properties out of the box. A group that is not in the table
 does not see the column at all.
 

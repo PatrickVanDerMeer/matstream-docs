@@ -263,7 +263,7 @@ One year later — process changes require an update
 
 - [Quality Management](quality-management.md) — link quality records 
   to controlled documents and part revisions
-- [PLM](plm.md) — manage engineering parts and assemblies alongside 
+- [PLM](plm/index.md) — manage engineering parts and assemblies alongside
   your controlled documents
-- [Core concepts](../platform/core-concepts.md) — the building blocks 
+- [Core concept](../platform/core-concepts.md) — the building blocks 
   of the platform

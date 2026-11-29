@@ -151,7 +151,7 @@ It is assigned to the base categories Task, Occurrence, File Occurrence, Documen
 
 ### Lifecycles added by the Setup Wizard
 
-Depending on which options you tick, the [Setup Wizard](../getting-started/workspace-setup.md) adds more:
+Depending on which options you tick, the [Setup Wizard](../getting-started/workspace-setup/index.md) adds more:
 
 | Lifecycle | States | Applied to |
 |---|---|---|

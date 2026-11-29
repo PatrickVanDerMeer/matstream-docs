@@ -34,7 +34,7 @@ Setup upgrades recognizable standard picker filters. Custom administrator filter
 
 ## Related
 
-- [Workspace setup](../getting-started/workspace-setup.md)
+- [Workspace setup](../getting-started/workspace-setup/index.md)
 - [Categories](../admin/categories.md)
 - [Procurement](procurement.md)
 - [Sales Orders](sales-orders.md)

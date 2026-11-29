@@ -27,3 +27,11 @@
   .help-topics { grid-template-columns: 1fr; gap: 1.1rem; }
   .md-typeset h1 { font-size: 1.5rem; }
 }
+
+.md-typeset .concept-video { display: block; width: 320px; max-width: 100%; margin: 1.25rem 0; text-decoration: none; }
+.concept-video__thumbnail { display: block; position: relative; overflow: hidden; border-radius: .4rem; }
+.md-typeset .concept-video__thumbnail img { display: block; width: 100%; height: auto; margin: 0; }
+.concept-video__play { position: absolute; right: .6rem; bottom: .6rem; display: grid; place-items: center; width: 2rem; height: 2rem; padding-left: .1rem; border: 1px solid #ffffff80; border-radius: 50%; background: #000b; color: #fff; font-size: .85rem; }
+.concept-video:hover .concept-video__play, .concept-video:focus-visible .concept-video__play { background: #245ecb; }
+.concept-video:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; border-radius: .4rem; }
+.concept-video__caption { display: block; margin-top: .35rem; font-size: .65rem; line-height: 1.5; }

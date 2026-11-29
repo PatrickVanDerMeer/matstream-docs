@@ -274,6 +274,6 @@ Specifically:
   stock, and supplier data alongside your quality records
 - [Document Control](document-control.md) — manage controlled documents
   linked to your quality records
-- [PLM](plm.md) — manage engineering parts and assemblies
-- [Core concepts](../platform/core-concepts.md) — the building blocks
+- [PLM](plm/index.md) — manage engineering parts and assemblies
+- [Core concept](../platform/core-concepts.md) — the building blocks
   of the platform

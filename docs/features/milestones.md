@@ -131,4 +131,4 @@ A milestone is an entity, so the usual rules apply: category permissions decide 
 - [Project management](../solutions/project-management.md) — where milestones fit in a project
 - [Lifecycle definitions](../admin/lifecycle.md) — editing the Milestone Lifecycle and its transition permissions
 - [Display Tabs](../admin/display-tabs.md) — adding and naming the Milestones tab
-- [Workspace setup](../getting-started/workspace-setup.md) — what the Engineering Project template seeds
+- [Workspace setup](../getting-started/workspace-setup/index.md) — what the Engineering Project template seeds

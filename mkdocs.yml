@@ -22,25 +22,30 @@ theme:
 
 nav:
   - Home: index.md
-  - Platform:
-    - What is MatStream?: platform/what-is-matstream.md
-    - PDM vs PLM: getting-started/what-is-matstream.md
-    - Core concepts: platform/core-concepts.md
+  - What is MatStream?:
+    - platform/index.md
+    - Core concept: platform/core-concepts.md
     - How it works: platform/how-it-works.md
+  - Getting started:
+    - getting-started/index.md
+    - Create an account:
+      - getting-started/create-account/index.md
+      - Reset your password: getting-started/reset-password.md
+      - Your account menu: getting-started/account-menu.md
+    - Set up a workspace:
+      - getting-started/workspace-setup/index.md
+      - Workspaces: getting-started/workspaces.md
+    - Open MatStream: getting-started/workspace-access.md
+    - Quick start: getting-started/quick-start.md
   - Solutions:
-    - PLM: solutions/plm.md
+    - solutions/index.md
+    - PLM:
+      - solutions/plm/index.md
+      - PDM vs PLM: solutions/plm/pdm-vs-plm.md
     - Document Control: solutions/document-control.md
     - Quality Management: solutions/quality-management.md
     - Inventory Management: solutions/inventory-management.md
     - Project Management: solutions/project-management.md
-  - Getting started:
-    - Quick start: getting-started/quick-start.md
-    - Create an account: getting-started/create-account.md
-    - Reset your password: getting-started/reset-password.md
-    - Workspaces: getting-started/workspaces.md
-    - Workspace setup: getting-started/workspace-setup.md
-    - Accessing a workspace: getting-started/workspace-access.md
-    - Your account menu: getting-started/account-menu.md
   - Work Flows:
     - workflows/index.md
     - Sales Order Workflow:

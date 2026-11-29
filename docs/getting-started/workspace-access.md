@@ -1,8 +1,8 @@
-# Accessing a workspace
+# Open MatStream
 
-This page explains what happens after you sign in — how MatStream 
-determines which workspace to open, how to switch between workspaces, 
-and how to set a default workspace.
+MatStream runs in your web browser. Sign in with your MatStream account to open your workspace. If you belong to multiple workspaces, you may be asked to choose one.
+
+Open <a href="https://app.matstream.com/" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">app.matstream.com</a> and sign in with your MatStream account.
 
 ---
 
@@ -16,37 +16,7 @@ you automatically based on the following rules:
 | **Default workspace set** | Automatic redirect after a 5-second countdown. Click **Continue** to go immediately. |
 | **One workspace, no default** | Immediate redirect to that workspace. |
 | **Multiple workspaces, no default** | A workspace picker is shown — select which workspace to open. |
-| **No workspace yet** | A welcome screen is shown with an option to create a workspace or wait for an invitation. |
-
----
-
-## Creating your first workspace
-
-If you are not yet part of any workspace, MatStream shows a welcome 
-screen with a **Create a workspace** button.
-
-Click it and follow the steps to set up your workspace. You will 
-become the owner and administrator of that workspace.
-
-### Guided creation in MatStream Manage
-
-When you open MatStream Manage with no workspaces, contextual help appears automatically. You do not need to start a tour manually. The guidance points to the controls for creating your first workspace:
-
-1. Choose **+ New workspace**.
-2. Enter a **Name**. The slug is generated automatically; a description is optional. Click **Next** in the help balloon to see the save guidance.
-3. Choose **Save & Close** to create the workspace.
-
-If you cancel, the guidance returns to **+ New workspace**. It remains available while you have no workspaces, including after a page refresh or a later sign-in.
-
-The **Show Tour** checkbox is hidden while no workspace exists. Once your first workspace is created, the initial guidance ends and the checkbox becomes available. The existing workspace tour then follows your saved **Show Tour** preference. Initial workspace guidance does not change that preference or the existing tour's completion state.
-
-See [Workspace setup](workspace-setup.md) for the configuration available after creation.
-
-!!! note
-    If you are expecting to be added to an existing workspace by an 
-    administrator, you do not need to create one. Once the administrator 
-    adds you, MatStream will detect your membership automatically on 
-    your next sign-in.
+| **No workspace access yet** | Ask your workspace administrator to invite you, then sign in again. |
 
 ---
 
@@ -73,6 +43,14 @@ Each workspace has a unique URL based on its slug, for example:
 https://app.matstream.com/w/my-company
 ```
 
+In this example, **`my-company` is the workspace slug**. It is the part immediately after `/w/` and identifies which workspace to open.
+
+- `https://app.matstream.com` is the MatStream app address.
+- `/w/` indicates that the address opens a workspace.
+- `my-company` is the slug for that workspace.
+
+Your workspace will have its own slug. Copy the full workspace URL from your browser when bookmarking or sharing it.
+
 You can bookmark this URL or share it with colleagues who are already 
 members of the workspace.
 
@@ -98,8 +76,6 @@ workspace you want to switch to and click **Set [workspace name] as default**.
 
 - [Workspaces](workspaces.md) — understand what a workspace contains 
   and how users and groups work
-- [Inviting users](../admin/inviting-users.md) — add colleagues to 
-  your workspace
 - [Quick start](quick-start.md) — start working with entities
 - [Your account menu](account-menu.md) — profile, settings, theme and
   default workspace

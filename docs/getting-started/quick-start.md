@@ -1,63 +1,40 @@
 # Quick start
 
-Create a part, fill in its properties, link it to an assembly, and move it through your workspace's review process. Names below are examples: categories, properties, numbering and lifecycle transitions are configured by your administrator.
+Create your first MatStream item. An item can be a part, a document or anything else your team manages.
 
-Before starting, you need a MatStream account, workspace access, an Editor seat and the grants for the actions you perform. Administrators can begin with [Workspace setup](workspace-setup.md).
+## 1. Open MatStream
 
-## Step 1 — Open your workspace
+Open <a href="https://app.matstream.com/" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">app.matstream.com</a> and sign in with your MatStream account. Choose your workspace if asked.
 
-Use **Library** for catalogue search and **Explorer** for folders and placed structures. **Configuration** appears for people with grants to manage its settings; **User Access** manages users and security groups.
+If you need help getting access, see [Open MatStream](workspace-access.md).
 
-## Step 2 — Create a new entity
+## 2. Create an item
 
-1. Open **Library** and choose **New**.
-2. Select a configured definition category, such as Part or your own Purchased Part category.
-3. Fill in the name and required fields, then save.
+1. Open **Library**.
+2. Click **New**.
+3. Choose a **category**, such as Part or Document. A category tells MatStream what kind of item you are creating.
 
-A numbering scheme supplies a generated number only if assigned to the category. The item starts in its configured initial lifecycle state, which may be Work in Progress rather than Draft.
+Your workspace may use different category names. Choose one that matches the item you want to create.
 
-## Step 3 — Fill in properties
+## 3. Enter the details and save
 
-Open the item and its **General** tab. Enter the properties available for that category, for example Description, Manufacturer, Material or Mass. These are examples, not mandatory fields supplied to every category.
+1. Enter a name or number if MatStream asks for one.
+2. Fill in the required fields and add a description so your team can recognise the item.
+3. Click **Save**.
 
-Click **Save**. Whether this produces a new internal version depends on the category's [version-creation policy](../entities/revisions.md#version-creation-policy).
+To add or change more details, open the item, go to **General**, make your changes and click **Save** again.
 
-## Step 4 — Attach a file
+## 4. Check your item
 
-A file-carrying item has a stored file on its entity version. Supporting documents can instead be separate document entities linked through a configured **Documents** tab. A **Photo Gallery** manages multiple images. These do not require a universal Files tab.
+Return to **Library** and find the item you created. Open it and check that its details are correct.
 
-For a folder upload, right-click the folder in **Explorer**, choose **Add Files...**, select the files and categories in the upload queue, and click **Upload**. This creates file entities in that folder. See [Files & documents](../entities/files.md) and [Folders](../features/folders.md#attaching-files-to-folders).
+You have created your first MatStream item.
 
-## Step 5 — Submit for review
+!!! tip "Cannot create an item?"
+    Ask your workspace administrator to check your editing access. If the workspace still needs to be configured, they can follow [Set up a workspace](workspace-setup/index.md).
 
-Select the item and use **Change State**. Choose an available configured transition, review criteria and results, and confirm. A typical engineering process moves Work in Progress to For Review.
+## What would you like to do next?
 
-Only permitted transitions are offered. Error criteria can block a move; warning criteria can advise without blocking. Notification requires a configured notification or task automation; a review state alone does not notify someone.
-
-## Step 6 — Release the entity
-
-An authorized reviewer uses **Change State** to follow the configured approval/release path. For example, the engineering lifecycle goes through Approved before Released.
-
-Revision advancement and read-only access depend on the category's revision scheme, lifecycle automations and permissions. A state caption called Released does not by itself guarantee a revision bump or prohibit all edits.
-
-## Step 7 — Link to an assembly
-
-1. Open an assembly with a configured **Uses** or **BOM** tab.
-2. Choose **Add from Library** if enabled.
-3. Find and select the part and review the row quantity and unit.
-4. Save the containing item where changes are pending.
-
-The relationship appears in **Where Used** on the part when that tab is configured and you have access. See [Uses & Where Used](../features/where-used.md).
-
-## Step 8 — Make a change
-
-Use the configured lifecycle path to return released work to an editable state. Revision labels advance through the configured automation or permitted **Change Revision** command. There is no universal New revision button that always creates Draft and advances to B on release.
-
-Review the [Revisions](../entities/revisions.md) guide before changing historical or inherited rows. History is subject to version policy and guarded purge; do not assume every save is an immutable snapshot.
-
-## Next steps
-
-- [Entities](../entities/overview.md)
-- [Workspace setup](workspace-setup.md)
-- [Categories](../admin/categories.md)
-- [Lifecycle](../entities/lifecycle.md)
+- [Work with files and documents](../entities/files.md).
+- [Link items together](../features/where-used.md).
+- [Learn about reviews and approvals](../entities/lifecycle.md).

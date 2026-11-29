@@ -42,4 +42,4 @@ For changed rates, create the appropriate new version and effective date and app
 - [Time tracking](../features/time-tracking.md)
 - [Capacity and Availability](../features/capacity.md)
 - [System settings](system-settings.md)
-- [Workspace setup](../getting-started/workspace-setup.md)
+- [Workspace setup](../getting-started/workspace-setup/index.md)

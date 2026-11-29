@@ -161,7 +161,7 @@ The fastest way to get a working Project setup is the **Setup Wizard**:
    BOM already in place), or uncheck it for the configuration only.
 4. Apply.
 
-See [Workspace setup](../getting-started/workspace-setup.md#setup-wizard)
+See [Workspace setup](../getting-started/workspace-setup/index.md#setup-wizard)
 for the full wizard walkthrough.
 
 ---
@@ -199,12 +199,12 @@ for the full wizard walkthrough.
 
 ## Next steps
 
-- [Workspace setup](../getting-started/workspace-setup.md) — the Setup
+- [Workspace setup](../getting-started/workspace-setup/index.md) — the Setup
   Wizard and what the Engineering Project configuration seeds
 - [Tasks](../features/tasks.md) — Tasks and Milestones in detail
 - [Categories](../admin/categories.md) — how the Project category and
   its behavior work under the hood
-- [PLM](plm.md) — managing the parts and assemblies a project might deliver
+- [PLM](plm/index.md) — managing the parts and assemblies a project might deliver
 - [Milestones](../features/milestones.md) - dated checkpoints on a project
 - [Time tracking](../features/time-tracking.md) — timesheets, approval and
   hour rates

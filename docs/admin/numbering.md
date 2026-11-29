@@ -299,5 +299,5 @@ schemes carefully before creating entities.
   entity categories
 - [Users & groups](users-groups.md) — control who can create entities 
   and trigger numbering
-- [Core concepts](../platform/core-concepts.md) — understand how 
+- [Core concept](../platform/core-concepts.md) — understand how 
   numbering schemes fit into the broader platform

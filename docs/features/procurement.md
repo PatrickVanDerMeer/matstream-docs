@@ -303,7 +303,7 @@ The Setup Wizard seeds **Purchasing** with `procurement.order`, **Warehouse** wi
 - [Lifecycle definitions](../admin/lifecycle.md) — transitions, criteria and automations
 - [Automations](automations.md) — how the built-in procurement automations are configured
 - [Categories](../admin/categories.md) — category behaviours, including Material Requirement and Purchase Order
-- [Workspace setup](../getting-started/workspace-setup.md) — what the Engineering Project template seeds
+- [Workspace setup](../getting-started/workspace-setup/index.md) — what the Engineering Project template seeds
 
 Project BOM positions can add RVD requirements or record reasoned exclusions. MR creation freezes the decisions, and each PO line receives the included checklist with pinned provenance. See [Project RVD requirements](../workflows/engineering-project-rvd-requirements.md).
 

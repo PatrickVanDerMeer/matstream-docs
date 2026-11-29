@@ -1,10 +1,18 @@
-# Core concepts
+# Core concept
 
-MatStream is built around a small set of concepts that work together
-to form a powerful, flexible platform. Understanding these building
-blocks will help you navigate MatStream confidently — regardless of
-whether you are using it for PLM, document control, quality management,
-or any other use case.
+MatStream is built around one central idea: **anything your organisation needs to track and manage can be represented as an entity**.
+
+Each entity belongs to a **category**. The category defines its **properties** (the information you record) and its **lifecycle** (the stages it moves through). Entities can also be linked to one another.
+
+Configure these to suit your work, and the same model can represent a part, a document, a supplier or a quality issue. The sections below explain how this single model works.
+
+<a class="concept-video" href="../media/MatStream-How-It-Works.mp4" target="_blank" rel="noopener noreferrer" aria-label="Watch How MatStream works (opens in a new tab)">
+  <span class="concept-video__thumbnail">
+    <img src="../images/MatStream-How-It-Works-poster.jpg" alt="How MatStream works: Entities, Versions, Categories and Lifecycles" width="320" height="180" loading="lazy">
+    <span class="concept-video__play" aria-hidden="true">▶</span>
+  </span>
+  <span class="concept-video__caption">Watch how MatStream works · opens in a new tab</span>
+</a>
 
 ---
 
@@ -222,7 +230,7 @@ Users → Groups → Permissions
 ## Next steps
 
 - [How it works](how-it-works.md) — see the concepts in action
-- [Solutions](../solutions/plm.md) — see how the concepts apply to
+- [Solutions](../solutions/plm/index.md) — see how the concepts apply to
   your use case
 - [Quick start](../getting-started/quick-start.md) — get hands-on
   with the platform

@@ -53,7 +53,7 @@ the wizard adds missing template grants without removing administrator customisa
 tenant groups receive the compatible read baseline during the rollout migration. See
 [Users and groups](../admin/users-groups.md),
 [Editing group grants](../admin/group-grants-dialog.md), and
-[Workspace setup](../getting-started/workspace-setup.md).
+[Workspace setup](../getting-started/workspace-setup/index.md).
 
 **Sign in with Microsoft or Google**
 The sign-in screen — in the app, in MatStream Manage and in MatStreamConnect's
@@ -63,7 +63,7 @@ the session up when you return). An existing account with the same verified emai
 keeps its password; an unknown address becomes a new, already-confirmed account
 without one. The provider always shows its account picker so work and personal
 accounts can be told apart. See
-[Create an account](../getting-started/create-account.md#sign-in-with-microsoft-or-google).
+[Create an account](../getting-started/create-account/index.md#sign-in-with-microsoft-or-google).
 
 **3D Model viewer**
 A new **3D Model** display tab shows an item's geometry in the browser: rotate,

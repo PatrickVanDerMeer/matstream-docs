@@ -170,6 +170,6 @@ Manage.
 ## Related
 
 - [Workspaces](../getting-started/workspaces.md) — workspace isolation and contents
-- [Workspace setup](../getting-started/workspace-setup.md) — create and provision a target workspace
+- [Workspace setup](../getting-started/workspace-setup/index.md) — create and provision a target workspace
 - [API keys](api-keys.md) — credentials that remain outside the package
 

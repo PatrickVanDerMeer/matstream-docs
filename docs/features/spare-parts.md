@@ -130,4 +130,4 @@ Rerunning Engineering setup preserves existing property settings, service-period
 - [Filter Items & Snapshots](filter-items.md)
 - [Display Tabs](../admin/display-tabs.md)
 - [Property definitions](../admin/properties.md)
-- [Workspace setup](../getting-started/workspace-setup.md)
+- [Workspace setup](../getting-started/workspace-setup/index.md)

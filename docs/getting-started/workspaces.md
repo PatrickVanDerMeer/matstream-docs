@@ -1,12 +1,12 @@
 # Workspaces
 
-A workspace is your organisation's isolated environment in MatStream. 
-Everything in MatStream lives inside a workspace — your entities, users, 
-configurations, lifecycle definitions, and settings are all scoped to 
-the workspace and completely separated from any other organisation using 
+A workspace is your organisation's isolated environment in MatStream.
+Everything in MatStream lives inside a workspace — your entities, users,
+configurations, lifecycle definitions, and settings are all scoped to
+the workspace and completely separated from any other organisation using
 the platform.
 
-Think of a workspace as your company's private instance of MatStream, 
+Think of a workspace as your company's private instance of MatStream,
 hosted on shared infrastructure but with a strict data boundary around it.
 
 ---
@@ -30,17 +30,17 @@ hosted on shared infrastructure but with a strict data boundary around it.
 
 ## Users and groups
 
-Every person who accesses MatStream does so through a **workspace user** 
-account. This account is specific to the workspace — the same person 
+Every person who accesses MatStream does so through a **workspace user**
+account. This account is specific to the workspace — the same person
 can have different roles and permissions in different workspaces.
 
-Users are organised into **groups**. Groups are the primary mechanism 
-for controlling what users can do in the workspace. Rather than 
-assigning permissions to individuals, your administrator assigns 
-permissions to groups, and users inherit those permissions through 
+Users are organised into **groups**. Groups are the primary mechanism
+for controlling what users can do in the workspace. Rather than
+assigning permissions to individuals, your administrator assigns
+permissions to groups, and users inherit those permissions through
 their group memberships.
 
-A user can belong to multiple groups and will inherit the combined 
+A user can belong to multiple groups and will inherit the combined
 permissions of all their groups.
 
 ### Common group examples
@@ -54,7 +54,7 @@ permissions of all their groups.
 | **Read only** | View all released entities, no editing |
 
 !!! note
-    The groups in your workspace are configured by your administrator 
+    The groups in your workspace are configured by your administrator
     and may have different names and permissions than the examples above.
 
 ---
@@ -83,31 +83,31 @@ See [Users and groups](../admin/users-groups.md#grants) for the model and
 
 ## Multiple workspaces
 
-MatStream supports multiple workspaces on the same platform. 
+MatStream supports multiple workspaces on the same platform.
 Organisations can use this to:
 
 - Separate different business units or product lines
 - Maintain a test or staging workspace alongside a production workspace
 - Give subsidiaries or partners their own isolated environment
 
-Each workspace is completely independent — entities, users, and 
+Each workspace is completely independent — entities, users, and
 configurations do not cross workspace boundaries.
 
 !!! tip "Which workspace am I in?"
-    The workspace name is always shown in the MatStream header. If you 
-    have access to multiple workspaces, you can switch between them 
+    The workspace name is always shown in the MatStream header. If you
+    have access to multiple workspaces, you can switch between them
     from your account menu.
 
 ---
 
 ## API keys
 
-Workspaces can issue **API keys** for service-to-service or integration 
-access. This is how the Autodesk Vault sync plugin authenticates with 
-MatStream — it uses an API key issued by the workspace administrator 
+Workspaces can issue **API keys** for service-to-service or integration
+access. This is how the Autodesk Vault sync plugin authenticates with
+MatStream — it uses an API key issued by the workspace administrator
 rather than a personal user account.
 
-API keys are managed by administrators only. See [API keys](../admin/api-keys.md) 
+API keys are managed by administrators only. See [API keys](../admin/api-keys.md)
 for details.
 
 ---
@@ -126,9 +126,9 @@ workflow, package contents, and tenant deployment requirements.
 
 ## Next steps
 
-- [Accessing a workspace](workspace-access.md) — how to open, switch, 
+- [Open MatStream](workspace-access.md) — how to open, switch,
   and set a default workspace
 - [Quick start](quick-start.md) — get up and running with a practical walkthrough
 - [Backup and restore](../admin/backup-restore.md) — protect, copy, or move a workspace
-- [Administration](../admin/categories.md) — configure your workspace 
+- [Administration](../admin/categories.md) — configure your workspace
   categories, groups, and settings

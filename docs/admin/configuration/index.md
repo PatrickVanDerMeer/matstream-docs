@@ -90,12 +90,12 @@ This order avoids having to revisit earlier steps when configuring categories.
 
 ## What is seeded automatically
 
-When a workspace is first created, MatStream seeds a base configuration to give you a starting point — including a default lifecycle, base categories, and common properties. See [Workspace setup](../../getting-started/workspace-setup.md) for the full list.
+When a workspace is first created, MatStream seeds a base configuration to give you a starting point — including a default lifecycle, base categories, and common properties. See [Workspace setup](../../getting-started/workspace-setup/index.md) for the full list.
 
 ---
 
 ## Related
 
-- [Workspace setup](../../getting-started/workspace-setup.md) — what is seeded when a workspace is created
+- [Workspace setup](../../getting-started/workspace-setup/index.md) — what is seeded when a workspace is created
 - [Categories](../categories.md) — the central configuration object that ties everything together
 - [Users & groups](../users-groups.md) — configure who can do what in the workspace

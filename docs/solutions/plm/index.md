@@ -79,7 +79,7 @@ Formal releases can be identified by a **revision** label using category revisio
 - Documents and drawings: 1 → 2 → 3 → ...
 - Long-lived items: AA → AB → ... → AZ → BA → ...
 
-Retained historical versions let you inspect properties, files and structure. Configure version creation, pinned links and retention for the traceability you need; authorized users can change revision labels or purge eligible history. See [Revisions](../entities/revisions.md).
+Retained historical versions let you inspect properties, files and structure. Configure version creation, pinned links and retention for the traceability you need; authorized users can change revision labels or purge eligible history. See [Revisions](../../entities/revisions.md).
 
 ### Lifecycle and approval workflows
 
@@ -118,7 +118,7 @@ This means your Vault catalogue becomes the source of truth for CAD
 data, and MatStream becomes the source of truth for lifecycle status, 
 formal revision history, and structured PLM data.
 
-See [Syncing with Vault](../vault-integration/sync.md) for full details.
+See [Syncing with Vault](../../vault-integration/sync.md) for full details.
 
 ---
 
@@ -157,25 +157,25 @@ All assemblies using the part are visible via where-used
 ## Getting started with PLM in MatStream
 
 1. **Configure categories** — define your part and assembly types with 
-   the properties your process requires. See [Categories](../admin/categories.md).
+   the properties your process requires. See [Categories](../../admin/categories.md).
 2. **Configure lifecycle definitions** — define your approval states 
-   and transitions. See [Lifecycle](../entities/lifecycle.md).
+   and transitions. See [Lifecycle](../../entities/lifecycle.md).
 3. **Configure numbering schemes** — define your part numbering 
-   templates. See [Numbering schemes](../admin/numbering.md).
+   templates. See [Numbering schemes](../../admin/numbering.md).
 4. **Set up user groups** — define who can create, review, and approve. 
-   See [Users & groups](../admin/users-groups.md).
+   See [Users & groups](../../admin/users-groups.md).
 5. **Connect Vault** — if you use Autodesk Vault, set up the sync 
-   pipeline. See [Syncing with Vault](../vault-integration/sync.md).
-6. **Create your first part** — follow the [Quick start](../getting-started/quick-start.md) 
+   pipeline. See [Syncing with Vault](../../vault-integration/sync.md).
+6. **Create your first part** — follow the [Quick start](../../getting-started/quick-start.md) 
    guide for a step-by-step walkthrough.
 
 ---
 
 ## Next steps
 
-- [Document Control](document-control.md) — manage controlled documents 
+- [Document Control](../document-control.md) — manage controlled documents 
   alongside your engineering data
-- [Quality Management](quality-management.md) — link quality records 
+- [Quality Management](../quality-management.md) — link quality records 
   to specific part revisions
-- [Core concepts](../platform/core-concepts.md) — the building blocks 
+- [Core concept](../../platform/core-concepts.md) — the building blocks 
   of the platform

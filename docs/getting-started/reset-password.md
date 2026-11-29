@@ -23,16 +23,7 @@ account that was created with **Continue with Microsoft** or
 
 ---
 
-## Setting a new password
-
-1. Open the reset email from **MatStream &lt;noreply@matstream.com&gt;**.
-2. Click **Reset password**.
-3. Enter your new password and confirm it.
-4. Click **Reset Password**.
-5. MatStream confirms the change and redirects you to the sign in 
-   page after a few seconds.
-
-### Password requirements
+## Password requirements
 
 MatStream requires passwords to meet the following rules:
 
@@ -69,5 +60,5 @@ The same password complexity rules apply.
 
 ## Related
 
-- [Create an account](create-account.md) — register for MatStream
+- [Create an account](create-account/index.md) — register for MatStream
 - [Sign in](workspace-access.md) — accessing your workspace
