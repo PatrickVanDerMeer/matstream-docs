@@ -26,7 +26,7 @@ See [file check-out and check-in](../entities/files.md#file-check-out-and-check-
 
 [Download the SHA-256 checksum](../downloads/MatStreamConnect-2026-11-28.zip.sha256)
 
-This portable build includes separate User and Worker API key connections, MatStream user capture for Vault, and shared Inventor/Vault publishing support. The [older GitHub 1.4.0 release](https://github.com/PatrickVanDerMeer/matstream-docs/releases/tag/connect-v1.4.0) predates those updates; use the download above for this setup.
+This portable build includes separate User and Worker API key connections, MatStream user capture for Vault, and shared Inventor/Vault publishing support.
 
 1. Extract **the entire ZIP** to a permanent folder you can write to. Recommended: `%LOCALAPPDATA%\Programs\MatStream Connect`.
 2. Run **MatStreamConnect.exe**. Keep its supporting files and **Assets** folder beside it.

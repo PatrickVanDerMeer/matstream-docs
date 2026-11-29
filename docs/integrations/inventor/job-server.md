@@ -53,7 +53,7 @@ Leave this connection running in the system tray while Job Processor processes M
 
 ## 3. Create a workspace API key and connect
 
-1. In [MatStream Manage](https://manage.matstream.com), select the destination workspace and open **API Keys**.
+1. In <a href="https://manage.matstream.com" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">MatStream Manage</a>, select the destination workspace and open **API Keys**.
 
 [![API Keys tab beside User Licenses in MatStream Manage, with the + New API Key button](../../images/vault-integration/05-manage-api-keys-location.png)](../../images/vault-integration/05-manage-api-keys-location.png)
 

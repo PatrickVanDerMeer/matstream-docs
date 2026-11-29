@@ -4,7 +4,7 @@ Set up the common MatStream configuration once, then start publishing directly f
 
 ## 1. Set up the MatStream workspace
 
-1. Open [MatStream Manage](https://manage.matstream.com) and select or create the destination workspace.
+1. Open <a href="https://manage.matstream.com" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">MatStream Manage</a> and select or create the destination workspace.
 2. Open **Setup Wizard** and select **Integrations → Autodesk Inventor / MatStreamConnect**.
 3. Apply setup, then review the configuration in MatStream.
 

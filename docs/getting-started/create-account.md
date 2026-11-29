@@ -8,7 +8,7 @@ with your Microsoft or Google account.
 
 ## Register
 
-Navigate to [app.matstream.com](https://app.matstream.com) and click 
+Navigate to <a href="https://app.matstream.com" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">app.matstream.com</a> and click
 **Create an account**.
 
 !!! tip "Prefer not to manage another password?"

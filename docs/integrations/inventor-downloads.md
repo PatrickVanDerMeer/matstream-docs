@@ -47,7 +47,7 @@ The extension DLLs include their Vault year: **MatStream.Vault.ReleaseCapture.20
 
 The illustrated setup uses Vault Client 2025 or 2027 with Vault Server/Job Processor 2027. Do not install the 2027 worker into Job Processor 2025. For other combinations, check Autodesk's client/server compatibility and select each component for its host version.
 
-Autodesk changed the runtime within the 2026 release line: [2026 through 2026.3 uses .NET 8; 2026.4 and later uses .NET 10](https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Compatibility-of-NET-Framework-4-8-plug-ins-with-Vault-2026.html). Use the matching update and SDK. Support for future Vault releases will be added through version-specific builds of the shared source after compatibility checks.
+Autodesk changed the runtime within the 2026 release line: <a href="https://www.autodesk.com/support/technical/article/caas/sfdcarticles/sfdcarticles/Compatibility-of-NET-Framework-4-8-plug-ins-with-Vault-2026.html" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">2026 through 2026.3 uses .NET 8; 2026.4 and later uses .NET 10</a>. Use the matching update and SDK. Support for future Vault releases will be added through version-specific builds of the shared source after compatibility checks.
 
 ### Install a Vault package
 

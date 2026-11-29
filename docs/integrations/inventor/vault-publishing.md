@@ -16,7 +16,7 @@ The current illustrated environment uses Inventor 2025.5, Vault Professional 202
 
 The public Connect, iLogic and CAD ZIP files do not install Vault extensions. Use extensions built for your installed Vault version.
 
-See Autodesk's [Job Processor overview](https://help.autodesk.com/cloudhelp/2026/ENU/Vault-Admin/files/GUID-DAE28A42-45C3-4501-9BF2-78EE2F42808D.htm) and [Job Server administration](https://help.autodesk.com/cloudhelp/2026/ENU/Vault-Admin/files/GUID-41C25A0B-81DC-4E5B-B98B-3EA7B280CD97.htm). For Vault Basic's extension limitation, see the [Autodesk Support discussion](https://forums.autodesk.com/t5/vault-forum/vault-2023-missing-quot-autodesk-connectivity-explorer/td-p/14042768).
+See Autodesk's <a href="https://help.autodesk.com/cloudhelp/2026/ENU/Vault-Admin/files/GUID-DAE28A42-45C3-4501-9BF2-78EE2F42808D.htm" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Job Processor overview</a> and <a href="https://help.autodesk.com/cloudhelp/2026/ENU/Vault-Admin/files/GUID-41C25A0B-81DC-4E5B-B98B-3EA7B280CD97.htm" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Job Server administration</a>. For Vault Basic's extension limitation, see the <a href="https://forums.autodesk.com/t5/vault-forum/vault-2023-missing-quot-autodesk-connectivity-explorer/td-p/14042768" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">Autodesk Support discussion</a>.
 
 ## Continue with the workflow
 
