@@ -59,6 +59,7 @@ Searches are **case-insensitive**. `HTC`, `htc`, and `Htc` all return the same r
 At query time, the same separator normalisation and lowercasing is applied — but **no n-gram expansion**. The typed query is matched as-is (after normalisation) against the n-gram tokens stored at index time.
 
 This means:
+
 - Type `htc000` → matched against stored tokens `h`, `ht`, `htc`, `htc0`, `htc00`, `htc000`, … → **match found**
 - Type `htc000` in mixed case → normalised to `htc000` → same result
 

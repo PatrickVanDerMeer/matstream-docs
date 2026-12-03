@@ -25,7 +25,7 @@ Follow [Publish from Inventor](inventor/desktop-publishing.md) for the exact Ext
 
 ## 3. Inventor CAD sample
 
-[Download the complete Inventor CAD sample for Inventor 2025 or later (42.2 MB)](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip) · [SHA-256 checksum](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip.sha256)
+[Download the complete Inventor CAD sample for Inventor 2025 or later (41.8 MB)](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip) · [SHA-256 checksum](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip.sha256)
 
 Includes **3 assemblies, 24 parts and 2 drawings**, a standalone Inventor project and a file-checksum manifest. Three independent pump child parts have empty Part Number and Stock Number values for testing skip behavior.
 

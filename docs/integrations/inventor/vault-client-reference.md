@@ -40,8 +40,8 @@ For the sample layout, the local and Vault folders correspond like this:
 | Local working folder | Vault folder |
 |---|---|
 | `<working folder>\Designs\MatStream Sample` | `$/Designs/MatStream Sample` |
-| `...\Standards\Lube Oil\ITM-00001.iam` and `.idw` | Main system model and drawing |
-| `...\Standards\Lube Oil\Lube Oil Header\ITM-00006.iam` and `.idw` | Header model and drawing |
+| `...\ITM-00001.iam` and `.idw` | Main system model and drawing |
+| `...\Standards\Header\ITM-00006.iam` and `.idw` | Header model and drawing |
 
 [![The complete sample assembly opened in Inventor](../../images/inventor-integration/03-open-lube-oil-system.png)](../../images/inventor-integration/03-open-lube-oil-system.png)
 

@@ -1,5 +1,4 @@
-Here's the draft for solutions/quality-management.md:
-markdown# Quality Management
+# Quality Management
 
 MatStream provides a flexible foundation for managing quality records —
 non-conformances, corrective actions, audit findings, customer complaints,
@@ -65,11 +64,16 @@ MatStream an NCR is an entity that captures:
 ### NCR lifecycle
 
 A typical NCR lifecycle in MatStream:
+
+```text
 Open → Under investigation → Disposition → Closed
-↓                     ↓
-Escalated            Rejected → Rework required
+
+Escalated
+Rejected → Rework required
+```
 
 At each transition:
+
 - Only authorised groups can trigger the transition
 - The transition is permanently logged
 - Lifecycle state permissions control who can edit the record
@@ -106,9 +110,12 @@ A corrective action (CAPA) is an entity in MatStream that captures:
 ### CAPA lifecycle
 
 A typical CAPA lifecycle:
+
+```text
 Draft → In progress → Pending review → Closed — Effective
-↓
+
 Closed — Ineffective → New CAPA required
+```
 
 CAPAs are linked to the NCRs that triggered them — giving you full
 traceability from problem detection through root cause analysis to
@@ -143,23 +150,32 @@ product, the customer, and any NCRs or CAPAs raised in response.
 
 A typical customer complaint workflow:
 
-Complaint received and logged as an entity
-→ Number assigned automatically: CC-2026-0034
-→ Linked to the affected product entity
-→ Linked to the customer entity
-Initial assessment completed
-→ Severity and priority properties filled in
-→ Assigned to responsible engineer
-Investigation completed
-→ Root cause identified
-→ NCR raised if a product non-conformance is confirmed
-→ CAPA raised if a systemic issue is identified
-Customer response issued
-→ Response document attached as a file
-→ Lifecycle transitions to Resolved
-Complaint closed
-→ Effectiveness of resolution confirmed
-→ Lifecycle transitions to Closed
+1. **Complaint received and logged as an entity**
+
+    - Number assigned automatically: CC-2026-0034
+    - Linked to the affected product entity
+    - Linked to the customer entity
+
+2. **Initial assessment completed**
+
+    - Severity and priority properties filled in
+    - Assigned to responsible engineer
+
+3. **Investigation completed**
+
+    - Root cause identified
+    - NCR raised if a product non-conformance is confirmed
+    - CAPA raised if a systemic issue is identified
+
+4. **Customer response issued**
+
+    - Response document attached as a file
+    - Lifecycle transitions to Resolved
+
+5. **Complaint closed**
+
+    - Effectiveness of resolution confirmed
+    - Lifecycle transitions to Closed
 
 
 ---
@@ -184,13 +200,16 @@ This gives you a complete supplier quality record:
 The real power of quality management in MatStream is cross-domain
 traceability — the ability to follow a thread from any point in the
 quality system to any other:
+
+```text
 Customer complaint
-└── Linked to affected product revision
-└── Linked to non-conformance (NCR)
-└── Linked to affected part revision
-└── Linked to corrective action (CAPA)
-└── Linked to updated work instruction
+├── Linked to affected product revision
+├── Linked to non-conformance (NCR)
+├── Linked to affected part revision
+├── Linked to corrective action (CAPA)
+├── Linked to updated work instruction
 └── Linked to parts the instruction applies to
+```
 
 Relationships can be navigated in both directions while retained and accessible. At any point you can navigate
 the full chain — from complaint to corrective action to updated procedure

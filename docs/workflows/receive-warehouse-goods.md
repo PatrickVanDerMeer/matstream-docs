@@ -2,12 +2,13 @@
 
 **Department: Incoming Goods / Warehouse receiving.** Check one complete supplier delivery and receive **all outstanding quantities into one storage location** using the simple whole-order action.
 
-<video controls preload="metadata" poster="../../images/department-workflows/receiving-04-location.jpg" style="width:100%;max-height:75vh" aria-label="Receive a complete supplier delivery walkthrough">
-  <source src="../../media/department-workflows/MatStream-Receiving-Workflow.mp4" type="video/mp4">
-  Your browser does not support embedded video. Use the download link below.
-</video>
-
-[Download movie](../media/department-workflows/MatStream-Receiving-Workflow.mp4) · [Download subtitles](../media/department-workflows/MatStream-Receiving-Workflow.srt)
+<a class="concept-video" href="../media/department-workflows/MatStream-Receiving-Workflow.mp4" target="_blank" rel="noopener noreferrer" aria-label="Watch Receive a complete supplier delivery walkthrough (opens in a new tab)">
+  <span class="concept-video__thumbnail">
+    <img src="../images/department-workflows/receiving-04-location.jpg" alt="Receive a complete supplier delivery walkthrough" width="320" loading="lazy">
+    <span class="concept-video__play" aria-hidden="true">▶</span>
+  </span>
+  <span class="concept-video__caption">Watch Receive a complete supplier delivery walkthrough</span>
+</a>
 
 ## Before you start
 

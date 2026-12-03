@@ -154,6 +154,7 @@ The rules, the argument reference and the definition settings are in [Inventor B
 ## Running an import
 
 Imports can be triggered:
+
 - **Manually** — in the **Data Import Manager**, select a profile and click **Run import**, then follow the steps below.
 - **Programmatically** via the REST API: `POST /api/wid/{workspaceSlug}/imports/{profileName}/run`.
 - **From MatStreamConnect** (triggered by iLogic or other automation).

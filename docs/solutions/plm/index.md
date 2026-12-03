@@ -85,11 +85,15 @@ Retained historical versions let you inspect properties, files and structure. Co
 
 Every part and assembly moves through a configurable lifecycle. A 
 typical engineering lifecycle might look like:
+
+```text
 Draft → In Review → Released → Obsolete
-↓
+
 Rejected → Draft (rework)
+```
 
 At each transition:
+
 - Only authorised user groups can trigger the transition
 - The transition is permanently logged
 - Lifecycle state permissions control what can be edited and by whom

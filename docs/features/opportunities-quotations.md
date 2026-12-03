@@ -189,5 +189,6 @@ Transition-specific parameter overrides take precedence over the library script'
 The script can read a property by `pd_<PropertyDefID>`. With `FieldMappings` configured, source values are read from the triggering quotation version. A mapping failure creates no partially populated project, but the quotation transition may already have succeeded: inspect automation run history and the project result before retrying. Deliberately accepting again is a new event, not a retry of the original acceptance.
 
 Do not map quotation validity to delivery date or sales price to project budget unless that is explicitly your business policy. Assembly placement remains a separate step.
+
 - **The timeline has no tab**, only an API call.
 - Sales currency is a per-item field. There is no workspace base currency and no conversion, so a workspace quoting in more than one currency must total each separately.

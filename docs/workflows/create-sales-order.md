@@ -2,12 +2,13 @@
 
 **Department: Sales.** Record the customer order, review its articles and prices, check availability, then confirm demand for Procurement and Warehouse.
 
-<video controls preload="metadata" poster="../../images/department-workflows/sales-03-header.jpg" style="width:100%;max-height:75vh" aria-label="Create a Sales Order walkthrough">
-  <source src="../../media/department-workflows/MatStream-Sales-Workflow.mp4" type="video/mp4">
-  Your browser does not support embedded video. Use the download link below.
-</video>
-
-[Download movie](../media/department-workflows/MatStream-Sales-Workflow.mp4) · [Download subtitles](../media/department-workflows/MatStream-Sales-Workflow.srt)
+<a class="concept-video" href="../media/department-workflows/MatStream-Sales-Workflow.mp4" target="_blank" rel="noopener noreferrer" aria-label="Watch Create a Sales Order walkthrough (opens in a new tab)">
+  <span class="concept-video__thumbnail">
+    <img src="../images/department-workflows/sales-03-header.jpg" alt="Create a Sales Order walkthrough" width="320" loading="lazy">
+    <span class="concept-video__play" aria-hidden="true">▶</span>
+  </span>
+  <span class="concept-video__caption">Watch Create a Sales Order walkthrough</span>
+</a>
 
 ## Before you start
 

@@ -39,6 +39,7 @@ Right-click any folder in the tree to access:
 Select **Move To…** from the folder context menu to open the Move dialog. The full folder tree is shown in the dialog. Select a target folder and click **Move Here**.
 
 **Rules:**
+
 - A folder cannot be moved into itself.
 - A folder cannot be moved into any of its descendants (prevents circular nesting).
 - Moving a folder to its existing parent does nothing.

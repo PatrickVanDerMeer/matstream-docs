@@ -39,7 +39,9 @@ MatStream automatically assigns a unique number from the numbering
 scheme configured for that category. The entity starts in the initial 
 lifecycle state — typically **Draft**.
 
+```text
 User selects category → MatStream assigns number → Entity created in Draft state
+```
 
 Numbering is automatic when the category has a numbering scheme; otherwise users supply the name/identifier. Initial state names and required fields come from workspace configuration.
 
@@ -57,7 +59,9 @@ structured data fields defined for that category. They can also:
 
 A qualifying save follows the category version-creation policy: it either creates a new internal **version** or updates the latest version in place. Every change is the default. See [Version-creation policy](../entities/revisions.md#version-creation-policy).
 
+```text
 Fill properties → Attach files → Add links → Save → Category version policy applied
+```
 
 ---
 
@@ -77,7 +81,9 @@ Each transition is:
 - **Logged** — every transition is permanently recorded — who triggered 
   it, from which state, to which state, and when.
 
-  Submit for review → In Review state → Approved or Rejected → Released or back to Draft
+```text
+Submit for review → In Review state → Approved or Rejected → Released or back to Draft
+```
 
 If the entity is rejected it returns to Draft for rework. The full 
 transition history is always visible on the entity detail page.
@@ -118,9 +124,11 @@ This powers two key views on every entity:
 For assemblies, the Uses view expands into a full **multi-level BOM 
 tree** — showing the complete assembly structure, lazy-loaded on demand 
 for performance on large assemblies.
-Assembly → Uses → Sub-assembly → Uses → Part
-↑
-Where-used ←──┘
+
+```text
+Uses:       Assembly → Sub-assembly → Part
+Where-used: Part → Sub-assembly → Assembly
+```
 
 ---
 
@@ -167,25 +175,27 @@ Some policies update the current version in place, and authorised users can perm
 Here is how the same core loop looks across two different use cases:
 
 **Engineering part (PLM):**
-Part created (PP-2026-0042, Purchased Part category)
-→ Material, supplier, lead time filled in
-→ Datasheet PDF attached
-→ Submitted for review by engineer
-→ Approved by quality team
-→ Released as revision A
-→ Linked to three assemblies that use it
-→ Six months later — supplier changes
-→ New revision B created, supplier updated, re-approved, re-released
+
+1. Part created (PP-2026-0042, Purchased Part category)
+2. Material, supplier, lead time filled in
+3. Datasheet PDF attached
+4. Submitted for review by engineer
+5. Approved by quality team
+6. Released as revision A
+7. Linked to three assemblies that use it
+8. Six months later — supplier changes
+9. New revision B created, supplier updated, re-approved, re-released
 
 **Controlled procedure (Document Control):**
-Procedure created (PROC-2026-0018, Procedure category)
-→ Content written, effective date filled in
-→ PDF attached
-→ Submitted for review by author
-→ Approved by department manager
-→ Released as issue 1
-→ Linked to the process it supports
-→ Annual review due — new issue 2 created, content updated, re-approved
+
+1. Procedure created (PROC-2026-0018, Procedure category)
+2. Content written, effective date filled in
+3. PDF attached
+4. Submitted for review by author
+5. Approved by department manager
+6. Released as issue 1
+7. Linked to the process it supports
+8. Annual review due — new issue 2 created, content updated, re-approved
 
 Same platform. Same core loop. Different category configuration.
 

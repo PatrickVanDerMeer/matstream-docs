@@ -11,13 +11,6 @@ with your Microsoft or Google account.
 Navigate to <a href="https://app.matstream.com" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">app.matstream.com</a> and click
 **Create an account**.
 
-!!! tip "Prefer not to manage another password?"
-    You can skip registration entirely and click **Continue with
-    Microsoft** or **Continue with Google** on the sign-in screen.
-    MatStream creates your account from the verified email address
-    of that provider — no confirmation email, no password. See
-    [Sign in with Microsoft or Google](#sign-in-with-microsoft-or-google).
-
 Enter your email address and choose a password, then click **Register**.
 
 !!! note "Invited by an administrator?"

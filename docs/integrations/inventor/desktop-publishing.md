@@ -21,7 +21,7 @@ Open the installed Connect application and use **User login** to sign into the d
 1. Extract the **whole sample ZIP** to a writable local folder. Keep **Designs / MatStream Sample** intact.
 2. In Inventor, close open documents and open **Projects**.
 3. Browse to the extracted **MatStream-Lube-Oil-System.ipj** and make it active.
-4. Open **Designs / MatStream Sample / Standards / Lube Oil / ITM-00001.iam**.
+4. Open **Designs / MatStream Sample / ITM-00001.iam**.
 
 ![The Inventor CAD sample open in Inventor 2025](../../images/inventor-integration/03-open-lube-oil-system.png)
 
@@ -48,7 +48,7 @@ The rules already select **Inventor Model Item** and **Inventor Parts List**. If
 ## 4. Publish the models and check the Library
 
 1. With **ITM-00001.iam** open, run **MatStream_PublishModel** from **External Rules**.
-2. Repeat for **ITM-00006.iam**, found in **Standards / Lube Oil / Lube Oil Header**.
+2. Repeat for **ITM-00006.iam**, found in **Standards / Header**.
 3. Repeat for **APL-100880.iam**, found in **Purchase Parts / Acme**.
 4. Open **Library** in MatStream and refresh.
 

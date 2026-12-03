@@ -2,7 +2,7 @@
 
 Download a complete Inventor example and use it to test model, PDF and BOM publishing to your own MatStream workspace.
 
-[Download the Inventor CAD sample ZIP (42.2 MB)](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip)
+[Download the Inventor CAD sample ZIP (41.8 MB)](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip)
 
 [Download the SHA-256 checksum](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip.sha256)
 
@@ -42,15 +42,23 @@ MatStream-Lube-Oil-System/
             Solid001.ipt
             Solid002.ipt
             Solid003.ipt
+        ASME/
+          ITM-00002.ipt
+          ITM-00003.ipt
+          ITM-00004.ipt
+          ITM-00023.ipt
         Meridian/
         Vulcan/
+      ITM-00001.iam
+      ITM-00001.idw
+      ITM-00001/
+        AIP/
+          ITM-00007.ipt
       Standards/
-        Lube Oil/
-          ITM-00001.iam
-          ITM-00001.idw
-          Lube Oil Header/
-            ITM-00006.iam
-            ITM-00006.idw
+        Header/
+          ITM-00005.ipt
+          ITM-00006.iam
+          ITM-00006.idw
 ```
 
 The header assembly and drawing are **ITM-00006.iam** and **ITM-00006.idw**. Keep the folder hierarchy intact so Inventor can resolve the saved component references.

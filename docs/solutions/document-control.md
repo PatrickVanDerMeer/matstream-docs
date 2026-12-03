@@ -101,11 +101,15 @@ and rejected lines requiring a new document revision.
 
 Documents move through a configurable lifecycle. A typical document 
 control lifecycle might look like:
+
+```text
 Draft → In Review → Approved → Active → Superseded
-↓
+
 Rejected → Draft (rework required)
+```
 
 At each transition:
+
 - Only authorised user groups can trigger the transition
 - The transition is permanently logged with who approved and when
 - Lifecycle state permissions prevent editing of approved documents
@@ -203,31 +207,46 @@ such as ISO 9001. Specifically:
 
 ## A typical document control workflow in MatStream
 
-Author creates a new Work Instruction entity
-→ Number assigned automatically: WI-2026-047
-→ Entity starts in Draft state
-Author fills in properties
-→ Process area, owner, effective date
-Author attaches the document file
-→ Word or PDF uploaded and linked to this version
-Author links the work instruction to related entities
-→ Linked to the assembly process it supports
-Author submits for review
-→ Lifecycle transitions to In Review
-→ Transition logged: who submitted and when
-Reviewer approves the document
-→ Lifecycle transitions to Approved
-→ Transition logged: who approved and when
-Document goes live
-→ Lifecycle transitions to Active
-→ Revision Issue 1 assigned through the configured revision action
-→ Document becomes read-only to most users
-One year later — process changes require an update
-→ New revision created — starts in Draft
-→ Author updates content, attaches new file
-→ Goes through approval again
-→ Released as Issue 2
-→ Issue 1 automatically moves to Superseded — retained for reference
+1. **Author creates a new Work Instruction entity**
+
+    - Number assigned automatically: WI-2026-047
+    - Entity starts in Draft state
+
+2. **Author fills in properties**
+
+    - Process area, owner, effective date
+
+3. **Author attaches the document file**
+
+    - Word or PDF uploaded and linked to this version
+
+4. **Author links the work instruction to related entities**
+
+    - Linked to the assembly process it supports
+
+5. **Author submits for review**
+
+    - Lifecycle transitions to In Review
+    - Transition logged: who submitted and when
+
+6. **Reviewer approves the document**
+
+    - Lifecycle transitions to Approved
+    - Transition logged: who approved and when
+
+7. **Document goes live**
+
+    - Lifecycle transitions to Active
+    - Revision Issue 1 assigned through the configured revision action
+    - Document becomes read-only to most users
+
+8. **One year later — process changes require an update**
+
+    - New revision created — starts in Draft
+    - Author updates content, attaches new file
+    - Goes through approval again
+    - Released as Issue 2
+    - Issue 1 automatically moves to Superseded — retained for reference
 
 
 ---

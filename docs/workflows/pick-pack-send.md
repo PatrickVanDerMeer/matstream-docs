@@ -2,12 +2,13 @@
 
 **Department: Warehouse dispatch.** Handle every line of a Confirmed Sales Order together: print lists, collect and pack the goods, then record full shipment. Use the simple **Mark Picked** and **Mark Packed** actions.
 
-<video controls preload="metadata" poster="../../images/department-workflows/dispatch-06-mark-packed.jpg" style="width:100%;max-height:75vh" aria-label="Pick, pack and send a full order walkthrough">
-  <source src="../../media/department-workflows/MatStream-Dispatch-Workflow.mp4" type="video/mp4">
-  Your browser does not support embedded video. Use the download link below.
-</video>
-
-[Download movie](../media/department-workflows/MatStream-Dispatch-Workflow.mp4) · [Download subtitles](../media/department-workflows/MatStream-Dispatch-Workflow.srt)
+<a class="concept-video" href="../media/department-workflows/MatStream-Dispatch-Workflow.mp4" target="_blank" rel="noopener noreferrer" aria-label="Watch Pick, pack and send a full order walkthrough (opens in a new tab)">
+  <span class="concept-video__thumbnail">
+    <img src="../images/department-workflows/dispatch-06-mark-packed.jpg" alt="Pick, pack and send a full order walkthrough" width="320" loading="lazy">
+    <span class="concept-video__play" aria-hidden="true">▶</span>
+  </span>
+  <span class="concept-video__caption">Watch Pick, pack and send a full order walkthrough</span>
+</a>
 
 ## Before you start
 

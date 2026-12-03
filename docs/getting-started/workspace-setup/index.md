@@ -4,6 +4,8 @@ Create a workspace for your team in **MatStream Manage**, then use the **Setup W
 
 If your team already has a workspace, ask its administrator to invite you. You do not need to create another one.
 
+![A MatStream workspace brings together your data, configuration, team permissions, and integrations, separate from other workspaces.](../../images/workspace-infographic.png)
+
 ## 1. Open MatStream Manage
 
 Open <a href="https://manage.matstream.com/" target="_blank" rel="noopener noreferrer" title="Opens in a new tab">manage.matstream.com</a> and sign in with your MatStream account.

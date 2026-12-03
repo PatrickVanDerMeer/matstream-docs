@@ -11,7 +11,7 @@ Configure these to suit your work, and the same model can represent a part, a do
     <img src="../images/MatStream-How-It-Works-poster.jpg" alt="How MatStream works: Entities, Versions, Categories and Lifecycles" width="320" height="180" loading="lazy">
     <span class="concept-video__play" aria-hidden="true">▶</span>
   </span>
-  <span class="concept-video__caption">Watch how MatStream works · opens in a new tab</span>
+  <span class="concept-video__caption">Watch how MatStream works</span>
 </a>
 
 ---
@@ -210,20 +210,22 @@ permissions of all groups they belong to.
 
 ## How the concepts fit together
 
+```text
 Workspace
-└── Categories (define structure)
-├── Properties (data fields)
-├── Lifecycle definition (states + transitions)
-├── Revision scheme (A, B, C...)
-└── Numbering scheme (PP-2026-0001)
-Entity (instance of a category)
-├── Versions (snapshots according to category policy)
-├── Revisions (formal releases — labelled milestones)
-├── Lifecycle state (current position in approval process)
-├── Property values (the data)
-├── Files (attachments)
-└── Links (relationships to other entities)
-Users → Groups → Permissions
+├── Categories (define structure)
+│   ├── Properties (data fields)
+│   ├── Lifecycle definition (states + transitions)
+│   ├── Revision scheme (A, B, C...)
+│   └── Numbering scheme (PP-2026-0001)
+├── Entities (instances of a category)
+│   ├── Versions (snapshots according to category policy)
+│   ├── Revisions (formal releases — labelled milestones)
+│   ├── Lifecycle state (current position in approval process)
+│   ├── Property values (the data)
+│   ├── Files (attachments)
+│   └── Links (relationships to other entities)
+└── Users → Groups → Permissions
+```
 
 ---
 

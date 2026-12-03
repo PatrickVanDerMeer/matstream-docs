@@ -62,9 +62,12 @@ capture everything your organisation needs to know about each product:
 
 Products move through a configurable lifecycle in MatStream. A typical
 product lifecycle might look like:
+
+```text
 Draft → Under review → Active → Discontinued
-↓
+
 Rejected → Draft (rework required)
+```
 
 Only approved, active products are visible to downstream systems —
 ensuring your product catalogue always reflects your current, approved
@@ -90,9 +93,12 @@ A supplier entity might carry:
 ### Supplier approval lifecycle
 
 Suppliers move through a formal approval lifecycle:
+
+```text
 Prospective → Under evaluation → Approved → Conditionally approved
-↓
+
 Suspended → Re-evaluation required
+```
 
 Only approved or conditionally approved suppliers can be linked to
 active products — enforcing your approved supplier list (ASL) directly
@@ -192,17 +198,20 @@ Stock and order quantities use Units of Quantity, managed in **Configuration →
 
 The real power of inventory management in MatStream is the ability
 to trace any item across the full breadth of your organisational data:
+
+```text
 Product
-└── Linked to engineering specification (PLM)
-└── Linked to approved drawing revision
-└── Linked to supplier
-└── Linked to supplier NCRs
-└── Linked to current stock level
-└── Linked to batch / lot records
-└── Linked to goods receipt
-└── Linked to purchase order
-└── Linked to customer complaints
+├── Linked to engineering specification (PLM)
+├── Linked to approved drawing revision
+├── Linked to supplier
+├── Linked to supplier NCRs
+├── Linked to current stock level
+├── Linked to batch / lot records
+├── Linked to goods receipt
+├── Linked to purchase order
+├── Linked to customer complaints
 └── Linked to corrective actions
+```
 
 Relationships can be navigated in both directions while retained and accessible. From the product record
 you can navigate to its specification, its supplier history, its
@@ -228,33 +237,44 @@ control requirements:
 
 ## A typical inventory workflow in MatStream
 
-New supplier identified
-→ Supplier entity created: SUP-2026-0012
-→ Supplier goes through approval lifecycle
-→ Approved and added to the approved supplier list
-New purchased part sourced from supplier
-→ Purchased part entity created: PP-2026-0088
-→ Linked to supplier entity
-→ Engineering specification linked
-→ Part goes through PLM approval lifecycle
-→ Released as revision A
-Purchase order placed
-→ Purchase order entity created: PO-2026-0234
-→ Linked to supplier and purchased part
-Goods received
-→ Goods receipt entity created
-→ Linked to purchase order and batch / lot
-→ Stock level updated on the stock item entity
-Non-conformance found on incoming inspection
-→ NCR entity created: NCR-2026-0056
-→ Linked to the batch and the purchased part revision
-→ Linked to the supplier
-→ Disposition decided — material scrapped
-→ Stock level adjusted
-→ CAPA raised with supplier
-Product made available on webshop
-→ MatStream API pushes product data to webshop
-→ Stock level synced automatically
+1. **New supplier identified**
+
+    - Supplier entity created: SUP-2026-0012
+    - Supplier goes through approval lifecycle
+    - Approved and added to the approved supplier list
+
+2. **New purchased part sourced from supplier**
+
+    - Purchased part entity created: PP-2026-0088
+    - Linked to supplier entity
+    - Engineering specification linked
+    - Part goes through PLM approval lifecycle
+    - Released as revision A
+
+3. **Purchase order placed**
+
+    - Purchase order entity created: PO-2026-0234
+    - Linked to supplier and purchased part
+
+4. **Goods received**
+
+    - Goods receipt entity created
+    - Linked to purchase order and batch / lot
+    - Stock level updated on the stock item entity
+
+5. **Non-conformance found on incoming inspection**
+
+    - NCR entity created: NCR-2026-0056
+    - Linked to the batch and the purchased part revision
+    - Linked to the supplier
+    - Disposition decided — material scrapped
+    - Stock level adjusted
+    - CAPA raised with supplier
+
+6. **Product made available on webshop**
+
+    - MatStream API pushes product data to webshop
+    - Stock level synced automatically
 
 
 ---

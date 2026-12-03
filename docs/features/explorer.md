@@ -52,6 +52,7 @@ Right-clicking a folder node opens a context menu with:
 `MoveToFolderDialog` opens when the user selects **Move To...** from the folder context menu.
 
 **Behaviour:**
+
 - Displays the full folder tree in a 420px modal dialog.
 - The folder being moved is shown greyed-out with an "(current)" label — it cannot be selected as its own target.
 - Descendants of the folder being moved are also blocked as targets (preventing circular nesting).
@@ -182,6 +183,7 @@ Double-clicking a row opens the entity edit dialog. Double-click works even if t
 Entities of the File family type support an `IsPlaceholder` flag (`EV_IsPlaceholder` in `tbl_EntityVer`). A placeholder entity has no attached file — it acts as a structural reservation in the Explorer tree.
 
 Visual indicators in the Explorer grid:
+
 - Placeholder entity (intentional): placeholder icon
 - File entity with no file attached (unintentional): warning icon
 

@@ -45,6 +45,7 @@ workspace, executing user, selected item and reviewed-reference fingerprint.
 The search bar at the top of the Library uses the [Lucene full-text index](search.md). As you type, results update immediately using prefix matching — you do not need to type the full identifier.
 
 **Tips:**
+
 - Separators (dots, dashes, underscores, spaces) are normalised, so `HTC.000.001`, `HTC-000-001`, and `HTC000001` all find the same entity.
 - Search is case-insensitive.
 - Only properties marked **searchable** in the category definition are included in full-text results.

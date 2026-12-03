@@ -54,11 +54,6 @@ Your workspace will have its own slug. Copy the full workspace URL from your bro
 You can bookmark this URL or share it with colleagues who are already 
 members of the workspace.
 
-!!! warning
-    Navigating to a workspace URL you are not a member of will show 
-    an **Access Denied** page. Contact the workspace administrator 
-    to request access.
-
 ---
 
 ## Switching between workspaces
@@ -69,6 +64,24 @@ page (`/`) where the workspace picker is shown when no default is set.
 
 To change your default workspace, open the account menu inside the 
 workspace you want to switch to and click **Set [workspace name] as default**.
+
+---
+
+## Working in multiple workspaces at the same time
+
+To keep two workspaces open with separate sign-in sessions, use your normal browser window for one workspace and an **Incognito** window for the other.
+
+1. Open the first workspace in your normal browser window.
+2. In Chrome, open **New Incognito window** from the browser menu, or press **Ctrl + Shift + N** on Windows.
+3. In the Incognito window, open the second workspace's URL and sign in again. You can use the same MatStream account if it has access to both workspaces, or a different account.
+
+**Why is this needed?** Normal tabs and windows in the same browser profile share sign-in data, including cookies and browser storage, for `app.matstream.com`. A second sign-in can replace the session used by the other tabs. Opening another normal tab or window therefore does not give you an independent session.
+
+Incognito keeps its cookies and browser storage separate from your normal window, allowing the two workspace sessions to run alongside each other. Closing all Incognito windows ends that private session, so you will need to sign in again next time.
+
+Additional Incognito windows in the same browser profile share the same private session. For more than two independent workspace sessions, use separate browser profiles or different browsers.
+
+For browser-specific instructions, see [Chrome's Incognito help](https://support.google.com/chrome/answer/95464).
 
 ---
 
