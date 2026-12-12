@@ -106,12 +106,12 @@ Choosing Yes downloads the file without locking it and sets its Windows read-onl
 
 ## File placeholder
 
-Entities of the **File** family type can be marked as **placeholders** — they represent a file that will exist but is not yet available. Placeholder entities show a distinct icon in the Explorer tree so the team knows a file is expected.
+Entities whose category allows file attachment (**Is a file** set to **Allow file attachment** in the [category editor](../admin/category-editor-dialog.md)) can be marked as **placeholders** — they represent a file that will exist but is not yet available. Placeholder entities show a distinct icon in the Explorer tree so the team knows a file is expected.
 
 To mark an entity as a placeholder:
 
 1. Open the entity edit dialog.
-2. Tick the **Placeholder** checkbox (visible only for File family entities).
+2. On the **Attached File** tab, tick the **Placeholder** checkbox. The tab and checkbox appear only when the category allows file attachment.
 3. Save.
 
 ---

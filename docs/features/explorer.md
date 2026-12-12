@@ -74,7 +74,7 @@ The Explorer ribbon (simplified layout) contains:
 
 | Group | Actions |
 |---|---|
-| New | Split button: pick a template category (Occurrence or File family), then opens `EntityDefinitionEditDialog` to fill in details |
+| New | Split button: pick a template category (an Occurrence, a file-carrying Occurrence, a Folder or a Filter Item), then opens `EntityDefinitionEditDialog` to fill in details |
 | Refresh | Reloads the current folder contents |
 | Tools | Unit Converter |
 
@@ -180,14 +180,14 @@ Double-clicking a row opens the entity edit dialog. Double-click works even if t
 
 ## Entity placeholder support
 
-Entities of the File family type support an `IsPlaceholder` flag (`EV_IsPlaceholder` in `tbl_EntityVer`). A placeholder entity has no attached file — it acts as a structural reservation in the Explorer tree.
+Entities whose category allows file attachment support an `IsPlaceholder` flag (`EV_IsPlaceholder` in `tbl_EntityVer`). A placeholder entity has no attached file — it acts as a structural reservation in the Explorer tree.
 
 Visual indicators in the Explorer grid:
 
 - Placeholder entity (intentional): placeholder icon
 - File entity with no file attached (unintentional): warning icon
 
-The placeholder checkbox is only visible in the edit dialog for File family entities.
+The placeholder checkbox is on the **Attached File** tab of the edit dialog, which is only shown for categories that allow file attachment.
 
 ---
 

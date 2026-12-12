@@ -30,7 +30,7 @@ The top section of the dialog contains the category's core settings:
 | **Numbering scheme** | The template used to generate unique entity numbers. |
 | **Revision scheme** | The sequence used for formal revision labels. |
 | **Version creation policy** | When editing an entity creates a new version rather than updating the current one. |
-| **Is a file** | Whether entities of this category carry an attached file. |
+| **Is a file** | Whether entities of this category can hold a file directly. Choose **Allow file attachment** or **No file attachment**. Shown only for Definition and Occurrence categories; Folder categories never hold a file. When attachment is allowed, the entity dialog gets an **Attached File** tab with the upload and a **Placeholder** checkbox (see [File placeholder](../entities/files.md#file-placeholder)). The Photo behavior sets this automatically. |
 | **Show in New dialog** | When unticked, the category is hidden from the New dialog, Change Category, document upload and data import. It remains fully editable here. Use it for heading categories and for anything whose entities must only be created by a process. |
 | **Suppress children in Explorer** | Stops the Explorer expanding this category's entities into sub-items. |
 | **Visible in Library search** | Includes the category in Library search and its category filter. Permissions still apply. |

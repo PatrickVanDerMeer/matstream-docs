@@ -54,9 +54,9 @@ Use **Add Files…** from the context menu to upload files directly to a folder 
 
 ---
 
-## Entity placeholder (file family)
+## Entity placeholder (file-carrying categories)
 
-Entities of the **File** family type support an **IsPlaceholder** flag. A placeholder entity reserves a slot in the folder tree without having an attached file yet. This is useful when you know a file will exist (e.g. a drawing is being created) but it is not ready to upload.
+Entities whose category allows file attachment support an **IsPlaceholder** flag. A placeholder entity reserves a slot in the folder tree without having an attached file yet. This is useful when you know a file will exist (e.g. a drawing is being created) but it is not ready to upload.
 
 Visual indicators in the Explorer grid distinguish placeholders from entities that unexpectedly have no file:
 

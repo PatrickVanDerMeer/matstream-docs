@@ -135,6 +135,91 @@ For each type, ask:
 - How do we number it? (→ numbering scheme)
 - How do we label formal revisions? (→ revision scheme)
 - Does it link to other entity types? (→ display tabs and links)
+- Is it a Folder, a Definition or an Occurrence? (→ [Choosing a family](#choosing-a-family))
+
+### Choosing a family
+
+Every category belongs to one of three families. The family decides what its
+entities are *for*, so settle it before anything else. You choose it in the
+**Family** drop-down of the **New Category** dialog; the category editor does
+not show a Family field afterwards.
+
+There are exactly three category families: **Folder**, **Definition** and
+**Occurrence**. A **filter folder** is not a fourth family: it is a Folder
+category with the **Filter** behavior (Filter Item), just as a project is a
+Folder category with the **Project** behavior. The family says what kind of
+entity it is; the [behavior](#category-behaviors) adds an extra capability.
+
+| Family | Its job | Typical categories | Where its entities live |
+|---|---|---|---|
+| **Folder** | **Organises.** Holds other entities and gives them structure. | Project, Warehouse, Filter | The Explorer folder tree |
+| **Definition** | **Describes.** One reusable master record of something. | Part, Assembly, Supplier, Client | The Library |
+| **Occurrence** | **Uses.** One use or placement of something, in a context, owned by a parent. | BOM Position, Company Address, Spare Part Requirement, Photo, Required Vendor Document | The Explorer under a project or folder, or beneath a Library definition |
+
+Ask these questions in order and stop at the first yes:
+
+1. **Does it mainly hold other things?** If its job is to contain and organise
+   (a project, a warehouse, a saved search), it is a **Folder**.
+2. **Is there one master record, independent of any project?** If people will
+   search for it in the Library, number it, stock or order it, and reuse it
+   everywhere, it is a **Definition**.
+3. **Does it only make sense in a context?** If it needs a parent that owns it,
+   carries its own quantity, state or values, and usually points back at a
+   Definition, it is an **Occurrence**.
+
+If you are still unsure, use these tie-breakers:
+
+- **One record, or one per use?** If the same thing appears in two places and
+  both should share a single record, it is a Definition. If each place needs its
+  own quantity, lifecycle state or overrides, each place is an Occurrence of a
+  Definition.
+- **Who owns it?** A Definition stands on its own in the Library. An Occurrence
+  belongs to a parent: a project folder, or a Library definition.
+- **Is it something you stock, order or import quantities against?** Stock
+  and quantity imports are held against Library items, so only Definition
+  categories qualify.
+- **Must it be found in the Library?** Definition categories are visible in
+  Library search by default. Occurrence categories must be enabled; see
+  [Library visibility and occurrence scope](#library-visibility-and-occurrence-scope).
+
+#### Worked examples
+
+| Thing | Family | Why |
+|---|---|---|
+| A ball valve | Definition | The catalogue item: described once, used by many. |
+| That valve placed in a project as a BOM Position | Occurrence | Its own quantity, unit and lifecycle state; linked to the valve, inheriting from it. |
+| A supplier | Definition | One master record per business. |
+| The supplier's address | Occurrence | Owned by the company record; setup enables it for Library search. |
+| A project | Folder | A container; give it the **Project** behavior. |
+| The requirement "Material Certificates (EN 10204 3.1)" | Definition | A reusable Library requirement, assigned to items. |
+| The certificate a supplier uploads for a purchase-order line | Occurrence | A Required Vendor Document row owned by that line; it holds the supplier's file. |
+| A Material Requirement Line | Occurrence | A statement of need inside a project, with its own quantity and date. |
+
+#### What the family already fixes
+
+Some settings only work with a particular family, and MatStream refuses the
+others:
+
+- **Business roles.** Warehouse and Purchasing require the Folder family.
+  Part, Assembly, Equipment, Weld Assembly, Company, Supplier and Client require
+  Definition. Sales Order, Sales Order Line, Quotation, Quotation Line, Purchase
+  Order, Purchase Order Line and Material Requirement Line require Occurrence.
+  Saving a category with the wrong family fails with "The *role* role requires
+  the *family* family."
+- **Behaviors.** **Filter Item** is only offered on Folder categories. **Photo**
+  is only valid on Occurrence categories, and it must allow file attachment.
+- **Parents.** A parent category must be in the same family as its children; see
+  [Grouping categories](#grouping-categories).
+- **Files.** Whether entities can hold a file is a separate setting, **Is a
+  file** in the [category editor](category-editor-dialog.md). It is available
+  to Definition and Occurrence categories only; a Folder never holds a file.
+  Choosing the family does not turn it on.
+
+!!! tip "Decide before you create entities"
+    Because the editor does not let you change the family, choose it when you
+    create the category, before any entities exist. The decisions above, and the
+    warning about changing the behavior of a category in use, are much cheaper
+    to get right first than to repair later.
 
 ### Example category structures
 
