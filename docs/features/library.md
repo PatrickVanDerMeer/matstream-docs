@@ -153,6 +153,11 @@ A Library item can belong to one project instead of the whole workspace — for 
 
 When a project is deleted, MatStream asks what happens to the items it owns. See [Deleting a project](explorer.md#deleting-a-project).
 
+!!! tip "One option: put the project number in the name"
+    For a drawing made for one project, you can include the project number in its name, for example `12345-C-001` for a construction drawing of project 12345. You then see which project it belongs to, and it is less likely to share a name with another project's drawing. This matters when publishing from Inventor, because a drawing PDF is matched to an existing drawing by its file name.
+
+    This is a suggestion, not a requirement: MatStream works with any naming scheme. The name does not make an item project-specific; use **Make project-specific…** for that.
+
 ---
 
 ## Creating entities from the Library

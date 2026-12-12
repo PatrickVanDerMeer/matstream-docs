@@ -160,9 +160,11 @@ Ask these questions in order and stop at the first yes:
 
 1. **Does it mainly hold other things?** If its job is to contain and organise
    (a project, a warehouse, a saved search), it is a **Folder**.
-2. **Is there one master record, independent of any project?** If people will
-   search for it in the Library, number it, stock or order it, and reuse it
-   everywhere, it is a **Definition**.
+2. **Is there one master record of it?** If people will search for it in the
+   Library, number it, stock or order it, and use it again, it is a
+   **Definition**. This also holds when only one project uses it: a Definition
+   can be [made project-specific](../features/library.md#project-specific-items)
+   and stays a Definition.
 3. **Does it only make sense in a context?** If it needs a parent that owns it,
    carries its own quantity, state or values, and usually points back at a
    Definition, it is an **Occurrence**.
@@ -188,6 +190,7 @@ If you are still unsure, use these tie-breakers:
 |---|---|---|
 | A ball valve | Definition | The catalogue item: described once, used by many. |
 | That valve placed in a project as a BOM Position | Occurrence | Its own quantity, unit and lifecycle state; linked to the valve, inheriting from it. |
+| A drawing made for one project | Definition | Still a Library item with one master record; it can be made project-specific. |
 | A supplier | Definition | One master record per business. |
 | The supplier's address | Occurrence | Owned by the company record; setup enables it for Library search. |
 | A project | Folder | A container; give it the **Project** behavior. |
