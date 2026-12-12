@@ -150,24 +150,35 @@ category with the **Filter** behavior (Filter Item), just as a project is a
 Folder category with the **Project** behavior. The family says what kind of
 entity it is; the [behavior](#category-behaviors) adds an extra capability.
 
+<a class="concept-video" href="../media/MatStream-Category-Families.mp4" target="_blank" rel="noopener noreferrer" aria-label="Watch Category families explained (opens in a new tab)">
+  <span class="concept-video__thumbnail">
+    <img src="../images/MatStream-Category-Families-poster.jpg" alt="Category families: Folder, Definition and Occurrence, and which one to choose" width="320" height="180" loading="lazy">
+    <span class="concept-video__play" aria-hidden="true">▶</span>
+  </span>
+  <span class="concept-video__caption">Watch category families explained</span>
+</a>
+
 | Family | Its job | Typical categories | Where its entities live |
 |---|---|---|---|
 | **Folder** | **Organises.** Holds other entities and gives them structure. | Project, Warehouse, Filter | The Explorer folder tree |
 | **Definition** | **Describes.** One reusable master record of something. | Part, Assembly, Supplier, Client | The Library |
-| **Occurrence** | **Uses.** One use or placement of something, in a context, owned by a parent. | BOM Position, Company Address, Spare Part Requirement, Photo, Required Vendor Document | The Explorer under a project or folder, or beneath a Library definition |
+| **Occurrence** | **Uses.** A use or record of something in a context: a placement, a part of something else, or an order. | BOM Position, Company Address, Photo, Required Vendor Document, Sales Order, Purchase Order | The Explorer under a project or folder, or beneath a Library definition |
 
 Ask these questions in order and stop at the first yes:
 
-1. **Does it mainly hold other things?** If its job is to contain and organise
-   (a project, a warehouse, a saved search), it is a **Folder**.
-2. **Is there one master record of it?** If people will search for it in the
-   Library, number it, stock or order it, and use it again, it is a
-   **Definition**. This also holds when only one project uses it: a Definition
-   can be [made project-specific](../features/library.md#project-specific-items)
-   and stays a Definition.
-3. **Does it only make sense in a context?** If it needs a parent that owns it,
-   carries its own quantity, state or values, and usually points back at a
-   Definition, it is an **Occurrence**.
+1. **Is its main job to organise other things?** A container, such as a project
+   or a warehouse, or a saved search: it is a **Folder**. Holding items is not
+   enough on its own. An assembly also contains parts, but it is a thing in its
+   own right, so it is a Definition.
+2. **Is it a thing you describe once, in the Library?** A part, an assembly, a
+   supplier or a drawing: it is a **Definition**. This also holds when only one
+   project uses it: a Definition can be
+   [made project-specific](../features/library.md#project-specific-items) and
+   stays a Definition.
+3. **Is it a use of something, a part of something else, or an order?** A valve
+   placed in a project, a company address, a photo, a Sales Order or a Purchase
+   Order: it is an **Occurrence**. An occurrence often links to a Definition and
+   carries its own quantity, state or values.
 
 If you are still unsure, use these tie-breakers:
 
@@ -175,11 +186,13 @@ If you are still unsure, use these tie-breakers:
   both should share a single record, it is a Definition. If each place needs its
   own quantity, lifecycle state or overrides, each place is an Occurrence of a
   Definition.
-- **Who owns it?** A Definition stands on its own in the Library. An Occurrence
-  belongs to a parent: a project folder, or a Library definition.
-- **Is it something you stock, order or import quantities against?** Stock
-  and quantity imports are held against Library items, so only Definition
-  categories qualify.
+- **Can it exist without the thing it belongs to?** A BOM position, an address
+  or an uploaded certificate exists only as part of something else, so it is an
+  Occurrence. A drawing made for one project has its own record, even when the
+  project owns it, so it is a Definition.
+- **Do you keep stock of it, or import quantities against it?** Stock and
+  quantity imports are held against Library items, so only Definition categories
+  qualify.
 - **Must it be found in the Library?** Definition categories are visible in
   Library search by default. Occurrence categories must be enabled; see
   [Library visibility and occurrence scope](#library-visibility-and-occurrence-scope).
@@ -197,6 +210,7 @@ If you are still unsure, use these tie-breakers:
 | The requirement "Material Certificates (EN 10204 3.1)" | Definition | A reusable Library requirement, assigned to items. |
 | The certificate a supplier uploads for a purchase-order line | Occurrence | A Required Vendor Document row owned by that line; it holds the supplier's file. |
 | A Material Requirement Line | Occurrence | A statement of need inside a project, with its own quantity and date. |
+| A Sales Order or Purchase Order | Occurrence | An order in your work; its business role requires this family. |
 
 #### What the family already fixes
 

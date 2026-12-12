@@ -68,6 +68,17 @@ Examples of categories:
 Your administrator defines the categories that match your organisation's
 needs. There are no fixed or hardcoded category types in MatStream.
 
+Every category also belongs to one of three **families**: Folder, Definition or
+Occurrence. See [Choosing a family](../admin/categories.md#choosing-a-family).
+
+<a class="concept-video" href="../media/MatStream-Category-Families.mp4" target="_blank" rel="noopener noreferrer" aria-label="Watch Category families explained (opens in a new tab)">
+  <span class="concept-video__thumbnail">
+    <img src="../images/MatStream-Category-Families-poster.jpg" alt="Category families: Folder, Definition and Occurrence, and which one to choose" width="320" height="180" loading="lazy">
+    <span class="concept-video__play" aria-hidden="true">▶</span>
+  </span>
+  <span class="concept-video__caption">Watch category families explained</span>
+</a>
+
 ---
 
 ## Property
