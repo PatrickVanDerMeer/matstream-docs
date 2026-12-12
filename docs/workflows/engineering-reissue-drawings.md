@@ -122,9 +122,9 @@ If issuing reports that the cover is stale, regenerate and check again. Do not b
 
 | Local Transmittal | Selected channel | Result |
 | --- | --- | --- |
-| TR-2026-0009 — Client channel reissue | Client - Lube Oil Project | Issued; named-recipient portal link |
-| TR-2026-0010 — Work Preparation channel reissue | Work Preparation - Lube Oil Project | Issued; Sample Work Preparator notified |
-| TR-2026-0011 — Purchasing channel reissue | Purchasing - Lube Oil Project | Issued; Sample Buyer notified |
+| TR-2026-0009 — Client channel reissue | Client - Sample Project | Issued; named-recipient portal link |
+| TR-2026-0010 — Work Preparation channel reissue | Work Preparation - Sample Project | Issued; Sample Work Preparator notified |
+| TR-2026-0011 — Purchasing channel reissue | Purchasing - Sample Project | Issued; Sample Buyer notified |
 
 All three packages retain **ITM-00001.pdf B/version 5**. Their generated PDFs use the saved administrator template mappings and each destination's contact/address details.
 

@@ -28,7 +28,7 @@ The supplied installation script creates this folder and copies the files automa
 
 ## Try the Inventor CAD sample
 
-1. [Download and extract the complete Inventor CAD sample](../lube-oil-system-sample.md).
+1. [Download and extract the complete Inventor CAD sample](../inventor-cad-sample.md).
 2. In your Vault working folder, copy the extracted **Designs / MatStream Sample** folder into the corresponding **Designs** location. Preserve its subfolders.
 3. In Inventor, close other documents and activate your normal **Vault project (.ipj)**. Its workspace and library mappings must resolve the copied files. Use the standalone sample project only for the separate Inventor-only test.
 4. Sign into Vault from Inventor. Open **ITM-00001.iam**, **ITM-00001.idw** and **ITM-00006.idw**. The **ITM-00006.iam** subassembly loads with **ITM-00001.iam**.
@@ -43,7 +43,7 @@ For the sample layout, the local and Vault folders correspond like this:
 | `...\ITM-00001.iam` and `.idw` | Main system model and drawing |
 | `...\Standards\Header\ITM-00006.iam` and `.idw` | Header model and drawing |
 
-[![The complete sample assembly opened in Inventor](../../images/inventor-integration/03-open-lube-oil-system.png)](../../images/inventor-integration/03-open-lube-oil-system.png)
+[![The complete sample assembly opened in Inventor](../../images/inventor-integration/03-open-sample-assembly.png)](../../images/inventor-integration/03-open-sample-assembly.png)
 
 Use an empty sample destination when trying this for the first time. If these filenames already exist in your Vault or working folder, decide whether to reuse that data or choose another test location before copying files over it. Copying files in Windows alone does not check them into Vault.
 

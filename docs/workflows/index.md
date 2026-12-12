@@ -24,7 +24,7 @@ Follow a customer order across departments, from creation and procurement throug
 
 ### Engineering Project Workflow
 
-Plan the complete lube-oil system project: quotation, project BOM, client approval, long-lead procurement, supplier documentation, payment milestones, production release, quality exceptions, and final handover.
+Plan the complete sample assembly project: quotation, project BOM, client approval, long-lead procurement, supplier documentation, payment milestones, production release, quality exceptions, and final handover.
 
 - [Sales — Quotation and project](engineering-quotation-project.md)
 - [Engineering — Add the assembly to the project](engineering-add-assembly.md)

@@ -43,8 +43,8 @@ The two supplied drawings are revision A and represent one system with a manufac
 
 | Item | Role | Quantity |
 |---|---|---|
-| ITM-00001 | Lube Oil System Assembly; top-level assembly | 1 pc |
-| ITM-00006 | Lube Oil Header; system BOM position 1 | 1 pc |
+| ITM-00001 | Sample Assembly; top-level assembly | 1 pc |
+| ITM-00006 | Header; system BOM position 1 | 1 pc |
 | ITM-00012 | Oil Pump with Filterset, 4kW; long-lead purchase, position 2 | 1 pc |
 | ITM-00021 | Electric Motor 3Ph, 4kW 4Pole 50Hz; long-lead purchase, position 14 | 1 pc |
 | ITM-00017 | Oil Cooler; purchased component, position 3 | 1 pc |

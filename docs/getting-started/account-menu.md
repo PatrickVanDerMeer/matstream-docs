@@ -73,7 +73,7 @@ If you belong to several workspaces, **Set *workspace name* as default** asks yo
 
 ## Theme
 
-**Theme** lists twelve looks, each in a light and a dark variant: Bootstrap 5, Fluent, Material, Material 3, Tailwind and Fabric. The current choice is ticked. The theme is remembered in your browser, so it applies to you only and must be chosen again on another browser or device. Clearing the browser's site data returns it to Bootstrap 5.
+**Theme** lists ten looks: Bootstrap, Fluent, Material, Tailwind and Fabric, each in a light and a dark variant. The current choice is ticked. The theme is remembered in your browser, so it applies to you only and must be chosen again on another browser or device. Clearing the browser's site data returns it to Bootstrap.
 
 ---
 

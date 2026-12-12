@@ -2,9 +2,9 @@
 
 Download a complete Inventor example and use it to test model, PDF and BOM publishing to your own MatStream workspace.
 
-[Download the Inventor CAD sample ZIP (41.8 MB)](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip)
+[Download the Inventor CAD sample ZIP (41.8 MB)](../downloads/MatStream-Sample-Assembly-Inventor-2025.zip)
 
-[Download the SHA-256 checksum](../downloads/MatStream-Lube-Oil-System-Inventor-2025.zip.sha256)
+[Download the SHA-256 checksum](../downloads/MatStream-Sample-Assembly-Inventor-2025.zip.sha256)
 
 ## What is included
 
@@ -24,13 +24,13 @@ Use **Inventor 2025 or later**; Inventor 2025.5 is the recommended baseline for 
 
 1. Download and extract the **entire ZIP** to a writable local folder. Do not open CAD files inside the ZIP.
 2. In Inventor, close any open documents and open **Projects**.
-3. Browse to the extracted **MatStream-Lube-Oil-System.ipj** and make it the active project.
+3. Browse to the extracted **MatStream-Sample-Assembly.ipj** and make it the active project.
 4. Open the main assembly, **ITM-00001.iam**, from the location below.
 5. Open **ITM-00001.idw** to see the main drawing and its parts list.
 
 ```text
-MatStream-Lube-Oil-System/
-  MatStream-Lube-Oil-System.ipj
+MatStream-Sample-Assembly/
+  MatStream-Sample-Assembly.ipj
   README.txt
   MANIFEST.json
   Designs/

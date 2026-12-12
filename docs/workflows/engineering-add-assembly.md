@@ -1,13 +1,13 @@
 # Engineering — Add the assembly to the project
 
-Continue from [Sales — Quotation and project](engineering-quotation-project.md). Add the existing **ITM-00001** assembly to the Lube Oil Skid project (**PRJ-2026.0001**), then inspect its BOM and header subassembly.
+Continue from [Sales — Quotation and project](engineering-quotation-project.md). Add the existing **ITM-00001** assembly to the Sample Assembly project (**PRJ-2026.0001**), then inspect its BOM and header subassembly.
 
 !!! note "Older workspaces"
     Before the sample was renumbered, the system was **ITM-00000** and the reducing tee was **ITM-00001**. Rerunning sample setup renames them: the system becomes **ITM-00001** and the tee becomes **ITM-00023**. Some screenshots may still show the earlier numbers.
 
 ## Before you start
 
-Use the project created from the accepted quotation. In this local example it is under **Explorer → Projects → 2026 → PRJ-2026.0001** (Title: Lube Oil Skid). If you created any other test project, do not use it for this build.
+Use the project created from the accepted quotation. In this local example it is under **Explorer → Projects → 2026 → PRJ-2026.0001** (Title: Sample Assembly). If you created any other test project, do not use it for this build.
 
 Engineering Project Sample Data must already be installed. ITM-00001 should exist in Library as an **Assembly**, with its drawing and BOM. You need permission to read that catalogue item and add an occurrence to the project.
 
@@ -72,7 +72,7 @@ Check these key rows:
 
 | Item | Description | Position | Quantity |
 |---|---|---|---|
-| ITM-00006 | Lube Oil Header | 1 | 1 pc |
+| ITM-00006 | Header | 1 | 1 pc |
 | ITM-00012 | Oil Pump with Filterset, 4kW | 2 | 1 pc |
 | ITM-00017 | Oil Cooler | 3 | 1 pc |
 | ITM-00021 | Electric Motor, 4kW | 14 | 1 pc |
@@ -103,7 +103,7 @@ The expanded header also showed **ITM-00006.pdf**, its three RVD requirements, a
 
 ## 5. Record the result and remaining checks
 
-The local test on **14 November 2026** added exactly one top-level ITM-00001 to the Lube Oil Skid project (PRJ-2026.0001). Its property browser showed it was an occurrence linked to the existing definition, with quantity 1 and the correct project folder path. The definition revision displayed **0**. The expanded system and header quantities above were inspected through the application.
+The local test on **14 November 2026** added exactly one top-level ITM-00001 to the Sample Assembly project (PRJ-2026.0001). Its property browser showed it was an occurrence linked to the existing definition, with quantity 1 and the correct project folder path. The definition revision displayed **0**. The expanded system and header quantities above were inspected through the application.
 
 These checks remain before production release:
 

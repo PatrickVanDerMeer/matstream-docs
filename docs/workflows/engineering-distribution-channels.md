@@ -6,7 +6,7 @@ The recipient block in a traditional letter of transmittal is a useful model: or
 
 ## Project team — maintain the channel records
 
-1. In the project, create a new **Distribution Channel** occurrence, for example **Client — Lube Oil Project**, **Work Preparation** or **Purchasing**.
+1. In the project, create a new **Distribution Channel** occurrence, for example **Client — Sample Project**, **Work Preparation** or **Purchasing**.
 2. Open **General** and enter the organisation, department, postal/document delivery address and phone.
 3. Select the primary contact. Its configured email property supplies the email address. Contact occurrences may inherit their email from their linked Person; an email on the Contact itself takes precedence.
 4. Add other email addresses to **Channel Email Recipients**, separated by semicolons or lines. **Additional Contacts** can link further contact/person records.
@@ -122,7 +122,7 @@ Document Control Setup seeds the definitions and sample project channels. Instal
 
 ## Local workflow verification
 
-In the Lube Oil Skid project (**PRJ-2026.0001**), TR-2026-0006 was issued and shared with the current local test account, with email invitations and review requests switched off for this recipient-selection test. Its portal showed ITM-00001.pdf at captured **revision B, version 5**. The [client review workflow](engineering-transmittal-review.md) covers approval responses separately.
+In the Sample Assembly project (**PRJ-2026.0001**), TR-2026-0006 was issued and shared with the current local test account, with email invitations and review requests switched off for this recipient-selection test. Its portal showed ITM-00001.pdf at captured **revision B, version 5**. The [client review workflow](engineering-transmittal-review.md) covers approval responses separately.
 
 TR-2026-0007 used the **Purchasing** channel. Sending created a Distribution Record containing **Sample Buyer** and the same captured drawing version. The internal path created an in-app notification and no portal share. Both distributions retained their channel/contact details and pinned versions. These tests distribute the existing sample drawing; its visible Work in Progress state does not represent a new Vault technical release.
 

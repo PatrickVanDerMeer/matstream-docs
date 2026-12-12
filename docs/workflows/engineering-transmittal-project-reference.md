@@ -1,6 +1,6 @@
 # Engineering — Select the transmittal's project
 
-A project can have several transmittals. For example, **TR-2026-0004** and **TR-2026-0005** both refer to the Lube Oil Skid project (**PRJ-2026.0001**). Each transmittal stores a **Document Project** reference. The project's unique **Project Number** stays on the project.
+A project can have several transmittals. For example, **TR-2026-0004** and **TR-2026-0005** both refer to the Sample Assembly project (**PRJ-2026.0001**). Each transmittal stores a **Document Project** reference. The project's unique **Project Number** stays on the project.
 
 ## Select the project
 

@@ -20,10 +20,10 @@ Open the installed Connect application and use **User login** to sign into the d
 
 1. Extract the **whole sample ZIP** to a writable local folder. Keep **Designs / MatStream Sample** intact.
 2. In Inventor, close open documents and open **Projects**.
-3. Browse to the extracted **MatStream-Lube-Oil-System.ipj** and make it active.
+3. Browse to the extracted **MatStream-Sample-Assembly.ipj** and make it active.
 4. Open **Designs / MatStream Sample / ITM-00001.iam**.
 
-![The Inventor CAD sample open in Inventor 2025](../../images/inventor-integration/03-open-lube-oil-system.png)
+![The Inventor CAD sample open in Inventor 2025](../../images/inventor-integration/03-open-sample-assembly.png)
 
 The complete system opens with its referenced components. Keep the folder hierarchy intact so Inventor can resolve the saved component references.
 
@@ -75,7 +75,7 @@ Check the model names, descriptions and categories. If their profile enables pre
 3. Return to MatStream Library and refresh. Open each assembly and select **Bill of Materials (BOM)**.
 4. Compare the position numbers, rows, quantities and units with the corresponding drawing's parts list. Check that each assembly also has its drawing PDF attached.
 
-[![The Lube Oil Header BOM in the shared Engineering BOM tab](../../images/inventor-integration/10-header-bom-full.png)](../../images/inventor-integration/10-header-bom-full.png)
+[![The Header BOM in the shared Engineering BOM tab](../../images/inventor-integration/10-header-bom-full.png)](../../images/inventor-integration/10-header-bom-full.png)
 
 The header drawing has five BOM rows, including **496 mm** of pipe. The system drawing has seventeen rows, including **1135 mm** of hose and **1672 mm** of tubing. Existing items keep their categories unless the Import Profile explicitly allows category changes.
 
@@ -93,4 +93,4 @@ Inside **APL-100880**, the three child files **Solid001.ipt**, **Solid002.ipt** 
 
 - [Autodesk Vault Integration Workflow](vault-client.md): copy the sample into your Vault working folder, check it in, then test manual and lifecycle publishing using these same rules. Vault Basic users can continue publishing from Inventor.
 - [Use the assemblies in an Engineering Project](../../workflows/engineering-project/index.md) to test engineering and procurement release.
-- [More sample details and expected results](../lube-oil-system-sample.md).
+- [More sample details and expected results](../inventor-cad-sample.md).

@@ -164,7 +164,7 @@ nav:
       - Autodesk Job Server: integrations/inventor/job-server.md
       - Autodesk Vault: integrations/inventor/vault-client.md
       - Downloads: integrations/inventor-downloads.md
-      - Inventor CAD sample: integrations/lube-oil-system-sample.md
+      - Inventor CAD sample: integrations/inventor-cad-sample.md
       - Reference:
         - Vault installation and troubleshooting: integrations/inventor/vault-client-reference.md
         - PDF and BOM profiles: integrations/inventor-bom.md

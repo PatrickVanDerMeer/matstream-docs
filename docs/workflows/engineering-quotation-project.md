@@ -1,6 +1,6 @@
 # Sales — Quotation and project
 
-Start the Engineering Project Workflow with a quotation for the lube-oil system. When Sales records acceptance, an automation creates the project and copies the agreed fields.
+Start the Engineering Project Workflow with a quotation for the sample assembly. When Sales records acceptance, an automation creates the project and copies the agreed fields.
 
 ## Before you start
 
@@ -10,7 +10,7 @@ An opportunity is a folder, like a project. To create one, use the **...** menu 
 
 ![Practice workspace setup selections](../images/engineering-project/02-setup-selection.jpg)
 
-The walkthrough uses **Lube Oil Skid Quotation** for **Northwind Manufacturing**, with **Eva de Vries** as customer contact. Your workspace may use different names and lifecycle rules.
+The walkthrough uses **Sample Assembly Quotation** for **Northwind Manufacturing**, with **Eva de Vries** as customer contact. Your workspace may use different names and lifecycle rules.
 
 ## 1. Review the quotation
 
@@ -41,7 +41,7 @@ The administrator can add or remove mappings, change their source and target, en
 
 The target category and landing folder are editable automation parameters. Project naming is controlled by the editable script. The example changes a trailing “Quotation” to “Project”. Configure the acceptance transition under Lifecycle Definitions; the seeded transition uses the automation's parameters rather than a separate copy of the mappings.
 
-For example, a workspace administrator could add **Default only → Title**, with “Lube oil system” as the default. That is a workspace business choice, not a compulsory seeded title. Do not map quotation expiry to a project delivery date unless that matches your actual process.
+For example, a workspace administrator could add **Default only → Title**, with “Sample assembly” as the default. That is a workspace business choice, not a compulsory seeded title. Do not map quotation expiry to a project delivery date unless that matches your actual process.
 
 ## 3. Issue and accept
 
@@ -55,7 +55,7 @@ For example, a workspace administrator could add **Default only → Title**, wit
 
 ## 4. Check the project
 
-Refresh the Explorer folder tree. Open the configured landing folder: in this sample, **Projects → 2026**. Find the new project. Its name is a project number from the **Project Numbering** scheme, for example **PRJ-2026.0001**; it is not copied from the quotation. Open its properties using the folder **Edit** button and set **Title** to *Lube Oil Skid*. The next pages call this the Lube Oil Skid project (PRJ-2026.0001).
+Refresh the Explorer folder tree. Open the configured landing folder: in this sample, **Projects → 2026**. Find the new project. Its name is a project number from the **Project Numbering** scheme, for example **PRJ-2026.0001**; it is not copied from the quotation. Open its properties using the folder **Edit** button and set **Title** to *Sample Assembly*. The next pages call this the Sample Assembly project (PRJ-2026.0001).
 
 Verify the project contains Northwind Manufacturing, Eva de Vries, the quotation description and EUR. The new project starts **In Preparation**. Complete its project number, manager, schedule and other project-specific fields according to your workspace rules.
 
@@ -67,6 +67,6 @@ The automation links the project to the exact accepted quotation version. Copied
 
 Tested locally on 14 November 2026 in a newly seeded **Engineering Workflow Test** workspace. Issuing succeeded; acceptance was blocked while lines were Draft; releasing all three lines enabled acceptance; acceptance created the project with the four seeded mapped fields. No customer message was sent and nothing was deployed online.
 
-A second local quotation verified administrator changes: adding **Default only → Title = Lube oil system**, saving the automation, then issuing and accepting the quotation produced a project with that title and the selected client/contact. An empty optional description remained blank. This default is configured only in the test workspace.
+A second local quotation verified administrator changes: adding **Default only → Title = Sample assembly**, saving the automation, then issuing and accepting the quotation produced a project with that title and the selected client/contact. An empty optional description remained blank. This default is configured only in the test workspace.
 
 Next, follow [Engineering — Add the assembly to the project](engineering-add-assembly.md) to place **ITM-00001** and inspect its BOM.

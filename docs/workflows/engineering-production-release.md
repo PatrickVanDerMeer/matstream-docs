@@ -48,7 +48,7 @@ On **15 November 2026**, the local test first confirmed that a non-final Library
 | Project position | Result | Created work |
 | --- | --- | --- |
 | ITM-00006 beneath ITM-00001 | Independent project position created; engineering version pinned; Release to Production | PROD-ITM-00006-15952, Draft, 1 pc |
-| ITM-00001 beneath the Lube Oil Skid project (PRJ-2026.0001) | Existing project position reused; engineering version pinned; Release to Production | PROD-ITM-00001-15861, Draft, 1 pc |
+| ITM-00001 beneath the Sample Assembly project (PRJ-2026.0001) | Existing project position reused; engineering version pinned; Release to Production | PROD-ITM-00001-15861, Draft, 1 pc |
 
 The shared catalogue ITM-00006 BOM position remains **Work in Progress**, with its original following link. Production Orders retain their source project-position versions. Repeating the real release transitions reused the existing orders and did not advance their original source snapshots.
 
