@@ -6,7 +6,7 @@ Start the Engineering Project Workflow with a quotation for the sample assembly.
 
 In a practice workspace, install **CRM Configuration**, **CRM Sample Opportunity**, **Engineering Project Configuration** and **Engineering Project Sample Data** from Setup. Install **Document Control Configuration** for the later drawing steps. Setup installs the quotation-to-project example automation.
 
-An opportunity is a folder, like a project. To create one, use the **...** menu in the folder tree (not the ribbon **New**); see [Creating an opportunity](../features/opportunities-quotations.md#creating-an-opportunity).
+An opportunity is a folder, like a project. To create one, right-click a folder in the folder tree and choose **New Folder...**, or use **New** on the Explorer ribbon; see [Creating an opportunity](../features/opportunities-quotations.md#creating-an-opportunity).
 
 ![Practice workspace setup selections](../images/engineering-project/02-setup-selection.jpg)
 

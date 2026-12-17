@@ -26,13 +26,13 @@ Opportunities are numbered automatically — `OPP-2026.0001` and upward.
 
 ### Creating an opportunity
 
-An opportunity is a **folder**, in the same way a **Project** is a folder. It is not an item like a quotation, so it is not created from the ribbon.
+An opportunity is a **folder**, in the same way a **Project** is a folder. You can create it from the folder tree or from the Explorer ribbon.
 
 1. In the Explorer **folder tree**, find the folder where the opportunity belongs, for example **Sales**.
-2. Click the **...** menu next to that folder and choose **New**.
+2. Right-click that folder and choose **New Folder...**.
 3. Pick the **Opportunity** category and fill in the fields above.
 
-The ribbon **New** button creates items (quotations, assemblies and similar). It does not list folder categories such as Opportunity or Project, so look for Opportunity in the folder tree menu instead.
+To use the ribbon instead, open the folder, choose **New** and pick **Opportunity** on the **Folders** tab. Check the destination in the name window: when a folder is selected in the list, the opportunity is placed in that folder.
 
 Quotations are then created inside the opportunity folder.
 
