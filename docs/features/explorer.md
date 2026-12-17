@@ -75,8 +75,23 @@ The Explorer ribbon (simplified layout) contains:
 | Group | Actions |
 |---|---|
 | New | Split button: pick a template category (an Occurrence, a file-carrying Occurrence, a Folder or a Filter Item), then opens `EntityDefinitionEditDialog` to fill in details |
+| Library | Pick a Library item and place it in a folder |
 | Refresh | Reloads the current folder contents |
 | Tools | Unit Converter |
+
+#### Where New and Library put an item
+
+Both follow the row you selected in the list:
+
+| Selected in the list | The item is placed in |
+|---|---|
+| A folder | That folder |
+| An item inside an expanded folder | The folder that item is in |
+| Nothing, several rows, or a filter folder | The folder that is open in the folder tree |
+
+The window shows the destination before anything is created. To use the open folder instead, clear the selection first. Afterwards MatStream expands the folder and selects the new item.
+
+**New Folder** above the folder tree creates folders only, inside the folder selected in the tree.
 
 ### Columns
 
