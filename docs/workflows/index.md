@@ -8,6 +8,12 @@ Detailed topic pages explain individual features, fields, and settings. Workflow
 
 ## Available workflows
 
+### Document Control Workflow
+
+Test the distribution-channel process in a fresh workspace: select project documents, prepare a draft transmittal, check and transmit it, record commented returns, and issue an updated document. Each step has an expected result and a review checkpoint before continuing.
+
+[Open the Document Control Workflow](document-control/index.md).
+
 ### Sales Order Workflow
 
 Follow a customer order across departments, from creation and procurement through receiving, dispatch, and invoice-document preparation.

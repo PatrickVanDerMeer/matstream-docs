@@ -48,6 +48,7 @@ nav:
     - Project Management: solutions/project-management.md
   - Work Flows:
     - workflows/index.md
+    - Document Control Workflow: workflows/document-control/index.md
     - Sales Order Workflow:
       - workflows/sales-order/index.md
       - Sales - Create a Sales Order: workflows/create-sales-order.md

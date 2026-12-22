@@ -32,6 +32,38 @@ The key requirements of document control are:
 MatStream meets all of these requirements out of the box — configured 
 to match your process, not a vendor-defined template.
 
+## Install the Distribution Channel category only
+
+In **MatStream Manage → Setup → Document Control**, select **Distribution Channel Category** on its own. Leave Document Control Configuration and Document Control Sample Project unselected for this first step.
+
+This creates (or extends) the **Distribution Channel** occurrence category, available through **Explorer → New** beneath a project. Name each channel, for example Customer, Workshop Assembling or Workshop Weld. Its General tab contains:
+
+| Property | Starting value |
+|---|---|
+| Distribution Channel Type | Editable list of customer, workshop and other channel types |
+| Channel Short Name | Blank |
+| Channel Publish Destination | Blank; no files are published by entering a destination |
+| Expected Review Cycles | 0 (no estimate entered) |
+| Return Period (Days) | 14 |
+| Resubmission Period (Days) | 14 |
+| Day Counting Method | Calendar days; Weekdays (Monday–Friday) is also available |
+
+Periods count their starting date as day 1: a submission on 1 January 2027 with a 14-calendar-day return period is due 14 January 2027. These fields establish the channel's planning configuration; this category-only step does not implement deadline calculation, document memberships or submission history.
+
+Workspace administrators can change the category's assigned properties, labels, groups and defaults in **Configuration → Categories**, and choice lists/descriptions in **Configuration → Property Definitions**. Users can change values on individual channels. Existing prototype channels are reused, and subsequent setup runs preserve administrator changes and deliberately removed assignments.
+
+---
+
+## Explicit document memberships
+
+The next incremental setup option is **Document Distribution Channel Memberships**. It adds a membership occurrence category, a **Documents** tab on channels and a **Distribution Channels** tab on document categories. It includes the Distribution Channel category if needed. Install this option on its own to continue incrementally; it does not install submission history or the worked example.
+
+In a project's **Document Control** filter folder, select documents and choose **Add to Distribution Channel**. Ordinary Filter folders do not show this command. Choose an editable channel in that project. Existing memberships are reused. The shared document stays in its original location, and the same document can be assigned independently to multiple channels. File-less document records can be members too.
+
+Workspace administrators can configure the document/channel categories, membership category, reference property mappings and assignment button label under **Workspace System Settings → Document Memberships**. The category properties and display tabs remain configurable through the existing configuration screens. Rerunning setup preserves administrator customizations.
+
+Explicit assignment and the two display tabs are available. For All/Members/Non-members filtering in Explorer, use a Folder category with **Document Control** behavior. Its ribbon selects a readable distribution channel in the folder's owning project and narrows the saved query before paging. Administrators can configure the ribbon and labels under **Configuration → System Settings → Configure contextual ribbons → Document Control**. Planning, transmittals and submission/return history remain separate later steps.
+
 ## Install the worked example
 
 The Setup Wizard can install the full model and an optional sample in one pass:

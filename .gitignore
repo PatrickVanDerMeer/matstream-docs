@@ -364,3 +364,6 @@ FodyWeavers.xsd
 # Documentation preview environments and generated output
 .venv-zensical/
 site/
+
+# Settings files hold passwords and keys: ignore them, and copies of them, in every folder.
+appsettings*.json

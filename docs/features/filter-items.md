@@ -13,7 +13,7 @@ A filter item is an entity like any other, created from a category with the **Fi
 In the tree it behaves differently from a normal child on purpose:
 
 - It is **excluded from BOM counts and Uses tabs** — a filter placed in an assembly is not part of that assembly.
-- Double-clicking it opens its results in a resizable grid dialog rather than expanding in the tree.
+- Opening a Filter Folder shows matching entities inside it in Explorer. These are live query results, not copied or moved documents. Double-clicking the filter opens its assigned detail tabs.
 
 ---
 
@@ -33,10 +33,14 @@ Scope is the setting that decides *where* the filter looks, and it is worth choo
 
 | Scope | Searches |
 |---|---|
-| **Explorer subtree** | Placed occurrences under a configured start path. The default, and the fastest — it uses the existing Explorer path index. |
+| **Explorer subtree** | All descendants under a configured start path, including linked Library definitions when enabled. |
 | **Definition BOM** | Follows definition links from placed occurrences, then recurses through library BOM children. Finds definitions that have not yet been materialised as occurrences. |
 | **Workspace** | Ignores placement entirely and searches every entity. Useful for manager-level views across projects. |
 | **Parent subtree** | Self-anchoring — searches the subtree of wherever the filter itself is placed, resolved when the query runs. |
+
+Subtree filters traverse every level, including branches that have never been expanded in Explorer. **Include linked Library definitions and their descendants at every level** is enabled by default and can be changed in **Edit filter**, including the administrator's Display Tab filter editor. **Definition BOM** always follows these links. Category and property criteria select results after traversal, so a non-matching assembly does not hide a matching drawing below it.
+
+Traversal respects the versions selected by pinned/latest-released BOM links, avoids duplicate entities and terminates cyclic relationships. Live result rows continue to show current document metadata; use pinned issue lines or snapshots for a historical register. Snapshot and traceability links do not extend the searched tree.
 
 ### Why Parent subtree is useful
 
@@ -46,6 +50,32 @@ With **Parent subtree**, one filter category can be dropped into any project and
     A filter using this scope that sits at the root — with no parent segment in its path — matches **nothing**, deliberately. The alternative would be an empty path prefix, which matches every placed entity in the workspace and looks convincingly like a working filter.
 
 ---
+
+## Filter Folder ribbon
+
+Opening a folder with **Filter** behavior automatically selects its own **Filter** ribbon. **Edit filter** opens the saved scope, category and property criteria directly from Explorer, without selecting a result row or opening the folder's detail tabs. Save updates the folder's instance filter and reloads its results; Cancel leaves the saved criteria unchanged. Existing column selections and other filter settings are preserved.
+
+The same command is available on the **Document Control** ribbon and preserves the selected channel/view when criteria change. Workspace administrators can change the ribbon label, edit-button label and command visibility under **Configuration → System Settings → Configure contextual ribbons**, selecting Filter or Document Control. Filter editing requires entity update permission; server-side permissions and lifecycle restrictions still apply.
+
+## Document Control filter folders
+
+For a document register in Explorer, use a **Folder** category with **Document Control** behavior. Administrators can create or copy a filter category under **Configuration → Categories**, choose this behavior, and retain a Filter Result display tab for its saved criteria. Create an instance from **Explorer → New → Filters** beneath a project. Use **Parent subtree** and select document/drawing categories to make it a project document register; linked Library definitions are included when enabled.
+
+Document Control uses a **folder with a check mark** as its default behavior icon. The category's icon remains administrator-configurable; the icon picker includes **Controlled folder** in the Folders group. Existing custom category icons are preserved unless an administrator changes them.
+
+Opening this folder selects its **Document Control** ribbon. Select a **Distribution Channel**, then choose:
+
+- **All**: every result matching the saved filter, regardless of membership.
+- **Members**: matching documents already assigned to that channel.
+- **Non-members**: matching documents not assigned to that channel.
+
+Membership views are evaluated before server paging and counting. Channel choices are limited to readable channels in the folder's owning project. Until a channel is chosen, All remains available and Members/Non-members are disabled. Leaving the folder clears the temporary channel/view selection; it does not change the saved query or memberships. The ordinary Filter Result dialog continues to show the saved query rather than this temporary Explorer view.
+
+**Add to Distribution Channel** initially selects the channel chosen in the ribbon, when the user can edit it. Assigning documents refreshes the results, so newly assigned documents leave a Non-members view. Existing memberships are reused.
+
+This assignment command belongs to Document Control behavior. Ordinary Filter Folder views and their Filter Result dialogs do not show it.
+
+Administrators can enable/disable and rename the ribbon, selector and membership-view labels under **Configuration → System Settings → Configure contextual ribbons → Document Control**. Each filter's category, criteria and columns remain configurable. This first increment does not add submission planning or return history.
 
 ## The Filter Result display tab
 
