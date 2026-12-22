@@ -10,7 +10,7 @@ MatStreamConnect runs in the background on Windows, is accessed through the syst
 
 MatStreamConnect is a portable Windows x64 application. [Download, extract and run it](inventor-downloads.md) from a writable folder such as `%LOCALAPPDATA%\Programs\MatStream Connect`. No installer, administrator rights, or separate .NET installation is required.
 
-Workspace administrators can change **MatStream Connect download URL** under **Configuration → System Settings → Workspace Defaults**. The browser's **Connect required** dialog reads that setting whenever Connect is unavailable. The default points to the public portable ZIP; an organization may supply its own HTTPS ZIP or setup page. Leave the field blank to hide the download button. Changes and intentionally blank values survive setup and migration reruns.
+Workspace administrators can change **MatStream Connect download URL** under **Configuration → System Settings → Workspace Defaults**. The browser's **Connect required** dialog reads that setting whenever Connect is unavailable. The default points to the latest public portable ZIP; an organization may supply its own HTTPS ZIP or setup page. Leave the field blank to hide the download button. Changes and intentionally blank values survive setup and migration reruns.
 
 On launch Connect registers the `matstream://` URI scheme and `HKCU\Software\MatStream\MatStreamConnect\ExecutablePath` for the current Windows user. The iLogic rules use that executable registration, with a fallback to the legacy startup entry. Launch Connect once after moving its folder. **Open on Windows logon** is optional and off for new users.
 
@@ -49,7 +49,7 @@ A **slug alone always selects the internet service**, even after a local test: `
 
 ## Configuration file
 
-Worker connection settings remain next to the executable in `MatStreamConnect.json`. User connection settings are stored separately in `%APPDATA%/MatStream/MatStreamConnect/User/connection.json`. The setup window manages both profiles; there is normally no reason to edit these files. Their encrypted credentials are also stored separately, so signing out of the User connection does not remove the worker API key.
+Worker connection settings are stored in `%APPDATA%/MatStream/MatStreamConnect/job-processor.json`. User connection settings are stored separately in `%APPDATA%/MatStream/MatStreamConnect/User/connection.json`. The setup window manages both profiles; there is normally no reason to edit these files. Their encrypted credentials are also stored separately, so signing out of the User connection does not remove the worker API key.
 
 | Field | Description |
 |---|---|
@@ -84,9 +84,9 @@ The tray menu also lists files currently checked out through Connect, with **Che
 
 ## Desktop and Job Processor installation
 
-Use one stable Release installation, such as `%LOCALAPPDATA%\Programs\MatStream Connect\MatStreamConnect.exe`, for Windows startup, iLogic discovery and Job Processor. Keep the supporting `Assets` folder with the executable. Launch it once after moving or updating the installation so its per-user registrations point to that location.
+Use one stable installation, such as `%LOCALAPPDATA%\Programs\MatStream Connect`, for Windows startup, iLogic discovery and Job Processor. The program itself is `current\MatStreamConnect.exe` in that folder; [updates](matstream-connect.md#updates) replace the `current` folder and keep its location. Launch Connect once after moving the installation so its per-user registrations point to that location.
 
-Connection settings live beside the executable. iLogic Job Processor jobs use the running Connect application's active workspace and API-key connection; legacy separate worker destination files are ignored. **Forget saved API key** therefore also removes that Windows user's worker credentials. A worker running under another Windows account must configure its own protected credentials.
+Connection settings live in the Windows profile. iLogic Job Processor jobs use the running Connect application's active workspace and API-key connection; legacy separate worker destination files are ignored. **Forget saved API key** therefore also removes that Windows user's worker credentials. A worker running under another Windows account must configure its own protected credentials.
 
 The Job Processor path runs headlessly: it uses the job's captured executing email and never opens login or borrows an interactive user session. Deploy the updated Connect and matching Core/tenant APIs together; an older build may not show the API-key tab.
 
@@ -98,6 +98,7 @@ Connection setup and application settings are separate dialogs. In **Settings �
 |---|---|
 | Open on Windows logon | Register or remove the per-user Windows startup entry |
 | Debug mode | Enable verbose diagnostic logging; failures are also logged with debug mode off |
+| Updates | **Install automatically** (default), **Ask me first** or **Off**. See [updates](matstream-connect.md#updates). Stored per Windows user in `%APPDATA%\MatStream\MatStreamConnect\updates.json` |
 | Thumbnail PropertyDefinition ID | A positive whole number identifying a MatStream property definition with the **Thumbnail** datatype. Leave empty to disable thumbnail upload. The property must be assigned to the intended target category. |
 | Thumbnail target: Unambiguously linked entity (recommended) | Stored as `LinkedDefinition`. The API requires exactly one linked entity with the configured property. Zero eligible links or multiple eligible links return a conflict; Connect never guesses a target. A successful changed thumbnail uses the linked entity's versioning behavior. |
 | Thumbnail target: Checked-in Document | Stored as `Document`. Write the thumbnail onto the Document version returned by check-in, without creating a second Document version for the thumbnail. |

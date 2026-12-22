@@ -22,14 +22,12 @@ See [file check-out and check-in](../entities/files.md#file-check-out-and-check-
 
 ## Installation
 
-[Download MatStream Connect for Windows x64 — integration build 2026-11-28 (72.3 MB)](../downloads/MatStreamConnect-2026-11-28.zip)
-
-[Download the SHA-256 checksum](../downloads/MatStreamConnect-2026-11-28.zip.sha256)
+[Download MatStream Connect for Windows x64](https://github.com/PatrickVanDerMeer/matstream-docs/releases/latest/download/MatStreamConnect.zip)
 
 This portable build includes separate User and Worker API key connections, MatStream user capture for Vault, and shared Inventor/Vault publishing support.
 
 1. Extract **the entire ZIP** to a permanent folder you can write to. Recommended: `%LOCALAPPDATA%\Programs\MatStream Connect`.
-2. Run **MatStreamConnect.exe**. Keep its supporting files and **Assets** folder beside it.
+2. Run **MatStream Connect.exe**. Keep the other files and folders beside it.
 3. Complete login below, then confirm the workspace displayed in Connect.
 4. Leave Connect running in the background while a browser action or integration needs it. Use its system-tray icon to open the Activity window or login/settings when needed.
 
@@ -85,16 +83,32 @@ Closing the window can leave Connect running in the Windows notification area. U
 
 In **Settings → Application settings**, you can enable **Open on Windows logon** or diagnostic logging. Inventor-specific preview options are explained in the [advanced reference](matstream-connect-reference.md#application-settings-and-inventor-thumbnails).
 
-## Updates and moving folders
+## Updates
+
+Connect updates itself. It looks for a new version shortly after starting and then every four hours. Choose how under **Settings → Application settings → Updates**:
+
+| Choice | What happens |
+|---|---|
+| **Install automatically** (default) | Connect downloads the new version and restarts when its windows are closed and it is idle. Otherwise it installs the next time Connect starts. |
+| **Ask me first** | Connect shows a notification and an **Update** item in the tray menu. |
+| **Off** | Nothing happens until you click **Check now**. |
+
+Connect does not restart while it is publishing or while you have files checked out. It also does not restart by itself when **Remember me** is off, or on a computer with an API key connection, such as a Job Processor computer. There the new version installs the next time Connect starts, or when you choose **Restart to update** in the tray menu.
+
+Your settings and saved credentials are kept in your Windows profile, so an update does not change them. **Log out** retains a remembered API key; **Forget saved API key** explicitly removes it. A lost secret cannot be displayed again: create a replacement key in Manage.
+
+### Replacing a version without automatic updates
+
+Do this once for a copy that has no **Updates** section in its settings.
 
 1. Exit Connect completely.
-2. Extract the new application files over the same installation folder.
-3. Preserve your existing **MatStreamConnect.json** connection settings.
-4. Start Connect again and check the restored workspace/login.
+2. Extract the new ZIP into a new, empty folder.
+3. Run **MatStream Connect.exe** from that folder and check the restored workspace and login. Connect copies an existing API key connection from the old folder.
+4. When everything works, delete the old folder.
 
-Saved credentials remain protected in your Windows profile. **Log out** retains a remembered API key; **Forget saved API key** explicitly removes it. A lost secret cannot be displayed again: create a replacement key in Manage.
+## Moving folders
 
-Launch Connect once after moving its folder so browser links and desktop tools discover its new executable location. Do not keep a separate older Connect build for Job Processor.
+Launch Connect once after moving its folder so browser links and desktop tools discover its new location. Do not keep a separate older Connect build for Job Processor. Do not store your own files in the Connect folder: an update replaces its contents.
 
 ## If something does not work
 

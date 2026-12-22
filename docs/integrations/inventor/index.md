@@ -37,13 +37,13 @@ The Vault packages include the shared rules too. Use one current set of rules an
 
 On each computer that publishes directly or processes publishing jobs:
 
-1. Extract the **entire Connect ZIP** to a permanent folder. The default executable location is:
+1. Extract the **entire Connect ZIP** to a permanent folder. The recommended folder is:
 
     ```text
-    %LOCALAPPDATA%\Programs\MatStream Connect\MatStreamConnect.exe
+    %LOCALAPPDATA%\Programs\MatStream Connect
     ```
 
-2. Keep the supporting files and **Assets** folder beside the executable. Run Connect once from this location.
+2. Run **MatStream Connect.exe** from that folder once. Keep the other files and folders beside it. Connect [updates itself](../matstream-connect.md#updates) from then on.
 3. Extract all six `.iLogicVb` files together to a permanent folder, for example:
 
     ```text

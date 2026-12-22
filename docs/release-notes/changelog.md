@@ -1,5 +1,12 @@
 # Changelog
 
+## December 2026
+
+- **MatStream Connect updates itself:** choose **Install automatically**, **Ask me first** or **Off**
+  in its application settings. It does not restart while publishing or while files are checked out.
+  Replace an existing copy by hand once. API key connection settings move to the Windows profile.
+  See [Updates](../integrations/matstream-connect.md#updates).
+
 ## November 2026
 
 - **Workspace API keys and Connect:** keys are tied directly to their workspace, with no Bound User or publishing opt-in toggle. Connect has separate **User login** and **API key login** tabs; the key tab needs only Client ID and secret. Connection setup returns workspace routing without a user session. Each publication supplies its executing user and uses that person's normal permissions, including on Free workspaces. Remembered keys survive logout; **Forget saved API key** removes them explicitly. Revoked keys stay visible with a wastebin action and permanent-delete confirmation. See [API keys](../admin/api-keys.md) and [MatStreamConnect](../integrations/matstream-connect.md#setup-window).
