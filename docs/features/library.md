@@ -87,7 +87,7 @@ Use the **column chooser** (grid toolbar) to add or remove columns. Column width
 
 ### Finding occurrences
 
-Library search can include selected occurrence categories as well as definitions. Setup enables **Company Address** and **Explorer-owned BOM Position** records. Use the category filter to narrow the results, then use **Parent**, **Project** and **Path** to distinguish occurrences with similar names. These columns describe the record's current ownership; a linked Library definition is not its owning parent.
+Library search can include selected occurrence categories as well as definitions. Setup enables **Company Address** records. **BOM Position** is hidden by default; use Explorer search to find project placements. Administrators can enable BOM Position for Library search when needed. Use the category filter to narrow the results, then use **Parent**, **Project** and **Path** to distinguish occurrences with similar names. These columns describe the record's current ownership; a linked Library definition is not its owning parent.
 
 An administrator controls which categories appear through **Configuration → Categories → General → Visible in Library search**. An occurrence category also has an **Occurrence scope in Library search** setting. See [Library visibility and occurrence scope](../admin/categories.md#library-visibility-and-occurrence-scope).
 

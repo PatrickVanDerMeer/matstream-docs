@@ -123,6 +123,7 @@ Launch Connect once after moving its folder so browser links and desktop tools d
 
 ## Integration setup and reference
 
+- [AutoCAD — create a PDF and source metadata JSON](autocad.md)
 - [Inventor — choose desktop or Vault publishing](inventor/index.md)
 - [Advanced commands, connection storage and preview settings](matstream-connect-reference.md)
 - [Working with files in MatStream](../entities/files.md)

@@ -57,7 +57,7 @@ On the **Parts List (BOM)** configuration, use these source headings exactly:
 
 Leave `POS` (or `ITEM`) and `R` unmapped in this tested configuration. Apply and save the profile changes before publishing.
 
-The installed PDF rule **MatStream_PublishDrawingAsPdf** must use `profileName = "Inventor Model Item"`. The BOM rule **MatStream_PublishDrawingPartsList** must use `profileName = "Inventor Parts List"`. The tested BOM rule used `updateLatestVersion = False`, so it did not pass `--update-latest-version`; parent version creation follows the publisher's change rules.
+Run **MatStream_PublishDrawing**. It automatically detects the parts list, uses **Inventor Model Item** for the referenced parent, and imports BOM rows through **Inventor Parts List**. Without a parts list it publishes PDF + drawing metadata through **Inventor Drawing**.
 
 ## 1. Create and save the assembly
 

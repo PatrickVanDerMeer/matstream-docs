@@ -97,7 +97,7 @@ Use the permanent rule folder prepared in the shared setup.
 
 [![Select the drawing and model iLogic rule paths](../../images/vault-integration/02-ilogic-rules.png)](../../images/vault-integration/02-ilogic-rules.png)
 
-The screenshot shows the paths on our example computer. Select your own installed copies. The two paths are the only publishing options in this settings window. The rules contain the profile names **Inventor Model Item** and **Inventor Parts List**. Workspace lookup rules, mappings and automations are maintained in those Import Profiles. Connect supplies the destination and authentication.
+The screenshot shows the paths on our example computer. Select your own installed copies. The two paths are the only publishing options in this settings window. The model rule uses **Inventor Model Item**. The drawing rule uses **Inventor Drawing** for the PDF and **Inventor Parts List** for the parent and BOM. Workspace lookup rules, mappings and automations are maintained in those Import Profiles. Connect supplies the destination and authentication.
 
 These are the same rules used for [direct publishing from Inventor](desktop-publishing.md). You can run them interactively in Inventor before using them on Job Processor. Keep supporting rules together when updating or copying them to another computer.
 

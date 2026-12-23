@@ -68,44 +68,52 @@ or `❌ No entity named "…" in this workspace` / `❌ Model file not found`.
 
 [Download the complete rules ZIP](inventor-downloads.md).
 
-Save as an external rule named `MatStream_Publish3DModel.iLogicVb`. Adjust the one **Settings** line if your workspace keys items on a different iProperty than *Stock Number*.
+Save as an external rule named `MatStream_PublishGLBModel.iLogicVb`. Adjust the one **Settings** line if your workspace keys items on a different iProperty than *Stock Number*.
 
 ```vb
-' ============================================================
-' iLogic Rule — MatStream_Publish3DModel
+' ============================================================================
+' iLogic rule: MatStream_PublishGLBModel
 '
-' Exports the active part/assembly to GLB and sends it to
-' MatStreamConnect, which attaches it as the 3D model of the
-' entity with the same Name (= Stock Number) — latest version,
-' no check-out, no new revision, no Document entity.
-' ============================================================
+' Purpose: export the active part/assembly to GLB and replace an existing item's 3D viewer model.
+' Requires: a saved Inventor part (.ipt) or assembly (.iam), its local references,
+' a working glTF/GLB exporter, and a non-empty Stock Number.
+' IMPORTANT: the target item must already exist in the destination MatStream workspace.
+' Create it manually, or run MatStream_PublishModel first to create/update it.
+' Connect must be signed in to the intended workspace. The enabled GLB 3D Models
+' profile (or MatStream.GlbProfile override) must find exactly one existing item.
+' This rule sends Stock Number as the lookup value; the shared profile's fallback
+' matches Stock Number to Name. Check Lookup if you customize the profile.
+' It does not create items, import metadata/BOMs, or upload the native CAD file.
+' It replaces the latest version's GLB without creating an item version or revision.
+' Export files use the user temp folder. The source model is not saved or checked out.
+' ============================================================================
 
 Sub Main()
     Dim connectPath As String = FindMatStreamConnectExe()
-    If String.IsNullOrWhiteSpace(connectPath) Then Return
+    If String.IsNullOrWhiteSpace(connectPath) Then Throw New System.InvalidOperationException("Launch MatStream Connect first.")
 
     Dim doc As Document = ThisDoc.Document
     If doc.DocumentType <> DocumentTypeEnum.kPartDocumentObject AndAlso
        doc.DocumentType <> DocumentTypeEnum.kAssemblyDocumentObject Then
-        MsgBox("Open a part or assembly first.", vbExclamation, "MatStream")
-        Return
+        Throw New System.InvalidOperationException("Open a part or assembly first.")
     End If
 
     ' ── Settings: the iProperty that carries the MatStream entity Name ───────
     Dim key As String = If(iProperties.Value("Project", "Stock Number"), "").Trim()
     If key = "" Then
-        MsgBox("Stock Number is empty — MatStream cannot tell which item this is.", vbExclamation, "MatStream")
-        Return
+        Throw New System.InvalidOperationException("Stock Number is empty — MatStream cannot tell which item this is.")
     End If
 
     ' ── Step 1: Export GLB to temp (Connect deletes it after the upload) ─────
     Dim tempFolder As String = System.IO.Path.GetTempPath()
     Dim safeName   As String = String.Join("_", key.Split(System.IO.Path.GetInvalidFileNameChars()))
     Dim glbPath    As String = ExportModelToGlb(doc, tempFolder, safeName)
-    If String.IsNullOrWhiteSpace(glbPath) Then Return
+    If String.IsNullOrWhiteSpace(glbPath) Then Throw New System.InvalidOperationException("Inventor did not produce a GLB export.")
 
     ' ── Step 2: Hand it to MatStreamConnect ──────────────────────────────────
-    Dim modelArgs As String = "--publish-model" &
+    Dim profile As String = "GLB 3D Models"
+    If RuleArguments.Exists("MatStream.GlbProfile") Then profile = System.Convert.ToString(RuleArguments("MatStream.GlbProfile"))
+    Dim modelArgs As String = "--publish-model --profile """ & profile & """" &
                               " --key """ & key & """" &
                               " --file """ & glbPath & """"
 
@@ -150,9 +158,7 @@ Function ExportModelToGlb(doc As Document, tempFolder As String, safeName As Str
     Next
 
     If translator Is Nothing Then
-        MsgBox("No glTF translator found in this Inventor (needs Inventor 2023+ or Autodesk's glTF Exporter add-in).",
-               vbExclamation, "MatStream")
-        Return ""
+        Throw New System.InvalidOperationException("No glTF translator found in this Inventor.")
     End If
 
     Try
@@ -165,7 +171,7 @@ Function ExportModelToGlb(doc As Document, tempFolder As String, safeName As Str
         translator.SaveCopyAs(doc, context, options, medium)
         If System.IO.File.Exists(glbPath) Then Return glbPath
     Catch ex As Exception
-        MsgBox("GLB export failed: " & ex.Message, vbExclamation, "MatStream")
+        Throw New System.InvalidOperationException("GLB export failed: " & ex.Message, ex)
     End Try
 
     Return ""

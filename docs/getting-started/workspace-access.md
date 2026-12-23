@@ -6,6 +6,18 @@ Open <a href="https://app.matstream.com/" target="_blank" rel="noopener noreferr
 
 ---
 
+## Email two-factor authentication
+
+Your company administrator configures email two-factor authentication in **MatStream Manage → Settings → Security**. The company is selected in the header; the policy applies to all of its users and workspaces. Set **Email verification interval (days)** to **0** to disable 2FA, or **1–365** to enable it for that many days. When required, enter the six-digit code sent to your account email. This also applies to Google or Microsoft sign-ins and existing sessions whose verification has expired.
+
+Verification belongs to the current user and trusted device session, and is shared between MatStream and Manage across workspaces. Switching workspaces does not require another code while verification remains valid. A different device requires its own verification. If you access companies with different intervals, each company's policy determines whether the shared verification is still recent enough. Activity and token refresh do not extend the verification period.
+
+Codes expire after **10 minutes**, can be used once, and allow at most **five incorrect attempts**. The compact verification dialog shows the remaining time as a countdown. Reopening it keeps a valid code and its remaining time. A newly issued code restarts the countdown; reloading the screen or a refused resend does not extend an existing code. At zero, request a new code. Wait **one minute** before requesting a replacement. API keys are exempt.
+
+New companies default to **7 days**. Workspaces inherit their company policy. When existing workspace settings are consolidated, the shortest enabled interval is kept; a company whose existing settings were all disabled remains at **0**. Rerunning setup preserves the company policy. Completed device verification is preserved without extending its expiry. Workspace maintenance tools remain under **Workspaces → select workspace → Maintenance**.
+
+---
+
 ## After sign-in
 
 When you sign in, MatStream checks your workspace access and redirects 

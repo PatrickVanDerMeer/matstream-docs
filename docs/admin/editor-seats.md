@@ -4,25 +4,25 @@ A company purchases editor seat capacity. Each seat belongs to one signed-in use
 
 ## Workspace access stays separate
 
-Every workspace maintains its own members and groups. A company seat allows editing only in workspaces where that person is already an active member with Editor access. It does not add them to other workspaces or bypass group permissions. Viewer access is free.
+Every workspace maintains its own members and groups. Assign **Editor** or **Viewer** once per person for the company. That assignment applies in every workspace they can access, including workspaces they join later. It does not add workspace memberships, enable disabled users or bypass group permissions. Viewer access is free.
 
-Adding or enabling a workspace member, accepting an invitation, or synchronizing a member's email can automatically assign an available paid seat. If capacity is full, a new distinct editor remains a Viewer. An existing company editor can receive Editor access in another workspace without using an additional seat.
+Adding a person's first workspace membership or accepting their first invitation can assign an available Editor seat. If capacity is full, the person starts as a Viewer. An existing company assignment is preserved when a workspace membership is added, enabled or synchronized: an explicitly assigned Viewer stays Viewer, and an Editor uses the same seat in additional workspaces.
 
 ## Assign seats
 
 Only the company Owner can explicitly change Editor/Viewer assignments or purchase capacity.
 
-1. Open **Manage > Companies** and select the company.
-2. Use **Seat assignments** to see each user's active workspace memberships.
-3. Choose **Editor** or **Viewer** for a membership. The company count updates after saving.
+1. Select the company in the Manage header.
+2. Open **Company Editor Seats** in the sidebar. Each person appears once.
+3. Choose **Editor** or **Viewer**. The assignment is saved immediately for the whole company.
 
-A company Owner who is also a workspace administrator can change these assignments in the workspace's **User Licenses** panel. That panel shows both editors in the workspace and company-wide seat use.
+The workspace **Workspace Members** panel shows the inherited company assignment without a separate Editor/Viewer selector. Management roles and workspace access remain separately controlled.
 
 Group permissions and workspace membership are managed separately; see [Users & groups](users-groups.md).
 
 ## Release a seat
 
-A user releases their company seat only when they no longer have Editor access in any active workspace of the company. Remove, disable or change their access to Viewer in every applicable workspace. Archiving a workspace removes its memberships from the company usage count.
+Change the person to **Viewer** in **Company Editor Seats** to release their seat across the company. Removing or disabling workspace access, or archiving a workspace, leaves the company assignment reserved until it is explicitly changed. A company administrator can also assign an Editor seat before the person receives workspace access; that allocation counts as one seat.
 
 After release, the capacity can be assigned to another user. A single seat cannot simultaneously cover two distinct users.
 
@@ -32,6 +32,6 @@ Use **Companies > Plan and purchased seats**, calculate the price and complete p
 
 ## Over capacity
 
-After automatic downgrade, existing editors keep editing and can be Editors in additional company workspaces without adding another distinct person. New editors are refused until capacity is available. Someone who releases their last Editor membership while over capacity cannot take a seat back until there is room.
+After automatic downgrade, existing company Editors keep their assignment. New Editors are refused until capacity is available. Someone changed to Viewer while over capacity cannot take a seat back until there is room.
 
 Seat changes are saved immediately. Tenant caches are invalidated on a best-effort basis; allow up to five minutes for a workspace's cached seat to expire if invalidation cannot reach its server.

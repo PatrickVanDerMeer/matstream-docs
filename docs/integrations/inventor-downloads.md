@@ -12,7 +12,7 @@ For desktop publishing, install it on your Inventor workstation. For Vault jobs,
 
 [Download the shared Inventor iLogic rules](../downloads/MatStream-Inventor-iLogic.zip)
 
-Extract all six `.iLogicVb` files into a permanent folder, for example `%LOCALAPPDATA%\MatStream\iLogic`. Keep them together.
+Extract all four `.iLogicVb` files into a permanent folder, for example `%LOCALAPPDATA%\MatStream\iLogic`. Keep them together.
 
 | Main rule | Run it with | Purpose |
 |---|---|---|

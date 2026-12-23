@@ -6,16 +6,20 @@ Import Definitions let you map structured external data — typically Excel spre
 
 ## Overview
 
-A profile has two tabs, **Profile** and **Configuration**:
+Item import profiles use **Profile → Lookup → Mappings → Automations**. Structure and stock profiles show the tabs applicable to their workflow:
 
 1. **Profile type** — one of five types (see below) that decides what a row or file becomes.
 2. **Category** — the category new entities are created in, or **Auto**, which lets the [category assignment rules](#category-assignment-rules) decide.
-3. **Match keys** — the columns that identify an existing record. A row that matches is updated; a row that matches nothing is created.
+3. **Lookup** — choose Library, Explorer or both, and choose the incoming JSON field or Excel column and the MatStream Name/property independently, using Equals rules combined with AND/OR. Ordered queries stop at one unique match; choose whether unmatched items may be created. Separate search-key flags are not required.
 4. **Column or field mappings** — which source columns are written to which properties. Only mapped columns are written; properties without a column are left untouched on an existing record.
 
 ---
 
 ## Profile types
+
+For Inventor rules under **Automations**, see [Model and BOM classification](../integrations/inventor/classification.md). It explains the Model parent/BOM components selector, ordered rules and **Allow category changes for existing items**.
+
+Parts List profiles also expose **Mappings → Parts List (BOM) → Working BOM version references**. **Latest** is the default for subsequent imports; **Pinned imported version** keeps the versions selected by the import. The policy covers both parent-to-position and position-to-definition links. Historical and released BOMs remain pinned. Changing the setting alone does not rewrite existing links.
 
 | Profile type | Source | What one row or file becomes |
 |---|---|---|
@@ -24,6 +28,8 @@ A profile has two tabs, **Profile** and **Configuration**:
 | **Library Items (flat Excel)** | An Excel sheet | One Library item per row — parts, assemblies, equipment. |
 | **Structure (folders & occurrences)** | An Excel sheet | One node of the Explorer tree per row, placed by its path. |
 | **Stock on Hand (Excel)** | An Excel sheet | The quantity of one item at one stock location. |
+| **Thumbnail Picture** | Metadata and a thumbnail picture | Finds one existing item and replaces its current Thumbnail property. |
+| **GLB 3D Models** | Metadata and a GLB file | Finds one existing item and replaces its current 3D viewer asset. |
 
 Profiles created before the current names existed may show older names in documents and logs: `File` and `MainItem` for the main-item type (formerly `DocumentWithBOM` and `ItemList`), and `ChildrenFromExcel` for the parts-list type. Existing profiles keep working.
 
@@ -31,16 +37,31 @@ Profiles created before the current names existed may show older names in docume
 
 Publishes one parent entity from a metadata file.
 
-- **Main item category** — the category of the parent. **Auto** applies the category assignment rules.
-- **Upload metadata template** — choose a `.json` file with the same keys your integration will send. MatStream reads the key names so that the dropdowns in the mapping grids list them.
-- **Search keys** — how an existing parent is found, so that publishing again updates it.
+- **Lookup → Category for new items** — below **When no lookup finds an item**, choose **Create** to show the creation category. Choose **Use Category Assignment Rules** above the separator, or select a specific category from the grouped list. Manage the shared rules through **Configuration → Categories → Assignment Rules**. Existing Explorer documents retain their category.
+- **Profile → Source metadata → Upload metadata template** — choose a `.json` file with the same keys your integration will send. MatStream reads the key names so that the dropdowns in the mapping grids list them.
+- **Lookup** — how an existing item is found. Name comparisons use the full incoming Name, including its extension when matching a PDF in Explorer.
 - **Field mappings** — which metadata key is written to which property.
+
+#### AutoCAD source metadata template
+
+1. Reload the current **MatStream_PublishDrawing.lsp** using **APPLOAD** in AutoCAD.
+2. Run **MATSTREAMCHECK**. The Save As dialog opens in your Windows Temp folder (`%TEMP%`) by default; save **P00001-PID-001_meta.json** there or choose another folder.
+3. In this profile's **Profile → Source metadata → Upload metadata template**, select **P00001-PID-001_meta.json** from that same folder.
+4. Check the detected fields, then review **Lookup** and **Mappings** before saving.
+
+The JSON is saved beside the PDF; AutoCAD's command history (**F2**) shows both full paths. Cancelling the save dialog writes neither file. Reading a template detects field names for the current editing session and does not change or save the profile.
+
+The LISP includes **PDF File Name**, such as `P00001-PID-001.pdf`. On **Lookup**, choose **PDF File Name → Equals → Name** directly; a write mapping is not required for this search. **Mappings** controls the fields written after a match. **Drawing File Name** contains the basename without an extension. **MATSTREAMCHECK** creates local files only; **MATSTREAMPUBLISH** creates the files in its automatic output folder and sends them through Connect.
+
+See [AutoCAD drawings](../integrations/autocad.md) for the complete check, metadata upload and matching instructions.
+
+**Preparing source metadata from Inventor:** run **MatStream_WriteMetadata** on a saved part, assembly or drawing. Its JSON Save As dialog starts in the user's Temp folder and suggests **<document name>_meta.json**. Save in your chosen folder, then upload that JSON under **Profile → Source metadata → Upload metadata template**. The rule uses the same metadata builders as **MatStream_PublishModel** and **MatStream_PublishDrawing**. Drawings require one populated parts list identifying one saved referenced model. This operation exports JSON only; it does not publish to MatStream. Cancel writes nothing.
 
 ### Parts List (children of a parent)
 
 Links the rows of an Excel parts list as children of an existing parent. It has two tabs:
 
-- **Parent Item** — the search key that locates the parent from the drawing's metadata. The drawing must be published first. If no matching parent is found, the parts list is not imported and the reason is logged.
+- **Parent Item** — metadata mappings whose incoming values are used by the Lookup rules. The drawing must be published first. If no matching parent is found, the parts list is not imported and the reason is logged.
 - **Parts List (BOM)** — the **Default child category** (used for new items that do not exist yet; existing items keep their category), the **Header row** and **Start row**, an **Upload BOM template** (detects the Excel columns), and the **Search keys** and **Field mappings** for the child rows.
 
 See [Inventor BOM import](../integrations/inventor-bom.md) for the full Inventor set-up.
@@ -51,8 +72,8 @@ Use this to load or refresh the Library from a spreadsheet.
 
 - **Sample Excel file** — pick a `.xlsx` or `.xlsm` file so MatStream can read its column names. The sample is stored with the profile, so the mapping dropdowns are already filled when you reopen it. The download button next to the file box saves the stored sample as a template.
 - **Header row** and **First data row** — where the column names and the data start (1-based).
-- **Library item category** — new rows are created here; existing items keep their own category. **Auto** applies the category rules.
-- **Match keys** — how a row is matched to an existing item. A row that matches nothing is inserted. A row that matches more than one item is reported as ambiguous and skipped.
+- **Lookup → Category for new items** — shown when the no-match action is **Create**; new rows are created here; existing items keep their own category. **Auto** applies the category rules.
+- **Lookup** — how a row is matched to an existing item using mapped fields. Unresolved multiple matches report an error; creation follows the selected no-match action.
 - **Column mappings** — only mapped columns are written.
 
 ### Structure (folders & occurrences)
@@ -80,6 +101,8 @@ Sets the on-hand quantity of items at stock locations from a count sheet.
 
 ## Configuration screen
 
+The profile dialog can be moved by dragging its title bar and resized from its lower-right corner. On **Lookup**, use the information icon beside **Search existing records in** for a short scope explanation. **Add lookup** sits beside **Lookup criteria**; the criteria list scrolls within the dialog.
+
 Profiles are maintained under **Configuration → Import Definitions**. The **Data Import Manager** page (`/w/{workspaceSlug}/data-import-manager`) lists the same profiles read-only and offers **Run import**.
 
 ### Profile tab
@@ -90,9 +113,8 @@ Profiles are maintained under **Configuration → Import Definitions**. The **Da
 | Description | Optional notes |
 | Profile type | One of the five types above. The text under the dropdown describes the selected type. |
 | Status | *This profile is enabled.* A disabled profile cannot be run and is skipped by MatStreamConnect. |
-| Project metadata key | The metadata key whose value is matched to the Project Number when publishing. |
 
-### Configuration tab
+### Mappings tab
 
 The contents depend on the profile type; see [Profile types](#profile-types). Every type uses the same two mapping grids:
 

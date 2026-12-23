@@ -14,7 +14,7 @@ The wizard prepares:
 
 - **Categories:** Part, Assembly, Weld Assembly and Drawing for Library items; Project and BOM Position for using those items in projects.
 - **Lifecycles:** Engineering and Procurement lifecycles for project BOM positions. Publishing a Released Vault file does not automatically release project items for procurement.
-- **Import Profiles:** **Inventor Model Item** handles model information, matching and category mapping for both model and drawing publishing. **Inventor Parts List** imports drawing parts-list rows as the assembly BOM.
+- **Import Profiles:** **Inventor Model Item** handles model information, matching and category mapping for both model and drawing publishing. **Inventor Drawing** publishes a PDF and drawing metadata without a parts list. **Inventor Parts List** imports drawing parts-list rows as the assembly BOM.
 - **BOM positions:** **POS → Position (position on parent)** stores the drawing position in **Pos Nr** on a **BOM Position** occurrence, separate from the shared Library item. The profile's **Parts List (BOM)** tab controls the source column, position category and text property.
 - **Display tabs:** the **3D** viewer and the **Bill of Materials (BOM)** tab used by the Engineering Project setup. The BOM tab is assigned to Assembly and Weld Assembly.
 
@@ -44,7 +44,7 @@ On each computer that publishes directly or processes publishing jobs:
     ```
 
 2. Run **MatStream Connect.exe** from that folder once. Keep the other files and folders beside it. Connect [updates itself](../matstream-connect.md#updates) from then on.
-3. Extract all six `.iLogicVb` files together to a permanent folder, for example:
+3. Extract all four `.iLogicVb` files together to a permanent folder, for example:
 
     ```text
     %LOCALAPPDATA%\MatStream\iLogic
@@ -54,7 +54,7 @@ On each computer that publishes directly or processes publishing jobs:
 
 Vault Client computers also need Connect for capturing the submitting or releasing user's identity. They only need local iLogic files if they also publish directly from Inventor or run Job Processor.
 
-The main rules are **MatStream_PublishModel.iLogicVb** and **MatStream_PublishDrawing.iLogicVb**. Their profile names are **Inventor Model Item** and **Inventor Parts List**. If you rename a profile, update its name in the rule copies. Maintain item lookup, mappings and automations in MatStream's Import Profiles.
+The main rules are **MatStream_PublishModel.iLogicVb** and **MatStream_PublishDrawing.iLogicVb**. The drawing rule detects the parts list automatically: **Inventor Drawing** handles PDF + drawing metadata when none exists; **Inventor Parts List** handles the existing model/PDF/BOM route using **Inventor Model Item** when a parts list is present. If you rename a profile, update its name in the rule copies. Maintain item lookup, mappings and automations in MatStream's Import Profiles.
 
 <span id="4-choose-your-publishing-workflow"></span>
 
@@ -71,7 +71,7 @@ Start with **Inventor publishing** to publish models, PDFs and BOMs using the sh
 For Inventor without Vault Professional, including Vault Basic, use the first workflow. With Vault Professional, follow all three in order. One Connect application can save both **User login** and **API key login** credentials. Manual Inventor publishing uses User login; Job Processor publishing uses the API key with the initiating user captured in the job. The child workflows explain their specific configuration and publishing steps without repeating the shared setup.
 
 !!! info "The drawing supplies the BOM"
-    The model rule publishes metadata and enabled thumbnail/GLB previews. The drawing rule publishes the PDF and imports the drawing's parts list as the referenced model's BOM. Retrieving assembly BOMs through Job Processor caused **E_FAIL** errors during testing, particularly with instance properties, virtual items and complex BOM structures, so the model rule does not extract the assembly BOM.
+    The model rule publishes metadata and enabled thumbnail/GLB previews. The drawing rule publishes PDF + drawing metadata when no parts list exists, and automatically includes the parts list as the referenced model's BOM when one exists. Retrieving assembly BOMs through Job Processor caused **E_FAIL** errors during testing, particularly with instance properties, virtual items and complex BOM structures, so the model rule does not extract the assembly BOM.
 
 ## What each component does
 

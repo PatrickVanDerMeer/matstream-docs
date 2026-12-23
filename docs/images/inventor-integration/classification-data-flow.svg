@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1420" viewBox="0 0 1100 1420" role="img" aria-labelledby="title desc">
+<title id="title">Inventor to MatStream: publishing and classification</title>
+<desc id="desc">Desktop Inventor or Inventor Server runs the drawing rule. PDF and drawing metadata use Inventor Drawing. XLSX and component JSON use Inventor Parts List. Lookup matches identities; ordered classification assigns model categories; BOM positions and document links are preserved.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#526b85"/></marker></defs>
+<rect width="1100" height="1420" fill="#f3f6fb"/>
+<style>text{font-family:Segoe UI,Arial,sans-serif;fill:#17324d}.title{font-size:30px;font-weight:700;fill:white}.sub{font-size:17px;fill:#dce8f8}.head{font-size:19px;font-weight:700}.body{font-size:16px}.small{font-size:14px}.step{font-size:14px;font-weight:700;fill:#2462a2}.line{fill:none;stroke:#526b85;stroke-width:2.5;marker-end:url(#arrow)}</style>
+<rect width="1100" height="114" fill="#173b67"/>
+<text x="45" y="46" class="title">Inventor → MatStream</text>
+<text x="45" y="80" class="sub">Drawing publishing • component metadata • classification • stable identities</text>
+<text x="45" y="145" class="step">1  SOURCE AND HOST</text>
+<rect x="45" y="160" width="490" height="105" rx="12" fill="#ffffff" stroke="#c7d5e5"/>
+<text x="65" y="190" class="head">Desktop Inventor</text>
+<text x="65" y="218" class="body">Saved drawing + available referenced models</text>
+<text x="65" y="241" class="body">Run MatStream_PublishDrawing</text>
+<rect x="565" y="160" width="490" height="105" rx="12" fill="#ffffff" stroke="#c7d5e5"/>
+<text x="585" y="190" class="head">Vault / Inventor Server</text>
+<text x="585" y="218" class="body">Worker runs the shared drawing rule unattended</text>
+<text x="585" y="241" class="body">No separate full assembly BOM export in this flow</text>
+<path d="M290 265 V285 H550 V308" class="line"/>
+<path d="M810 265 V285 H550" class="line"/>
+<rect x="250" y="310" width="600" height="80" rx="12" fill="#e8f1ff" stroke="#8eb5e8"/>
+<text x="270" y="340" class="head">MatStream_PublishDrawing</text>
+<text x="270" y="368" class="body">Reads the drawing parts list and each referenced model</text>
+<text x="45" y="420" class="step">2  EXPORTED DATA — WHEN A PARTS LIST EXISTS</text>
+<rect x="45" y="438" width="310" height="104" rx="12" fill="#ffffff" stroke="#c7d5e5"/>
+<text x="65" y="468" class="head">PDF + drawing metadata</text>
+<text x="65" y="496" class="body">Full PDF filename</text>
+<text x="65" y="519" class="body">Drawing description and revision</text>
+<rect x="395" y="438" width="310" height="104" rx="12" fill="#ffffff" stroke="#c7d5e5"/>
+<text x="415" y="468" class="head">Parts-list XLSX</text>
+<text x="415" y="496" class="body">Positions, quantities, names</text>
+<text x="415" y="519" class="body">Drawing parts-list columns</text>
+<rect x="745" y="438" width="310" height="104" rx="12" fill="#ffffff" stroke="#c7d5e5"/>
+<text x="765" y="468" class="head">Component JSON</text>
+<text x="765" y="496" class="body">Each row’s own model type</text>
+<text x="765" y="519" class="body">Subtype, BOM structure, status</text>
+<path d="M550 390 V425" class="line"/>
+<path d="M200 542 V567 H550 V585" class="line"/>
+<path d="M550 542 V585" class="line"/>
+<path d="M900 542 V567 H550" class="line"/>
+<rect x="250" y="588" width="600" height="80" rx="12" fill="#e8f1ff" stroke="#8eb5e8"/>
+<text x="270" y="618" class="head">MatStream Connect</text>
+<text x="270" y="646" class="body">Sends the publication to the selected workspace</text>
+<text x="45" y="704" class="step">3  WORKSPACE IMPORT PROFILES</text>
+<path d="M550 668 V718 H290 V740" class="line"/>
+<path d="M550 718 H810 V740" class="line"/>
+<rect x="45" y="744" width="490" height="130" rx="12" fill="#ffffff" stroke="#c7d5e5"/>
+<text x="65" y="774" class="head">Inventor Drawing</text>
+<text x="65" y="802" class="body">Lookup: full PDF filename → Name</text>
+<text x="65" y="825" class="body">Mappings: drawing metadata</text>
+<text x="65" y="848" class="body">Creates or updates the separate Drawing document</text>
+<rect x="565" y="744" width="490" height="130" rx="12" fill="#ffffff" stroke="#c7d5e5"/>
+<text x="585" y="774" class="head">Inventor Parts List</text>
+<text x="585" y="802" class="body">Lookup: model Part Number → Name</text>
+<text x="585" y="825" class="body">Find/create parent; match component definitions</text>
+<text x="585" y="848" class="body">Classify models; upsert the drawing’s BOM</text>
+<path d="M290 874 V902" class="line"/>
+<path d="M810 874 V902" class="line"/>
+<rect x="45" y="906" width="490" height="118" rx="12" fill="#edf8f4" stroke="#9acdbb"/>
+<text x="65" y="936" class="head">PDF document</text>
+<text x="65" y="964" class="body">ITM-00001.pdf • category Drawing</text>
+<text x="65" y="987" class="body">Linked to the model parent</text>
+<text x="65" y="1010" class="body">Native CAD files remain in their CAD/Vault store</text>
+<rect x="565" y="906" width="490" height="118" rx="12" fill="#edf8f4" stroke="#9acdbb"/>
+<text x="585" y="936" class="head">Model parent + BOM</text>
+<text x="585" y="964" class="body">ITM-00001 → BOM Positions → definitions</text>
+<text x="585" y="987" class="body">Header ITM-00006 → Assembly / Weld Assembly</text>
+<text x="585" y="1010" class="body">Matched identities and links are retained</text>
+<text x="45" y="1065" class="step">4  CLASSIFICATION — MODEL PARENT OR EACH BOM COMPONENT</text>
+<rect x="45" y="1083" width="1010" height="204" rx="12" fill="white" stroke="#c7d5e5"/>
+<text x="65" y="1115" class="step">FIRST MATCH WINS</text>
+<text x="600" y="1115" class="step">CATEGORY</text>
+<text x="850" y="1115" class="step">PURCHASED</text>
+<text x="65" y="1150" class="body">1.  BOM structure = Purchased</text>
+<text x="600" y="1150" class="body">Part</text>
+<text x="850" y="1150" class="body">true</text>
+<text x="65" y="1184" class="body">2.  Model Type = Weld Assembly</text>
+<text x="600" y="1184" class="body">Weld Assembly</text>
+<text x="850" y="1184" class="body">false</text>
+<text x="65" y="1218" class="body">3.  Model Type = Assembly</text>
+<text x="600" y="1218" class="body">Assembly</text>
+<text x="850" y="1218" class="body">false</text>
+<text x="65" y="1252" class="body">4.  Model Type = Part</text>
+<text x="600" y="1252" class="body">Part</text>
+<text x="850" y="1252" class="body">false</text>
+<rect x="45" y="1305" width="1010" height="76" rx="12" fill="#fff5dd" stroke="#e5c777"/>
+<text x="65" y="1335" class="head">Existing items keep their category by default</text>
+<text x="65" y="1363" class="body">Enable “Allow category changes for existing items” in the profile to permit reclassification.</text>
+<text x="45" y="1400" class="small">Verified: Header Part → Assembly → Weld Assembly. Identity, BOM memberships and PDF link retained.</text>
+</svg>

@@ -159,9 +159,11 @@ nav:
   - Integrations:
     - integrations/index.md
     - MatStream Connect: integrations/matstream-connect.md
+    - AutoCAD drawings: integrations/autocad.md
     - Autodesk Inventor / Vault:
       - integrations/inventor/index.md
       - Autodesk Inventor: integrations/inventor/desktop-publishing.md
+      - Model and BOM classification: integrations/inventor/classification.md
       - Autodesk Job Server: integrations/inventor/job-server.md
       - Autodesk Vault: integrations/inventor/vault-client.md
       - Downloads: integrations/inventor-downloads.md

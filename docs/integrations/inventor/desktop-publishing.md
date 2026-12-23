@@ -4,6 +4,8 @@ Publish models, drawing PDFs and BOMs directly from Inventor to your MatStream L
 
 Complete the [shared MatStream setup](index.md) first. It covers the workspace wizard, downloads, Connect installation and shared iLogic files.
 
+For category rules, correcting an existing Part to Assembly, and the next-step weldment workflow, see [Model and BOM classification](classification.md), including the data-flow infographic.
+
 The steps below use the Inventor CAD sample. You can use your own saved `.ipt`, `.iam` and `.idw` files instead, with their references available. Files managed in Vault Basic or Professional can use this direct route after you obtain them locally through your normal Vault workflow.
 
 <span id="sign-into-matstream-connect"></span>
@@ -11,6 +13,21 @@ The steps below use the Inventor CAD sample. You can use your own saved `.ipt`, 
 ## 1. Sign into MatStream Connect
 
 Open the installed Connect application and use **User login** to sign into the destination workspace as yourself. Check the workspace and leave Connect running in the system tray. No workspace API key or Job Processor is required for this route.
+
+### Publishing errors
+
+Connect's **Activity** tab keeps Import Profile errors across restarts, including the profile, item, failed step and message. This history is stored locally in Connect; it does not retry publishing. Errors before the import starts, such as iLogic compilation or export errors, are shown in Inventor.
+
+
+### Prepare source metadata for an import profile
+
+1. Open a saved Inventor part, assembly or drawing and run **MatStream_WriteMetadata**.
+2. The **Save source metadata JSON for MatStream** dialog starts in your Windows temp folder and suggests **<document name>_meta.json**. Choose your folder and save. Cancel leaves files unchanged.
+3. In the relevant import profile, choose **Profile → Source metadata → Upload metadata template** and select that JSON.
+
+The helper uses the same metadata builders as **MatStream_PublishModel** and **MatStream_PublishDrawing**. It automatically detects the drawing's parts list. Without one it produces drawing metadata and the full PDF filename; with one it produces drawing/model metadata with their separate revisions. Empty or multiple parts lists report an error.
+
+This operation only writes JSON. It does not export a PDF, BOM, thumbnail or GLB, publish to MatStream, save the CAD document or check out Vault files. Connect is not required. Legacy publishing rules call the helper with **MatStream.MetadataPrompt=False** to keep their automatic temp-folder metadata export.
 
 <img src="../../images/inventor-integration/06-connect-user-login.png" alt="MatStream Connect Login with the User login tab selected; email hidden" width="376">
 
@@ -41,7 +58,20 @@ The screenshot shows the folder used on the test computer. Select your own extra
 
 ![The MatStream publishing rules in Inventor's External Rules browser](../../images/inventor-integration/12-external-publishing-rules.png)
 
-The rules already select **Inventor Model Item** and **Inventor Parts List**. If an administrator renamed those profiles, update the profile-name functions in the rule copies. Lookup rules, mappings and automations stay configurable in MatStream.
+Manage seeds **Inventor Model Item**, **Inventor Drawing**, **Inventor Parts List**, **Thumbnail Picture** and **GLB 3D Models**. The drawing rule always uses **Inventor Drawing** for the PDF. When a parts list exists it also uses **Inventor Parts List** to find or create the model parent and upsert its BOM. If an administrator renamed those profiles, update the profile-name functions in the rule copies. Lookup rules, mappings and automations stay configurable in MatStream.
+
+Thumbnail and GLB publishing use separate Import Profiles:
+
+| Profile | Lookup and settings |
+| --- | --- |
+| **Thumbnail Picture** | Finds an existing item and replaces its current Thumbnail property. Select the property on **Mappings**. |
+| **GLB 3D Models** | Finds an existing item and replaces its current 3D viewer asset. Configure quality and optimization on **Mappings**. |
+
+Both profiles have independent Lookup rules and Enabled settings. They search Library and Explorer by default and require exactly one existing item. They never create items; with the default settings, preview uploads do not create item versions. Both destinations are checked before either preview is uploaded. The model metadata profile no longer controls preview settings.
+
+**Keep one thumbnail per item version** is enabled by default on **Thumbnail Picture → Mappings**. Uploading another picture replaces only the current item version's thumbnail and does not create an item version. When the item changes and a new version is created, it inherits that thumbnail; the previous version keeps its image. Existing image files and references are preserved. An upload whose expected version is no longer current is rejected. Turning this setting off uses normal item versioning for thumbnail changes.
+
+`MatStream_PublishModel` includes `ThumbnailProfile` and `GlbProfile` in its bundle. If profiles are renamed, supply the `MatStream.ThumbnailProfile` and `MatStream.GlbProfile` rule arguments. The separate `MatStream_PublishGLBModel` rule also accepts `MatStream.GlbProfile`. Setup reruns preserve customized profiles.
 
 <span id="6-publish-the-models-and-check-the-library"></span>
 
@@ -62,7 +92,7 @@ Inventor may then open a separate **iLogic Security Advisor** window. For the ru
 
 ![Published models and their thumbnails in MatStream Library](../../images/inventor-integration/07-models-in-library.jpg)
 
-Check the model names, descriptions and categories. If their profile enables previews, check the thumbnail and open the 3D model. The model rule publishes model information and previews; it does not build an assembly BOM.
+Check the model names, descriptions and categories. If the **Thumbnail Picture** and **GLB 3D Models** profiles are enabled, check the thumbnail and open the 3D model. The model rule publishes model information and previews; it does not build an assembly BOM.
 
 [![The complete Inventor CAD sample in MatStream's 3D viewer](../../images/inventor-integration/08-published-system-3d-full.png)](../../images/inventor-integration/08-published-system-3d-full.png)
 
@@ -70,7 +100,19 @@ Check the model names, descriptions and categories. If their profile enables pre
 
 ## 5. Publish the drawings and check the BOM
 
-1. Open **ITM-00006.idw** and run **MatStream_PublishDrawing**.
+Run **MatStream_PublishDrawing** with a saved drawing active. It detects the parts list automatically without asking:
+
+| Drawing contents | What is published |
+|---|---|
+| No parts list | PDF + drawing metadata using **Inventor Drawing**, matching the full PDF filename across Library and Explorer |
+| One populated parts list | PDF document using **Inventor Drawing**, plus model parent creation/update and BOM using **Inventor Parts List** |
+| Empty or multiple parts lists | An error; the rule does not silently omit the BOM |
+
+**MatStream_WriteMetadata** uses the same detection to produce matching source JSON. Vault jobs retain their existing referenced-model/BOM requirements.
+
+For the sample BOM walkthrough:
+
+1. Open **ITM-00006.idw**, run **MatStream_PublishDrawing** .
 2. Open **ITM-00001.idw** and run the same rule.
 3. Return to MatStream Library and refresh. Open each assembly and select **Bill of Materials (BOM)**.
 4. Compare the position numbers, rows, quantities and units with the corresponding drawing's parts list. Check that each assembly also has its drawing PDF attached.

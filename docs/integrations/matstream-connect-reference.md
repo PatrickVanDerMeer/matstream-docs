@@ -310,7 +310,7 @@ If the target cannot be reached within the quality limit, Connect uploads the sm
 
 ### Vault publishing settings
 
-**Tools > MatStream > iLogic rules** contains only the drawing and model iLogic rule paths. Test the same rules in desktop Inventor before using them in Job Processor. Set profile names in `ModelImportProfileName()` inside each rule and `BomImportProfileName()` inside the drawing rule. Defaults are **Inventor Model Item** and **Inventor Parts List**; lookup rules, mappings, classification and automations remain editable in those workspace profiles.
+**Tools > MatStream > iLogic rules** contains only the drawing and model iLogic rule paths. Test the same rules in desktop Inventor before using them in Job Processor. The model rule uses `ModelImportProfileName()` (Inventor Model Item). The drawing rule uses `DrawingProfileForDocument()` (Inventor Drawing) and `BomImportProfileName()` (Inventor Parts List); lookup rules, mappings, classification and automations remain editable in those workspace profiles.
 
 Publishing always uses iLogic and is never validation-only. Attributed manual publishing of checked-in files before release is always allowed; automatic lifecycle jobs still require a released, consumable iteration. Legacy worker switches and profile overrides are ignored. Connect is discovered from its installation and supplies the active workspace and API key. Operational source identity and retry receipts are retained internally.
 

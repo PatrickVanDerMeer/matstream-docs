@@ -59,7 +59,7 @@ The unit menu (**mm** by default) switches between millimetres, centimetres, met
 
 Two ways, both attaching to the entity's **latest version**:
 
-- **From Inventor** — run the `MatStream_Publish3DModel` iLogic rule on the open part or assembly. It exports the GLB and hands it to MatStreamConnect, which attaches it to the entity with the same Name. See [Inventor 3D model](../integrations/inventor-3d-model.md).
+- **From Inventor** — run the `MatStream_PublishGLBModel` iLogic rule on the open part or assembly. It exports the GLB and hands it to MatStreamConnect, which attaches it to the entity with the same Name. See [Inventor 3D model](../integrations/inventor-3d-model.md).
 - **From the tab** — **Upload GLB…** and choose a `.glb` file exported from any CAD system. **Remove** takes the model off the latest version.
 
 Uploading does not require the entity to be in a modifiable lifecycle state: a viewer file is presentation, so attaching one to a released Part neither needs nor causes a revision.

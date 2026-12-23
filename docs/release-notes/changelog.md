@@ -24,8 +24,9 @@
   standard pickers, and recategorizes single-role Company records without replacing their IDs.
   Dual-role records are reported for a deliberate split. See [Suppliers and clients](../features/suppliers-clients.md).
 - **Occurrences in Library search:** administrators can configure category visibility and
-  All, Library-owned or Explorer-owned occurrence scope. Company Addresses and Explorer BOM
-  Positions are enabled by setup, with Parent, Project and Path result columns.
+  All, Library-owned or Explorer-owned occurrence scope. Company Addresses are enabled by setup; BOM
+  Positions now default to hidden in Library search because Explorer search finds project
+  placements. Administrators can opt in, with Parent, Project and Path result columns.
 - **Sample Data:** sample records use a filterable Boolean custom property, without badges or
   name prefixes. See [Finding sample data](../features/library.md#finding-sample-data).
 - **Stock units:** items without a unit use the administrator-configured workspace default,
@@ -78,7 +79,7 @@ standard views, feature edges, and point-to-point measuring with vertex snap in
 mm, cm, m or inches. The model is a viewer file attached to the entity version —
 not a document, no category, no revision — uploaded as a GLB from the tab or
 published straight from Inventor with the new `MatStreamConnect --publish-model`
-command and the `MatStream_Publish3DModel` iLogic rule. Older versions keep the
+command and the `MatStream_PublishGLBModel` iLogic rule. Older versions keep the
 model they had; purging a version hands its model to the next version that was
 inheriting it. See [3D Model viewer](../features/3d-model.md) and
 [Inventor 3D model](../integrations/inventor-3d-model.md).

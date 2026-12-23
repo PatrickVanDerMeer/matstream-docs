@@ -12,6 +12,12 @@ Typical files include PDF drawings, CAD files, images, inspection certificates, 
 
 To upload into a folder, right-click it in Explorer and choose **Add Files...**. Select files, review each queue row's name and category, then **Upload**. This creates file entities placed in the folder, rather than attaching every uploaded file to the folder's own version. Library uploads create definition records instead. Review any duplicate/new-version confirmation and individual failures.
 
+You can also drag files from Windows Explorer onto a regular folder in the Explorer tree or grid, or into the open folder's empty grid area. **Add documents** opens with the destination folder and queued files. Review or edit filenames and select categories before clicking **Upload**. Dropping alone does not upload anything; **Cancel** discards the queue. Filter folders cannot receive dropped files, and dropping onto a file does not use its containing folder. Drop files themselves rather than a Windows folder.
+
+When a full filename matches exactly one existing document in the destination folder, its category is selected automatically. Multiple matches require you to choose a category. This initial check sends filenames only. When you click **Upload**, MatStream compares SHA-256 and file size with the existing file before asking about a new version. Identical content is skipped without creating a version; changed content requires confirmation. Existing document identities and links are retained when adding a version.
+
+Library uses the same review and comparison flow. Drop files into the empty area of Library results, onto an enabled Definition category in **Category Filter** that allows direct file attachments, or use a category's **Add from files** action. Category drops select that category for new files. Family headings and categories without direct file support reject drops. A unique full-filename match in Library selects the existing definition's category. New files dropped into empty Library space require you to select a category. Multiple matches require a category choice. Nothing is uploaded until you click **Upload**, and unchanged files do not create a version.
+
 A new version can inherit its stored file until it is replaced. Historical versions keep their version-specific references, subject to guarded version purge and other retention controls. Check category version policy before assuming a save creates a separate snapshot.
 
 ---

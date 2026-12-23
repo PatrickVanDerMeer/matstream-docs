@@ -70,7 +70,7 @@ The header assembly and drawing are **ITM-00006.iam** and **ITM-00006.idw**. Kee
 3. [Install the current compatible MatStreamConnect and download the shared iLogic rules](inventor-downloads.md). Keep the rule files together and add their folder under Inventor's **Tools → Options → iLogic Configuration → External Rule Directories**.
 4. Start Connect. For the first desktop test, use **User login**, sign in as yourself and confirm that Connect shows the intended workspace. Your account needs the normal permissions to create/update the items and publish their files.
 
-This walkthrough uses **MatStream_PublishModel.iLogicVb** and **MatStream_PublishDrawing.iLogicVb**. Use a Connect build supporting those shared publishing rules. The older **MatStream_Publish3DModel** rule is a separate viewer-asset command and is not the model-publication step below.
+This walkthrough uses **MatStream_PublishModel.iLogicVb** and **MatStream_PublishDrawing.iLogicVb**. Use a Connect build supporting those shared publishing rules. The older **MatStream_PublishGLBModel** rule is a separate viewer-asset command and is not the model-publication step below.
 
 Profile names are selected inside the rules: `ModelImportProfileName()` defaults to **Inventor Model Item**, and `BomImportProfileName()` in the drawing rule defaults to **Inventor Parts List**. If you renamed the workspace profiles, update those functions in your rule copies. Maintain lookup queries, field mappings, category/Purchased automations and 3D optimization in the workspace's Import Profiles.
 

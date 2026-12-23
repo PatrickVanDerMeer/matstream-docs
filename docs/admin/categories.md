@@ -116,7 +116,7 @@ For occurrence categories, choose **Occurrence scope in Library search**:
 
 Scope follows current ownership links, not the category of a linked definition. The same occurrence category can therefore be used in a Library BOM and an Explorer project while only its Explorer placements appear in search.
 
-Setup enables **Company Address** with All occurrences and **BOM Position** with Explorer-owned occurrences. Administrators can change either choice; setup reruns preserve configured visibility and scope. Library results include **Parent**, **Project** and **Path** where that context is readable.
+Setup enables **Company Address** with All occurrences. **BOM Position** is hidden from Library search by default because project placements can be found through Explorer search. Administrators can enable it again; its seeded occurrence scope is Explorer-owned. Setup reruns preserve configured visibility and scope. Library results include **Parent**, **Project** and **Path** where that context is readable.
 
 Supplier and Client are independently configurable Definition categories. See [Suppliers, clients and addresses](../features/suppliers-clients.md) for setup, naming and upgrading former Company records.
 

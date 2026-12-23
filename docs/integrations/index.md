@@ -10,7 +10,14 @@ Publish parts and assemblies, drawing PDFs and drawing parts lists to MatStream.
 
 [Open the shared setup and integration guides](inventor/index.md)
 
+### AutoCAD drawings
+
+Create a drawing PDF and metadata JSON with **MatStream_PublishDrawing.lsp**. Use **MATSTREAMCHECK** to choose a local save location and obtain the JSON template for **Profile → Source metadata** before reviewing the import profile.
+
+[Open the AutoCAD drawing guide](autocad.md)
+
 ## Shared background application
+
 
 [MatStream Connect](matstream-connect.md) connects local Windows applications and browser file actions to your MatStream workspace. It runs in the background on Windows and is accessed through the system tray. It is also used by the Inventor integration. Install it on each computer that needs to communicate with MatStream.
 
