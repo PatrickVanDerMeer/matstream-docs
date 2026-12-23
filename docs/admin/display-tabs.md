@@ -70,6 +70,7 @@ A Uses definition separates row/source selection, display settings and ribbon co
 | Relationship | **Structural children / BOM**, **Associations to existing items**, or **Requirements outside the BOM**. The relationship determines whether rows contribute to the structural BOM. |
 | Allow Add from Library | Show the **Add from Library** button. Turn this **off** for tabs whose rows must be created by a process rather than by hand. |
 | Allow Remove | Allow rows to be unlinked |
+| Allow Duplicate | Show **Duplicate** when a row is right-clicked. The copy is placed under the same parent with all property values and opens straight away; its name gets "(copy)", or a new number when its category has a numbering scheme, and its status and history start fresh. The row's article or person is not copied. Setup turns it on for Addresses, order, quotation and invoice lines, and Tasks. |
 | Bump version when link is added | Create a new entity version whenever a row is added |
 | Bump version when link is removed | Create a new entity version whenever a row is removed |
 | Default Columns | Starting visible columns. |
