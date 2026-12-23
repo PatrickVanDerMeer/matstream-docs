@@ -8,35 +8,11 @@ Detailed topic pages explain individual features, fields, and settings. Workflow
 
 ## Available workflows
 
-### Document Control Workflow
-
-Test the distribution-channel process in a fresh workspace: select project documents, prepare a draft transmittal, check and transmit it, record commented returns, and issue an updated document. Each step has an expected result and a review checkpoint before continuing.
-
-[Open the Document Control Workflow](document-control/index.md).
-
-### Sales Order Workflow
-
-Follow a customer order across departments, from creation and procurement through receiving, dispatch, and invoice-document preparation.
-
-- [Sales — Create a Sales Order](create-sales-order.md)
-- [Procurement — Create a PO from Material Requirements](arrange-missing-stock.md)
-- [Procurement — Share a PO with a vendor](vendor-purchase-order.md)
-- [Supplier — Use the supplier portal](supplier-portal.md)
-- [Incoming Goods — Complete a supplier delivery](receive-warehouse-goods.md)
-- [Dispatch — Pick, pack, and ship the order](pick-pack-send.md)
-- [Sales — Prepare invoice documents](../features/sales-orders.md#5-create-the-sales-order-invoice-document)
-
-[Open the Sales Order Workflow](sales-order/index.md) for the complete sequence and setup guidance.
-
-### Engineering Project Workflow
-
-Plan the complete sample assembly project: quotation, project BOM, client approval, long-lead procurement, supplier documentation, payment milestones, production release, quality exceptions, and final handover.
-
-- [Sales — Quotation and project](engineering-quotation-project.md)
-- [Engineering — Add the assembly to the project](engineering-add-assembly.md)
-- [Inventor assembly and BOM](inventor-assembly-bom.md)
-
-[Open the extensive Engineering Project Workflow plan](engineering-project/index.md), including department handoffs, capability gaps, and acceptance checks.
+| Workflow | What it covers |
+|---|---|
+| [Document Control Workflow](document-control/index.md) | Send project documents to a distribution channel like the client, record their comments and issue an updated revision. |
+| [Sales Order Workflow](sales-order/index.md) | Take a customer order from entry through purchasing, receiving and shipment to the invoice document. |
+| [Engineering Project Workflow](engineering-project/index.md) | Run an engineering project from quotation through design approval, procurement and production to client handover. |
 
 ## How to use a workflow
 
