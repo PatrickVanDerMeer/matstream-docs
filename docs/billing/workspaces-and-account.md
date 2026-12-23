@@ -22,7 +22,7 @@ Company billing does not change: the subscription, invoices, payment mandate and
 
 ## Archive a workspace
 
-Use the workspace card's delete action and confirm its slug. The workspace is archived, starts its retention period and stops counting towards active workspace and seat usage. Export anything needed before deletion; see [Backup and restore](../admin/backup-restore.md).
+Use the workspace card's delete action and confirm its slug. The workspace is archived, starts its retention period and stops counting towards active workspace and seat usage. Its public URL slug is released immediately and can be used for a new workspace. The retained workspace keeps its identity, data and links under a unique internal slug until it is purged; reusing the URL does not copy its data or access permissions. Export anything needed before deletion; see [Backup and restore](../admin/backup-restore.md).
 
 Archiving a workspace never cancels the company subscription. Other workspaces and their billing continue. Manage company cancellation separately on **Companies**.
 
