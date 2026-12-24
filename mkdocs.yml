@@ -48,7 +48,14 @@ nav:
     - Project Management: solutions/project-management.md
   - Work Flows:
     - workflows/index.md
-    - Document Control Workflow: workflows/document-control/index.md
+    - Document Control Workflow:
+      - workflows/document-control/index.md
+      - Project team - Organise documents: workflows/document-control/organise-documents.md
+      - Document Control - Distribution channels: workflows/document-control/distribution-channels.md
+      - Document Control - Prepare a transmittal: workflows/document-control/prepare-transmittal.md
+      - Document Control - Transmit and send: workflows/document-control/transmit-documents.md
+      - Document Control - Record returns: workflows/document-control/record-returns.md
+      - Project team - Review and reissue: workflows/document-control/review-and-reissue.md
     - Sales Order Workflow:
       - workflows/sales-order/index.md
       - Sales - Create a Sales Order: workflows/create-sales-order.md

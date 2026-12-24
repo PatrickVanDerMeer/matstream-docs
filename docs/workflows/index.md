@@ -16,7 +16,7 @@ Detailed topic pages explain individual features, fields, and settings. Workflow
 
 ## How to use a workflow
 
-1. Check **Before you start** for setup and access requirements.
+1. Read the workflow overview to see the steps and who carries them out.
 2. Follow the numbered steps in order.
 3. Check the result of each step before continuing.
 4. Open linked topic help when you need more detail, then return to the workflow.
