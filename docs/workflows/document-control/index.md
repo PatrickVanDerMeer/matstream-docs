@@ -1,5 +1,9 @@
 # Document Control Workflow
 
+<div class="workflow-setup-note">
+Based on <strong>Manage → Set up workspace → Document Control → Document Control Configuration</strong>, which sets up controlled documents, distribution channels, transmittals and response tracking.
+</div>
+
 Follow project documents from their first issue to the recipient's comments and an updated revision. Open the guide for the step you need, or follow the steps below from start to finish.
 
 A **distribution channel** keeps together the documents and delivery details for a customer, supplier or internal team. A **transmittal** is the cover letter and record of the documents sent together.

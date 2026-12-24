@@ -10,6 +10,7 @@
 .md-typeset h2 { font-size: 1.2rem; font-weight: 550; }
 .md-typeset a { text-underline-offset: .18em; }
 .md-typeset img { max-width: 100%; height: auto; object-fit: contain; }
+.md-typeset .workflow-setup-note { margin: 1rem 0; padding: .8rem 1rem; border-left: .2rem solid #3984ef; border-radius: .25rem; background: #eaf4ff; color: #14263f; font-size: .75rem; line-height: 1.6; }
 .help-topics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; row-gap: 1.7rem; margin-top: 1.6rem; }
 .help-topic { border-top: 1px solid var(--md-default-fg-color--lightest); padding-top: .8rem; }
 .md-typeset .help-topic h2 { margin: 0 0 .35rem; }

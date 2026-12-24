@@ -1,5 +1,9 @@
 # Sales Order Workflow
 
+<div class="workflow-setup-note">
+Based on <strong>Manage → Set up workspace → Sales → Sales Orders</strong>, which sets up customer orders, stock, purchasing and fulfilment.
+</div>
+
 Follow a customer order across Sales, Procurement, Incoming Goods, and Dispatch. Open the guide for your department, or follow the steps below from order creation through shipment and invoice-document preparation.
 
 ## Department steps

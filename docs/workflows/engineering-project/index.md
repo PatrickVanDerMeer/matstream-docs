@@ -1,5 +1,9 @@
 # Engineering Project Workflow
 
+<div class="workflow-setup-note">
+Based on <strong>Manage → Set up workspace → Engineering Project → Engineering Project Configuration</strong>, which sets up projects, the engineering BOM, purchasing, production and handover.
+</div>
+
 Follow an engineering project from an accepted quotation to completed work and the final documentation handover. Open the guide for your part of the process, or follow the steps below from start to finish.
 
 The **project** brings together the customer agreement, design, materials, production work and documents. The **bill of materials (BOM)** lists the assemblies and components needed to build it.
