@@ -181,7 +181,7 @@ plugins:
   - search
 
 extra_css:
-  - stylesheets/help.css
+  - stylesheets/help.css?v=workflow-setup-notes
 
 markdown_extensions:
   - md_in_html
