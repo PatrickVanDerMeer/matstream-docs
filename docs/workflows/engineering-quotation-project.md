@@ -1,72 +1,34 @@
 # Sales — Quotation and project
 
-Start the Engineering Project Workflow with a quotation for the sample assembly. When Sales records acceptance, an automation creates the project and copies the agreed fields.
+Record the customer agreement in a quotation, then use its acceptance to start a traceable engineering project.
 
-## Before you start
+## Review the quotation
 
-In a practice workspace, install **CRM Configuration**, **CRM Sample Opportunity**, **Engineering Project Configuration** and **Engineering Project Sample Data** from Setup. Install **Document Control Configuration** for the later drawing steps. Setup installs the quotation-to-project example automation.
+1. Open the quotation in **Explorer → Sales → Quotations**.
+2. Check the client, customer contact, scope, quantities, prices and currency.
+3. Review delivery terms, payment terms, validity and exclusions with the responsible people.
+4. Open the quotation PDF and check the information the customer will receive.
+5. Follow the quotation's review process, change it to **Issued** and send it through the agreed delivery process.
 
-An opportunity is a folder, like a project. To create one, use the **...** menu in the folder tree (not the ribbon **New**); see [Creating an opportunity](../features/opportunities-quotations.md#creating-an-opportunity).
+To create an opportunity, use the folder tree's **…** menu. See [Opportunities and quotations](../features/opportunities-quotations.md).
 
-![Practice workspace setup selections](../images/engineering-project/02-setup-selection.jpg)
+## Record acceptance and open the project
 
-The walkthrough uses **Sample Assembly Quotation** for **Northwind Manufacturing**, with **Eva de Vries** as customer contact. Your workspace may use different names and lifecycle rules.
+1. Retain the customer's order or written acceptance.
+2. Open **Change State** and select the configured acceptance transition.
+3. Read any blocking message. Use **Show Children** when quotation lines still need approval.
+4. Apply the transition after the required reviews are complete.
+5. Refresh Explorer and open the project in the configured project folder.
+6. Check the copied client, contact and commercial details, then complete the project title, manager, scope and schedule.
 
-## 1. Review the quotation
+The project links to the exact accepted quotation version. Copied information is a snapshot: later quotation edits do not continuously update the project. If project creation reports an error, resolve it before retrying and check whether a project already exists.
 
-Open **Explorer → Sales → Quotations** and open the quotation. Check the client, customer contact, description and currency before issuing it.
+## Administrator configuration
 
-![Quotation with client and customer contact](../images/engineering-project/03-quotation-details.jpg)
+Open **Configuration → Automations → Create Project from Quotation**. Review the target project category, destination folder, naming and field mappings.
 
-Open **Lines** and review the scope and price. The sample contains engineering and design, the skid package, and documentation and certification, totalling EUR 125,000.
+Each mapping selects a quotation field, a project field, an optional default and whether the value is required. **Default only** always uses the configured default; other defaults fill an empty source. A missing required value prevents project creation.
 
-![Quotation scope and prices](../images/engineering-project/04-quotation-lines.jpg)
+Attach the automation to the appropriate acceptance transition under **Lifecycle Definitions**, with suitable permissions and criteria. Target fields must belong to the Project category and accept the supplied values. Match delivery-date mappings to the agreed business meaning of each field.
 
-The fresh local rehearsal on 19 November 2026 also exported and inspected the quotation PDF. It includes the three priced lines, EUR 125,000.00 total, quotation date, validity and delivery terms. Print headers resolve configured defaults, such as currency and quotation date, with property permissions still enforced. Sending a real customer quotation remains a separate business action.
-
-## 2. Check the administrator's mappings
-
-A workspace administrator opens **Configuration → Automations → Create Project from Quotation**. The seeded script copies these fields:
-
-| Quotation field | Project field | Required |
-|---|---|---|
-| Client | Client | Yes |
-| Customer Contact | Customer Contact | Yes |
-| Description | Description | No |
-| Currency | Currency | No |
-
-The administrator can add or remove mappings, change their source and target, enter defaults, and mark fields required. A default is used when the source is empty; **Default only** always supplies the configured value. A required mapping stops project creation if neither source nor default supplies a value. Target fields must belong to the Project category and accept the supplied value.
-
-![Administrator-editable quotation-to-project mappings](../images/engineering-project/05-field-mappings.jpg)
-
-The target category and landing folder are editable automation parameters. Project naming is controlled by the editable script. The example changes a trailing “Quotation” to “Project”. Configure the acceptance transition under Lifecycle Definitions; the seeded transition uses the automation's parameters rather than a separate copy of the mappings.
-
-For example, a workspace administrator could add **Default only → Title**, with “Sample assembly” as the default. That is a workspace business choice, not a compulsory seeded title. Do not map quotation expiry to a project delivery date unless that matches your actual process.
-
-## 3. Issue and accept
-
-1. Select the quotation and choose **Change State → Issued → Apply**.
-2. When the customer accepts, open **Change State** again.
-3. If acceptance is blocked because quotation lines are not final, choose **Show Children**. Select **Quotation Line Lifecycle** and set the lines to **Released**, then apply. The sample's three lines must be released before acceptance.
-4. Reopen **Change State**, select **Quotation Lifecycle → Accepted**, and apply.
-5. Check that the state change succeeded. If project creation reports a failure, inspect the automation error and configuration before retrying.
-
-![Accepting the quotation after releasing its lines](../images/engineering-project/06-accept-quotation.jpg)
-
-## 4. Check the project
-
-Refresh the Explorer folder tree. Open the configured landing folder: in this sample, **Projects → 2026**. Find the new project. Its name is a project number from the **Project Numbering** scheme, for example **PRJ-2026.0001**; it is not copied from the quotation. Open its properties using the folder **Edit** button and set **Title** to *Sample Assembly*. The next pages call this the Sample Assembly project (PRJ-2026.0001).
-
-Verify the project contains Northwind Manufacturing, Eva de Vries, the quotation description and EUR. The new project starts **In Preparation**. Complete its project number, manager, schedule and other project-specific fields according to your workspace rules.
-
-![Automatically created project with copied quotation fields](../images/engineering-project/07-created-project.jpg)
-
-The automation links the project to the exact accepted quotation version. Copied values are a snapshot at creation; later quotation edits do not continuously synchronise the project.
-
-## Workflow test result
-
-Tested locally on 14 November 2026 in a newly seeded **Engineering Workflow Test** workspace. Issuing succeeded; acceptance was blocked while lines were Draft; releasing all three lines enabled acceptance; acceptance created the project with the four seeded mapped fields. No customer message was sent and nothing was deployed online.
-
-A second local quotation verified administrator changes: adding **Default only → Title = Sample assembly**, saving the automation, then issuing and accepting the quotation produced a project with that title and the selected client/contact. An empty optional description remained blank. This default is configured only in the test workspace.
-
-Next, follow [Engineering — Add the assembly to the project](engineering-add-assembly.md) to place **ITM-00001** and inspect its BOM.
+Continue with [Add the assembly to the project](engineering-add-assembly.md), or return to the [Engineering Project Workflow](engineering-project/index.md).
