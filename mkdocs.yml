@@ -68,33 +68,16 @@ nav:
       - Whole-order setup and behavior: workflows/whole-order-pick-pack-receive.md
     - Engineering Project Workflow:
       - workflows/engineering-project/index.md
-      - Sales - Quotation and project: workflows/engineering-quotation-project.md
-      - Engineering - Add the assembly: workflows/engineering-add-assembly.md
-      - Engineering - Select the transmittal project: workflows/engineering-transmittal-project-reference.md
-      - Engineering - Select transmittal documents: workflows/engineering-project-documents.md
-      - Engineering - Generate transmittal PDF: workflows/engineering-transmittal-pdf.md
-      - Engineering - Maintain distribution channels: workflows/engineering-distribution-channels.md
-      - Engineering - Share the issued transmittal: workflows/engineering-transmittal-portal.md
-      - Client - Review and return commented PDFs: workflows/engineering-transmittal-review.md
-      - Engineering - Resolve client comments: workflows/engineering-comment-resolution.md
-      - Engineering - Update and reissue drawings: workflows/engineering-reissue-drawings.md
-      - Engineering - Release project assemblies: workflows/engineering-production-release.md
-      - Engineering - Plan against project milestones: workflows/engineering-milestone-planning.md
-      - Work Preparation - Material requirement dates: workflows/engineering-material-requirement-dates.md
-      - Work Preparation - Project RVD requirements: workflows/engineering-project-rvd-requirements.md
-      - Supplier - Upload documents and notify reviewers: workflows/engineering-supplier-document-uploads.md
-      - Quality - PO documentation status: workflows/engineering-po-documentation-status.md
-      - Sales and Quality - Subscription proposals: workflows/engineering-subscription-proposals.md
-      - Project Management and Purchasing - Payment milestones: workflows/engineering-payment-milestones.md
-      - Purchasing and Quality - Complete PO lines: workflows/engineering-po-line-completion.md
-      - Production - Readiness and start-date messages: workflows/engineering-production-readiness.md
-      - Production and Quality - Replace a wrong fitting: workflows/engineering-fitting-replacement.md
-      - Production - Collect replacement and resume work: workflows/engineering-resume-production.md
-      - Production and Quality - Complete production and inspections: workflows/engineering-production-completion.md
-      - Warehouse - Receive completed production: workflows/engineering-production-receipt.md
-      - Issue BOM materials to production: workflows/engineering-production-material-issue.md
-      - As-built package and client handover: workflows/engineering-as-built-handover.md
-      - Inventor assembly and BOM: workflows/inventor-assembly-bom.md
+      - Sales and Project Management - Quotation and project: workflows/engineering-project/quotation-and-project.md
+      - Engineering - Project BOM: workflows/engineering-project/assembly-and-bom.md
+      - Project Management and Work Preparation - Dates and milestones: workflows/engineering-project/plan-the-project.md
+      - Engineering and Document Control - Drawing review: workflows/engineering-project/drawing-review.md
+      - Engineering and Work Preparation - Release the design: workflows/engineering-project/release-for-production.md
+      - Purchasing - Order materials: workflows/engineering-project/purchase-materials.md
+      - Warehouse and Quality - Goods and supplier documents: workflows/engineering-project/receive-and-review.md
+      - Production and Quality - Build and inspect: workflows/engineering-project/build-and-inspect.md
+      - Warehouse - Finished work receipt: workflows/engineering-project/receive-finished-work.md
+      - Document Control and Project Management - Final handover: workflows/engineering-project/handover.md
   - Administration:
     - Inviting users: admin/inviting-users.md
     - Editor seats: admin/editor-seats.md

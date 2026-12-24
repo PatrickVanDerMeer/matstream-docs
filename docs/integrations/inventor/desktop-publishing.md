@@ -134,5 +134,5 @@ Inside **APL-100880**, the three child files **Solid001.ipt**, **Solid002.ipt** 
 ## Next steps
 
 - [Autodesk Vault Integration Workflow](vault-client.md): copy the sample into your Vault working folder, check it in, then test manual and lifecycle publishing using these same rules. Vault Basic users can continue publishing from Inventor.
-- [Use the assemblies in an Engineering Project](../../workflows/engineering-project/index.md) to test engineering and procurement release.
+- [Use the assemblies in an Engineering Project](../../workflows/engineering-project/index.md) to plan, release and follow the work through purchasing, production and handover.
 - [More sample details and expected results](../inventor-cad-sample.md).

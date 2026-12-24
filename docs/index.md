@@ -44,7 +44,7 @@ Follow the steps to complete a task from start to finish.
 
 - [About Work Flows](workflows/index.md)
 - [Sales Order Workflow](workflows/sales-order/index.md) — steps for Sales, Procurement, Suppliers, Incoming Goods, and Dispatch.
-- [Engineering Project Workflow](workflows/engineering-project/index.md) — Inventor assembly and BOM.
+- [Engineering Project Workflow](workflows/engineering-project/index.md) — From accepted quotation through engineering, purchasing and production to final handover.
 
 </section>
 
