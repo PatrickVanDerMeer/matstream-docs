@@ -32,6 +32,8 @@ Right-click any folder in the tree to access:
 | Change Category… | Reassign the folder entity to a different category |
 | Details… | Open the full entity edit dialog to edit properties |
 
+The **Edit** (pencil) button above the folder tree also opens the folder's details.
+
 ---
 
 ## Moving a folder
