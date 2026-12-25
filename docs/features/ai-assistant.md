@@ -1,6 +1,18 @@
 # AI Assistant (MatStream AI)
 
-MatStream AI answers questions about how to use and configure MatStream using the published help documentation. It can receive the name of the screen you are using to help select relevant guidance. With a workspace selected, it can also search readable entity metadata and version history when the workspace administrator enables data queries. It cannot change workspace records or configuration.
+MatStream AI answers questions about how to use and configure MatStream using the published help documentation. It can receive the name of the screen you are using to help select relevant guidance. With a workspace selected, your company's own AI key and data queries enabled by the workspace administrator, it can also search readable entity metadata and version history. It cannot change workspace records or configuration.
+
+## Your company's AI key
+
+The company **Owner** can add the company's own Claude API key in MatStream Manage under **Settings → AI**. It is used by all workspaces of the company, and Anthropic bills the company for it. The key is tested before it is saved, stored encrypted and never shown again. The Owner can replace or remove it, and sees whether its last use worked.
+
+| | Company has a key | No key |
+|---|---|---|
+| Help questions | Answered | Answered, up to 50 a day per workspace |
+| Workspace data questions and lifecycle drafts | Answered | Not available |
+| Workspace instructions and conversation history | Used | Not used: each question stands on its own |
+
+If a company key stops working, for example because it was revoked or has no credit, help questions are still answered without it and the answer says that the key isn't working. Without a workspace, help questions are limited to 50 a day per user. The limits can differ per server.
 
 ## Opening the assistant
 
@@ -27,13 +39,21 @@ The application can supply the current help page and component name. When suppli
 
 Workspace administrators can tell the assistant how this workspace works under **Configuration → System Settings → AI → Assistant → Assistant instructions for this workspace**, for example: "We release parts from the project screen." or "Call parts articles." Up to 4,000 characters. New workspaces start with a short example that you can change or remove.
 
+They are used only when the company has its own AI key.
+
 Help answers follow these instructions and can use them as facts about your workspace. Answers about workspace records use them only for wording and language; facts about records still come from the records. Instructions do not change permissions.
 
 Every workspace member can read the instructions, and they are sent to the configured AI provider, also when data queries are disabled. Don't enter passwords, prices or confidential details.
 
+Workspace administrators can also select **Add to workspace notes** under an answer in the web app. It opens the instructions with the cursor on a new line. Type a general rule or preference and select **Save**. Nothing is copied from the question or answer. Don't include record details, prices or names that not every member may see.
+
 ## General instructions
 
 MatStream also gives the assistant general instructions for every workspace, covering style, terminology and answer length. Where they differ from your workspace instructions on wording or language, your workspace instructions apply.
+
+## Improving a help answer
+
+MatStream's help editors see **Improve answer** under help answers. They describe what was wrong or missing, review a proposed change to one help page, edit it if needed and select **Publish**. The text is then public on this help site and used for the next question. If the page changed in the meantime, publishing is refused until a new draft has been reviewed. Improve answer is not offered on answers about workspace records.
 
 ## Sources and verification
 

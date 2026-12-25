@@ -2,6 +2,18 @@
 
 ## December 2026
 
+- **Company AI key:** the company Owner can add the company's own Claude API key in Manage.
+  Workspace data questions, lifecycle drafts, workspace instructions and conversation history now
+  need it. Without a key the assistant answers help questions up to a daily limit. See
+  [Your company's AI key](../features/ai-assistant.md#your-companys-ai-key).
+
+- **Add to workspace notes:** workspace administrators can go from an AI answer straight to the
+  assistant instructions. See [Workspace instructions](../features/ai-assistant.md#workspace-instructions).
+
+- **Better help answers:** MatStream's help editors can correct a help answer from the chat and
+  publish the change to this help site. See
+  [Improving a help answer](../features/ai-assistant.md#improving-a-help-answer).
+
 - **AI assistant instructions:** workspace administrators can give the assistant their own terms,
   habits and preferred language under System Settings. See
   [Workspace instructions](../features/ai-assistant.md#workspace-instructions).
