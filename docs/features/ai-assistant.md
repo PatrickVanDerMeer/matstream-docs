@@ -23,6 +23,18 @@ The assistant retrieves relevant sections of the help and uses those sections to
 
 The application can supply the current help page and component name. When supplied, a hint such as *I know you are working in Import Definitions* appears in the empty chat. This context helps find the right documentation. A current entity ID can also identify the entity for a version-history query; the server still checks your access before reading its records.
 
+## Workspace instructions
+
+Workspace administrators can tell the assistant how this workspace works under **Configuration → System Settings → AI → Assistant → Assistant instructions for this workspace**, for example: "We release parts from the project screen." or "Call parts articles." Up to 4,000 characters. New workspaces start with a short example that you can change or remove.
+
+Help answers follow these instructions and can use them as facts about your workspace. Answers about workspace records use them only for wording and language; facts about records still come from the records. Instructions do not change permissions.
+
+Every workspace member can read the instructions, and they are sent to the configured AI provider, also when data queries are disabled. Don't enter passwords, prices or confidential details.
+
+## General instructions
+
+MatStream also gives the assistant general instructions for every workspace, covering style, terminology and answer length. Where they differ from your workspace instructions on wording or language, your workspace instructions apply.
+
 ## Sources and verification
 
 When the answer cites retrieved documentation, **Sources** contains links to the corresponding pages on MatStream Help. Sources appear only when the answer includes a citation; an answer without citations may have no Sources section. Open documentation sources to check prerequisites, settings and limitations before following instructions. Workspace answers show entity IDs in Sources so you can find the records in MatStream.

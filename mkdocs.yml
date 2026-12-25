@@ -149,6 +149,7 @@ nav:
   - Integrations:
     - integrations/index.md
     - MatStream Connect: integrations/matstream-connect.md
+    - Word and Excel: integrations/office.md
     - AutoCAD drawings: integrations/autocad.md
     - Autodesk Inventor / Vault:
       - integrations/inventor/index.md

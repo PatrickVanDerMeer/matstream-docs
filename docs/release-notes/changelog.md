@@ -2,6 +2,13 @@
 
 ## December 2026
 
+- **AI assistant instructions:** workspace administrators can give the assistant their own terms,
+  habits and preferred language under System Settings. See
+  [Workspace instructions](../features/ai-assistant.md#workspace-instructions).
+
+- **AI assistant answer style:** answers in every workspace follow shared
+  [general instructions](../features/ai-assistant.md#general-instructions) for style and length.
+
 - **MatStream Connect updates itself:** choose **Install automatically**, **Ask me first** or **Off**
   in its application settings. It does not restart while publishing or while files are checked out.
   Replace an existing copy by hand once. API key connection settings move to the Windows profile.

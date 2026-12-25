@@ -16,6 +16,12 @@ Create a drawing PDF and metadata JSON with **MatStream_PublishDrawing.lsp**. Us
 
 [Open the AutoCAD drawing guide](autocad.md)
 
+## Word and Excel
+
+Publish a document or workbook as a PDF with the **MatStreamPublish** macro.
+
+[Open the Word and Excel guide](office.md)
+
 ## Shared background application
 
 

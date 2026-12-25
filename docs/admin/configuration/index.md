@@ -4,6 +4,10 @@ The Configuration section covers the structural settings that define how your wo
 
 Configuration is the responsibility of the workspace administrator. Most configuration is done once during initial setup and then refined over time as your process matures.
 
+Dialog forms have a yellow **?** in the top-right corner, beside the close button.
+It opens the help page for that dialog's subject in a new tab, keeping the form and
+any unsaved changes open. The same help button is available in Manage dialogs.
+
 ## Access to Configuration
 
 The **Configuration** navigation item appears when you have at least one grant for a configuration area. Each tab is controlled independently, so a group can manage one area without receiving access to every workspace setting.

@@ -67,6 +67,10 @@ An **Hour Rate** is a Library item that says what one hour costs and what it sel
 
 **Do not edit a rate card to change it.** Save a new version with a new *Effective From* — the version history of the card *is* the rate history, and that is what lets last month's hours keep the rate they were costed at.
 
+The default version policy is **Daily or editor change**, as for other category purposes.
+Use an explicit new version for each new rate period; routine same-day edits by the same editor
+can otherwise be grouped into the current version.
+
 A rate card only applies once it is **Approved**. A draft card prices nothing.
 
 ### Which rate applies

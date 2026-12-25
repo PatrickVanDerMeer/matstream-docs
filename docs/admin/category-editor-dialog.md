@@ -15,6 +15,9 @@ The dialog opens from **Configuration → Categories**:
 - Select an existing category and click **Edit** to edit it
 - Double-click a category row to edit it
 
+The yellow **?** beside the close button opens this category-editor help page in a new tab,
+so you can read it while keeping the category dialog open.
+
 ---
 
 ## General tab
@@ -25,8 +28,7 @@ The top section of the dialog contains the category's core settings:
 |---|---|
 | **Name** | Required. The display name of the category. Must be unique in the workspace — MatStream matches categories by name, so two categories cannot share one. Maximum 100 characters. |
 | **Description** | Optional. A description of the category's purpose. Maximum 255 characters. |
-| **Business role** | Identifies the sales, purchasing, article or warehouse process independently of the display name. Keep the role when renaming a standard category. See [Business roles](categories.md#business-roles). |
-| **Behavior type** | An optional extra capability — Project, Task, Stock Line, Material Requirement, Photo, Resource or an applicable time behavior. See [Category behaviors](categories.md#category-behaviors). |
+| **Category purpose** | A built-in starting point that selects the business role and behavior together. Only presets compatible with the category family are offered. Existing combinations are matched without changing any stored settings; unmatched combinations appear as **Custom (existing settings)** and are preserved until a built-in purpose is explicitly selected. |
 | **Numbering scheme** | The template used to generate unique entity numbers. |
 | **Revision scheme** | The sequence used for formal revision labels. |
 | **Version creation policy** | When editing an entity creates a new version rather than updating the current one. |
@@ -38,7 +40,16 @@ The top section of the dialog contains the category's core settings:
 | **Name guidance** | Guidance displayed when entering a new entity's name. |
 | **Suggested names** | One suggested name per line. Users can choose a suggestion or enter their own name; numbering schemes take precedence. |
 
-Changes to these fields mark the dialog as dirty immediately.
+In General, **Icon Preview** comes first, followed by **Category purpose** and
+**Description**. **Name guidance** and **Empty view guidance** are at the bottom,
+after **Visible in Library search**. Each shows a preview of the current text.
+Click its gear icon, aligned with the checkbox column, to edit the text in a dialog. **Apply** updates the category's
+unsaved settings; **Cancel** or the close button discards the text edit. Empty view
+guidance supports line breaks and up to 2,000 characters. Clear the text to remove
+custom guidance.
+
+Changes mark the category as dirty. Use the category's **Save** or **Save and Close**
+button to store them, or **Cancel** to discard all pending category changes.
 
 !!! note "Lifecycles are on their own tab"
     A category can carry more than one lifecycle, with one marked as the 
@@ -54,6 +65,39 @@ Changes to these fields mark the dialog as dirty immediately.
     Decide the behaviour before creating entities where you can.
 
 ---
+
+## Category purpose presets
+
+Category purposes are built-in starting points selected in the category editor. Each purpose sets
+Business role and Behavior type together and supply defaults for Version creation policy,
+File attachment and Suppress children. These starting points are defined by MatStream; there is
+no separate workspace preset editor.
+
+Use the **i** icon beside Category purpose to read the purpose's guidance and any preset defaults.
+
+Every purpose uses **Daily or editor change** for version creation. Document, Photo, Part,
+Assembly, Equipment and Weld Assembly allow file attachment. Other purposes disable direct
+attachment, except Required Vendor Document: its occurrence allows an uploaded vendor file,
+while its Library definition has no direct attachment.
+
+Document, Photo, order/quotation lines, material requirements, Stock Line, Timesheet Line,
+Required Vendor Document, Hour Rate, SupplySource, HourType and TimeBalance suppress children
+in Explorer. Other purposes leave child expansion available. Document supports both Library
+definitions and Explorer occurrences, and retains its identity when its name or settings change.
+
+
+Administrators can adjust the resulting values independently for each category. Use General for
+version creation policy, file attachment and Suppress children. Business role and Behavior type are
+selected together through Category purpose. The category name and description remain independently editable.
+
+Changing Category purpose automatically applies that purpose's defaults to the unsaved category.
+Adjust the values in General before saving, or click Cancel to discard the changes.
+A default that is not specified keeps the category's current value. Opening an existing category
+never applies defaults, so existing customizations are preserved. Other category settings, including
+icons, lifecycles, numbering and revision schemes, remain unchanged.
+
+Manage uses the same purpose defaults when creating categories. Rerunning setup preserves
+existing category overrides. Existing server validation and permissions continue to apply.
 
 ## Properties tab
 
