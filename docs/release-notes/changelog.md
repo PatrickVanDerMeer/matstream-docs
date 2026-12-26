@@ -2,6 +2,17 @@
 
 ## December 2026
 
+- **Workspace data settings moved to Manage:** the company Owner now sets whether the AI may use workspace
+  data, and the record limit, once for all workspaces under **Settings → AI**. The workspace settings
+  for these are gone, and both start at their defaults (allowed, 25 records).
+- **Send poor help answers to MatStream:** after rating a help answer down, you can send it to MatStream
+  so the help can be improved. You see what is sent first. See
+  [Send a poor help answer to MatStream](../features/ai-assistant.md#send-a-poor-help-answer-to-matstream).
+
+- **AI question history and rating:** questions and answers asked in a workspace are now saved, so you
+  can rate them. Unrated questions are kept
+  365 days and rated ones 730 days. See
+  [Question history and rating](../features/ai-assistant.md#question-history-and-rating).
 - **Company AI key:** the company Owner can add the company's own Claude API key in Manage.
   Workspace data questions, lifecycle drafts, workspace instructions and conversation history now
   need it. Without a key the assistant answers help questions up to a daily limit. See

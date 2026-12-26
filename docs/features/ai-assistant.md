@@ -1,6 +1,6 @@
 # AI Assistant (MatStream AI)
 
-MatStream AI answers questions about how to use and configure MatStream using the published help documentation. It can receive the name of the screen you are using to help select relevant guidance. With a workspace selected, your company's own AI key and data queries enabled by the workspace administrator, it can also search readable entity metadata and version history. It cannot change workspace records or configuration.
+MatStream AI answers questions about how to use and configure MatStream using the published help documentation. It can receive the name of the screen you are using to help select relevant guidance. With a workspace selected, your company's own AI key and workspace data allowed by the company Owner, it can also search readable entity metadata and version history. It cannot change workspace records or configuration.
 
 ## Your company's AI key
 
@@ -55,6 +55,20 @@ MatStream also gives the assistant general instructions for every workspace, cov
 
 MatStream's help editors see **Improve answer** under help answers. They describe what was wrong or missing, review a proposed change to one help page, edit it if needed and select **Publish**. The text is then public on this help site and used for the next question. If the page changed in the meantime, publishing is refused until a new draft has been reviewed. Improve answer is not offered on answers about workspace records.
 
+## Question history and rating
+
+With a workspace selected in the web app, questions and answers are saved so they can be rated. Notices, such as the message that the company needs its own key, are not saved. Use 👍 or 👎 under an answer. After 👎 you can add a note.
+
+Others see a question only when you send it. A question that was sent can no longer be re-rated.
+
+Saving is always on and there is nothing to set up. Unrated questions are kept 365 days and rated questions 730 days. Expired questions are removed once a day. Removing a workspace removes its history. History is not part of workspace backups.
+
+## Send a poor help answer to MatStream
+
+After 👎 on a **help** answer, **Send to MatStream** shows your question, your note, the answer and its help pages. Nothing is sent until you confirm. MatStream uses it to improve the help. Your name, company and workspace are not added, so check the text for names or details you don't want to send. It can be sent once, and MatStream cannot reply to you. Answers about workspace records can never be sent.
+
+It is always available for help answers. MatStream keeps what was sent for 365 days at most.
+
 ## Sources and verification
 
 When the answer cites retrieved documentation, **Sources** contains links to the corresponding pages on MatStream Help. Sources appear only when the answer includes a citation; an answer without citations may have no Sources section. Open documentation sources to check prerequisites, settings and limitations before following instructions. Workspace answers show entity IDs in Sources so you can find the records in MatStream.
@@ -70,7 +84,7 @@ With a workspace selected, you can ask questions such as:
 
 The server translates the question into an allowed search or history query and reads through the normal entity services. You need both `ai.use` and entity-read permission; entity access restrictions still apply. Only permitted metadata is supplied to the configured AI provider: names, categories, lifecycle states, versions, revisions, version authors and dates, and version reasons. Custom property values and file contents are excluded.
 
-Workspace administrators can configure **Allow AI workspace data queries** and **Maximum records per AI answer** under **Configuration → System Settings → Workspace Defaults**. Data queries default to enabled for users who already have the required grants. The default result limit is 25, configurable from 1 to 100. Existing administrator choices survive setup and migration reruns. Disable data queries if workspace records should not be sent to the configured AI provider; documentation questions remain available.
+The company Owner sets **Allow AI to use workspace data** and **Maximum workspace records per question** in MatStream Manage under **Settings → AI**. They apply to all workspaces of the company. Data use is allowed by default, for users who already have the required grants, with at most 25 records; the limit can be 1 to 100. Turn it off if workspace records should not be sent to the AI provider; questions about using MatStream remain available.
 
 Answers cover the returned readable records, not a guaranteed workspace-wide total. A limited result includes a notice; narrow the name, category, or lifecycle state for a more specific result. An empty result does not prove that records do not exist elsewhere in the workspace.
 
