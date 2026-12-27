@@ -50,11 +50,12 @@ The same complexity rules apply as at sign-up. If you have forgotten your passwo
 
 **Settings** opens a dialog with two tabs.
 
-### User tab — regional formats
+### Region tab — language and regional formats
 
 | Setting | Choices |
 |---|---|
-| **Culture** | Dutch (nl-NL), English UK (en-GB), English US (en-US), German (de-DE) or French (fr-FR). It controls number and date formatting, including the grids. A culture change is applied after you save, with a page reload. |
+| **Language** | English or Nederlands. It sets the language of menus, buttons and messages; translation is being added step by step, so most screens are still in English. A change is applied after you save, with a page reload. The sign-in page uses the language last used in that browser. |
+| **Regional format** | Dutch (nl-NL), English UK (en-GB), English US (en-US), German (de-DE) or French (fr-FR). It controls number and date formatting, including the grids. A change is applied after you save, with a page reload. |
 | **Date Format** | `d-M-yyyy`, `dd-MM-yyyy`, `d/M/yyyy`, `dd/MM/yyyy`, `M/d/yyyy` or `yyyy-MM-dd`, each shown with an example date. |
 | **Time Format** | 24-hour (`18:30`, with or without a leading zero) or AM/PM (`6:30 PM`, with or without a leading zero). |
 

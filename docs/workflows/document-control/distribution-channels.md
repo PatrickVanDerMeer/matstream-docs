@@ -1,6 +1,6 @@
 # Document Control — Choose who receives the documents
 
-Use a **distribution channel** for each customer, supplier or internal team that receives project documents. Each channel has its own recipients, document list and response planning.
+Use a **distribution channel** for each customer or internal department, such as the workshop, that receives project documents. Each channel has its own recipients, document list and response planning.
 
 ## Set up the channel
 

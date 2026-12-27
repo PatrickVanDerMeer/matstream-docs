@@ -1,24 +1,15 @@
 # Document Control Workflow
 
-<div class="workflow-setup-note">
-Based on <strong>Manage → Set up workspace → Document Control → Document Control Configuration</strong>, which sets up controlled documents, distribution channels, transmittals and response tracking.
-</div>
+MatStream covers two paths of document control. They differ in who writes the documents and which way they travel.
 
-Follow project documents from their first issue to the recipient's comments and an updated revision. Open the guide for the step you need, or follow the steps below from start to finish.
+| Path | What it covers | Direction |
+|---|---|---|
+| [Engineering Documents](engineering-documents/index.md) | Drawings and documents your team makes in a project and sends to a distribution channel, such as the client. | Outgoing |
+| [Vendor Documents](vendor-documents/index.md) | Documents a supplier must deliver with purchased goods or services, such as certificates and manuals. | Incoming |
 
-A **distribution channel** keeps together the documents and delivery details for a customer, supplier or internal team. A **transmittal** is the cover letter and record of the documents sent together.
+<object type="image/svg+xml" data="../../images/document-control/engineering-vs-vendor-documents.svg" style="width:100%;aspect-ratio:960/330" aria-label="Two flows of document control in MatStream. Select a tile to open Engineering Documents or Vendor Documents."></object>
 
-## Workflow steps
+## Which path do I follow?
 
-1. **Project team — [Organise the project documents](organise-documents.md).** Add the files to the project, give them clear descriptions and check their revisions.
-2. **Document Control — [Choose who receives the documents](distribution-channels.md).** Set up a distribution channel, confirm its recipients and add the documents they need.
-3. **Document Control — [Prepare a transmittal](prepare-transmittal.md).** Select the documents, explain why they are being sent and review the cover letter.
-4. **Document Control — [Transmit and send the package](transmit-documents.md).** Check the submission dates, complete the required approvals and send the recorded issue to its recipients.
-5. **Document Control — [Record the recipient's response](record-returns.md).** Record the response for each document and attach any returned files or comments.
-6. **Project team — [Review comments and reissue](review-and-reissue.md).** Review the response, update the documents and send a new issue when needed.
-
-## What stays in the history
-
-The channel shows the current project documents. Each transmitted package keeps the exact document versions that were issued, together with its final cover letter. Updating a document later leaves the earlier issue and its returned comments available in the history.
-
-Your workspace administrator can change field names, response codes and approval steps. Use the names and actions shown in your workspace.
+- Your team writes and revises the document: follow [Engineering Documents](engineering-documents/index.md).
+- A supplier writes the document and you need to collect it: follow [Vendor Documents](vendor-documents/index.md).

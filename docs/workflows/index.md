@@ -10,7 +10,7 @@ Detailed topic pages explain individual features, fields, and settings. Workflow
 
 | Workflow | What it covers |
 |---|---|
-| [Document Control Workflow](document-control/index.md) | Send project documents to a distribution channel like the client, record their comments and issue an updated revision. |
+| [Document Control Workflow](document-control/index.md) | Send engineering documents to the client or another distribution channel, and collect vendor documents from suppliers. |
 | [Sales Order Workflow](sales-order/index.md) | Take a customer order from entry through purchasing, receiving and shipment to the invoice document. |
 | [Engineering Project Workflow](engineering-project/index.md) | Run an engineering project from quotation through design approval, procurement and production to client handover. |
 
