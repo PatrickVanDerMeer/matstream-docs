@@ -234,7 +234,7 @@ Sometimes MatStream cannot tell which project placement you mean, because the sa
 
 ### Deleting an assembly placement that has project copies
 
-When you delete an assembly placement whose BOM lines were copied into the project, the **Delete assembly occurrence** dialog lists each project-specific copy with its lifecycle state and any material requirement or order that covers it. For each copy choose **Keep in folder** — it moves to the folder that contains the assembly — or **Delete**. A copy that cannot be deleted can only be kept. **Keep all** and **Delete eligible** set every row at once; **Delete assembly** completes the deletion.
+When you delete an assembly placement whose BOM lines were copied into the project, the **Delete assembly occurrence** dialog lists each project-specific copy with its lifecycle state and any material requirement or order that covers it. For each copy choose **Keep in folder** — it moves to the folder that contains the assembly — or **Delete**. A [released or ordered line](#changing-an-inherited-line) cannot be deleted and can only be kept. **Keep all** and **Delete eligible** set every row at once; **Delete assembly** completes the deletion.
 
 If there are no project copies, a plain confirmation is shown instead.
 
