@@ -10,7 +10,9 @@
   **Unlink Definition** now make a project copy too, and **Delete** is refused on an inherited line. Values changed that way earlier are still on the Library line, so check lines you edited.
   Project copies can now also be made in workspaces that require unique names. See
   [Changing an inherited line](../features/explorer.md#changing-an-inherited-line).
-
+- **MatStream Connect status is private:** only the MatStream web app, and a web app running on the same
+  computer, can now see whether Connect is signed in, and as whom. Other websites are refused. There is
+  nothing to configure.
 - **Workspace data settings moved to Manage:** the company Owner now sets whether the AI may use workspace
   data, and the record limit, once for all workspaces under **Settings → AI**. The workspace settings
   for these are gone, and both start at their defaults (allowed, 25 records).
