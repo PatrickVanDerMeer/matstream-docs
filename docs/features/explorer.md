@@ -192,11 +192,18 @@ MatStream asks you to review the references. Tick **Remove linked occurrences fo
 
 Linking the original part again is not the same: the line then stays a project copy and no longer follows the Library.
 
-**Released and ordered lines**
+**Released and ordered lines cannot be deleted**
 
-- A **released** project copy cannot be deleted on its own. MatStream says that the item cannot be deleted in its current lifecycle state.
-- When you delete a **whole assembly**, MatStream lists its project copies. A released copy can still be set to **Delete** there, also with **Delete eligible**. Leave it on **Keep in folder** if you want to keep it.
-- A line with a **purchase requirement or order** is not always protected when you delete it on its own. Check **Where Used** before you confirm. When you delete a whole assembly, such a line is kept.
+Nobody can delete these lines, also not an administrator:
+
+- A **released** line: its state is a final state, such as **Released** or **Obsolete**.
+- An **ordered** line: a purchase requirement was made from it.
+
+MatStream shows a message that says which of the two applies.
+
+When you delete a **whole assembly**, such lines can only be set to **Keep in folder**. They move to the folder that contains the assembly.
+
+To delete a released line, first change its state back with **Change State**, if the lifecycle allows it. A line with a purchase requirement can only be deleted once that requirement no longer uses it.
 
 **After a line has a project copy**
 
@@ -216,7 +223,7 @@ Linking the original part again is not the same: the line then stays a project c
 | How do I change the quantity of an inherited line? | Select the line and use **Quantity and unit** in the ribbon. The right-hand pane only allows it after the line has a project copy. |
 | Can I remove a part from the assembly in one project only? | Not by deleting it. Replace it with an **Option not selected** item using **Link Definition**. |
 | How do I undo a replaced line? | Delete the project copy. The Library line comes back. |
-| Can a released line be deleted? | Not on its own. It can be deleted together with its whole assembly, unless you choose **Keep in folder**. |
+| Can a released or ordered line be deleted? | No, by nobody. When you delete its assembly, the line is kept in the folder. |
 | Why was my change refused? | You need permission to change the line and the assembly above it, and their lifecycle states must allow changes. Nothing is copied when a change is refused. |
 
 #### Lines inside sub-assemblies

@@ -2,6 +2,8 @@
 
 ## December 2026
 
+- **Released and ordered lines can no longer be deleted**, not even by an administrator. When you
+  delete an assembly, these lines are kept in its folder.
 - **Changing an inherited line no longer changes the Library:** editing a value or thumbnail of an inherited
   assembly line in Explorer's right-hand pane now makes a project copy first. Before, it changed the shared
   Library line. **Quantity and unit**, **Change category**, **Change lifecycle**, **Link Definition** and
