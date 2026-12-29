@@ -4,7 +4,8 @@
 
 - **Changing an inherited line no longer changes the Library:** editing a value or thumbnail of an inherited
   assembly line in Explorer's right-hand pane now makes a project copy first. Before, it changed the shared
-  Library line. Values changed that way earlier are still on the Library line, so check lines you edited.
+  Library line. **Quantity and unit**, **Change category** and **Change lifecycle** now make a project copy
+  too. Values changed that way earlier are still on the Library line, so check lines you edited.
   Project copies can now also be made in workspaces that require unique names. See
   [Changing an inherited line](../features/explorer.md#changing-an-inherited-line).
 

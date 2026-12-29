@@ -158,22 +158,24 @@ The line now shows **project copy** next to its name. The Library line and other
 
 - Changing a value or thumbnail on the **Occurrence** tab of the right-hand pane, also for several selected lines at once
 - Saving the line in the edit dialog (double-click the line, or **Rename**)
-- Changing its lifecycle state
+- **Quantity and unit** in the ribbon
+- Changing its lifecycle state, or **Change lifecycle**
+- **Change category**
 - Changing its revision
 - Releasing it for production or procurement
 
 No copy is made when you only look at a line, when you save a value that is the same as before, or when the save is refused.
 
-!!! warning "These actions do not make a copy first"
-    **Quantity and unit** in the ribbon, **Change category** and **Change lifecycle** work on the line itself. On an inherited line that is the shared Library line, so the change shows in every project that uses it. To change only your project, first change a value so that the line shows **project copy**, then use the action on the copy.
-
+!!! warning "What still changes the Library"
     Changes on the **Definition** tab always change the Library item itself, for everyone.
+
+    **Delete**, **Link Definition** and **Unlink Definition** in the right-click menu do not make a project copy. Do not use them on a line that does not show **project copy**.
 
 **After a line has a project copy**
 
 - The copy keeps its own values. Later changes to the Library line **do not** appear on the copy, not even for values you never changed.
 - Changing the copy again changes the same copy. No second copy is made.
-- Quantity and unit can be changed on the copy.
+- On the copy you can also change quantity and unit in the right-hand pane.
 - Each placement of an assembly gets its own copy. If the same assembly is in a project twice, changing a line under one does not change the other.
 - There is no button to turn a copy back into an inherited line.
 
@@ -184,7 +186,7 @@ No copy is made when you only look at a line, when you save a value that is the 
 | I changed a value in my project. Did the Library change? | No, if the line shows **project copy**. |
 | I changed the Library. Why does one project still show the old value? | That line has a project copy. Change the value on the copy too. |
 | How do I change it for all projects? | Change the line in the Library. Lines that already have a project copy keep their own values. |
-| Why can't I change the quantity in the right-hand pane? | Quantity can't be edited there on an inherited line. Change another value first to make the copy. |
+| How do I change the quantity of an inherited line? | Select the line and use **Quantity and unit** in the ribbon. The right-hand pane only allows it after the line has a project copy. |
 | Why was my change refused? | You need permission to change the line and the assembly above it, and their lifecycle states must allow changes. Nothing is copied when a change is refused. |
 
 #### Lines inside sub-assemblies
