@@ -162,6 +162,7 @@ The line now shows **project copy** next to its name. The Library line and other
 - Changing its lifecycle state, or **Change lifecycle**
 - **Change category**
 - Changing its revision
+- **Link Definition** or **Unlink Definition**
 - Releasing it for production or procurement
 
 No copy is made when you only look at a line, when you save a value that is the same as before, or when the save is refused.
@@ -169,7 +170,7 @@ No copy is made when you only look at a line, when you save a value that is the 
 !!! warning "What still changes the Library"
     Changes on the **Definition** tab always change the Library item itself, for everyone.
 
-    **Delete**, **Link Definition** and **Unlink Definition** in the right-click menu do not make a project copy. Do not use them on a line that does not show **project copy**.
+**You cannot delete an inherited line.** It belongs to the Library assembly, so **Delete** shows a message and nothing is removed. Making a project copy first is not a way to leave the part out of a project. To remove the line for everyone, edit the assembly in the Library.
 
 **After a line has a project copy**
 
@@ -187,6 +188,7 @@ No copy is made when you only look at a line, when you save a value that is the 
 | I changed the Library. Why does one project still show the old value? | That line has a project copy. Change the value on the copy too. |
 | How do I change it for all projects? | Change the line in the Library. Lines that already have a project copy keep their own values. |
 | How do I change the quantity of an inherited line? | Select the line and use **Quantity and unit** in the ribbon. The right-hand pane only allows it after the line has a project copy. |
+| Can I remove a part from the assembly in one project only? | No. A line can only be removed in the Library, which affects every project that follows that assembly. |
 | Why was my change refused? | You need permission to change the line and the assembly above it, and their lifecycle states must allow changes. Nothing is copied when a change is refused. |
 
 #### Lines inside sub-assemblies
