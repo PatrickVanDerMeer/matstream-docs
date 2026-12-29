@@ -172,6 +172,32 @@ No copy is made when you only look at a line, when you save a value that is the 
 
 **You cannot delete an inherited line.** It belongs to the Library assembly, so **Delete** shows a message and nothing is removed. Making a project copy first is not a way to leave the part out of a project. To remove the line for everyone, edit the assembly in the Library.
 
+!!! tip "Leaving an option out of one project"
+    You cannot delete an inherited line, but you can replace it:
+
+    1. Once, create an item in the Library called **Option not selected**, with nothing under it.
+    2. In the project, right-click the line and choose **Link Definition**.
+    3. Pick **Option not selected**, then close the window.
+    4. Rename the line to **Option not selected**, so nobody mistakes it for the old part.
+
+    Only this project changes. The line stays visible, so people can see the option was left out on purpose.
+
+    It is still a real line: it keeps its quantity and position number. Check that it is not ordered by mistake.
+
+**Getting the original line back**
+
+Delete the project copy. The Library line appears again, as it is in the Library now, and follows the Library again. Changes you made on the copy are lost.
+
+MatStream asks you to review the references. Tick **Remove linked occurrences for the selected items**, then choose **Delete**. You need the permission to delete items that are in use. If you do not have it, ask an administrator.
+
+Linking the original part again is not the same: the line then stays a project copy and no longer follows the Library.
+
+**Released and ordered lines**
+
+- A **released** project copy cannot be deleted on its own. MatStream says that the item cannot be deleted in its current lifecycle state.
+- When you delete a **whole assembly**, MatStream lists its project copies. A released copy can still be set to **Delete** there, also with **Delete eligible**. Leave it on **Keep in folder** if you want to keep it.
+- A line with a **purchase requirement or order** is not always protected when you delete it on its own. Check **Where Used** before you confirm. When you delete a whole assembly, such a line is kept.
+
 **After a line has a project copy**
 
 - The copy keeps its own values. Later changes to the Library line **do not** appear on the copy, not even for values you never changed.
@@ -188,7 +214,9 @@ No copy is made when you only look at a line, when you save a value that is the 
 | I changed the Library. Why does one project still show the old value? | That line has a project copy. Change the value on the copy too. |
 | How do I change it for all projects? | Change the line in the Library. Lines that already have a project copy keep their own values. |
 | How do I change the quantity of an inherited line? | Select the line and use **Quantity and unit** in the ribbon. The right-hand pane only allows it after the line has a project copy. |
-| Can I remove a part from the assembly in one project only? | No. A line can only be removed in the Library, which affects every project that follows that assembly. |
+| Can I remove a part from the assembly in one project only? | Not by deleting it. Replace it with an **Option not selected** item using **Link Definition**. |
+| How do I undo a replaced line? | Delete the project copy. The Library line comes back. |
+| Can a released line be deleted? | Not on its own. It can be deleted together with its whole assembly, unless you choose **Keep in folder**. |
 | Why was my change refused? | You need permission to change the line and the assembly above it, and their lifecycle states must allow changes. Nothing is copied when a change is refused. |
 
 #### Lines inside sub-assemblies
