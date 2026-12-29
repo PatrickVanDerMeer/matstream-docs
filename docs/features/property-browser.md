@@ -64,6 +64,18 @@ The result tells you what actually happened — for example *Saved 12 of 15. Ski
 
 ---
 
+## Inherited assembly lines
+
+An inherited line in Explorer is shared with the Library. When you change a value on the **Occurrence** tab, MatStream first makes a **project copy** of the line and saves the value there, so the Library stays as it is. The pane then shows the copy.
+
+With several lines selected, each inherited line gets its own copy. Lines that are skipped, fail or already have that value are not copied.
+
+The **Definition** tab is different: it changes the Library item itself, for everyone who uses it.
+
+See [Changing an inherited line](explorer.md#changing-an-inherited-line).
+
+---
+
 ## What a batch edit does not do
 
 - It does not bypass the lifecycle. Locked entities are skipped and reported.

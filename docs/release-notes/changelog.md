@@ -2,6 +2,12 @@
 
 ## December 2026
 
+- **Changing an inherited line no longer changes the Library:** editing a value or thumbnail of an inherited
+  assembly line in Explorer's right-hand pane now makes a project copy first. Before, it changed the shared
+  Library line. Values changed that way earlier are still on the Library line, so check lines you edited.
+  Project copies can now also be made in workspaces that require unique names. See
+  [Changing an inherited line](../features/explorer.md#changing-an-inherited-line).
+
 - **Workspace data settings moved to Manage:** the company Owner now sets whether the AI may use workspace
   data, and the record limit, once for all workspaces under **Settings → AI**. The workspace settings
   for these are gone, and both start at their defaults (allowed, 25 records).

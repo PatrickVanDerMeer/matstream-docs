@@ -108,17 +108,21 @@ An administrator controls expansion with **Suppress children in Explorer** on th
 
 ### Bills of materials appear when you expand
 
-When an entity in the Explorer is linked to a Library definition that has a BOM, **expanding it materialises that BOM into the tree**. Each BOM line becomes a real entity in the project — with its own lifecycle, properties and history — rather than a read-only preview of the library structure.
+A Library item that has a bill of materials (BOM) shows its parts when you expand it in Explorer. You do not have to add them yourself. These rows are called **inherited lines**.
 
-This happens on first expand and needs no action from you. Rows created this way are marked as **inherited**, showing they came from the definition's BOM rather than being placed by hand.
+An inherited line is **not a separate copy**. It is the same line you see in the Library, shown inside your project. So:
 
-It matters because those rows are what procurement acts on: an engineer expands an assembly, selects a part, and moves it to *Ready for Procurement*. Until the assembly has been expanded at least once, its parts do not exist as individual entities and cannot be actioned separately.
+- A change to the line in the Library also shows in your project.
+- Every project that uses the same assembly shows the same line.
+- If the assembly is set to a fixed version in your project, you keep seeing the lines of that version.
 
-If a line is later removed from the Library BOM but the project entity has already been ordered against, the row is kept and flagged as **orphaned** rather than deleted, so procurement history is not lost.
+When you change something on an inherited line in your project, MatStream first makes a **project copy** of that line and changes the copy. See [Changing an inherited line](#changing-an-inherited-line).
+
+If a line is removed from the Library BOM, it also disappears from projects that follow the latest version. Projects that use a fixed version keep the row. A project copy stays in the project.
 
 ### Linking entities
 
-Entities can be linked to definitions (Library entities) via drag-and-drop or the **Link Definition** context action, which opens `EntityDefinitionSearchDialog`. If a version conflict is detected on link, `DefinitionLinkOverrideDialog` offers resolution options.
+Entities can be linked to definitions (Library entities) via drag-and-drop or the **Link Definition** context action, which opens `EntityDefinitionSearchDialog`. If your item already has property values that differ from the Library item's values, MatStream shows both and lets you choose, per property, whether to use the Library value.
 
 ### Move an item to another folder
 
@@ -138,13 +142,56 @@ Select a Project row in the tree and choose **Delete** to open the **Delete proj
 
 See [Project-specific items](library.md#project-specific-items) for how items become project-owned.
 
-### Editing nested inherited assembly lines
+### Changing an inherited line
 
-Editing or revising an inherited assembly line creates a project-specific copy. For a nested line, MatStream also creates any containing assembly copies that are needed, from the top down, and reuses copies already created for that placement. Shared Library rows and other project placements keep their original data.
+You can give a line a different value in one project, for example another position number or a serial number, without changing the Library.
 
-The complete ancestor chain is created in one transaction. Source visibility and parent modification permissions apply at each level, including the lifecycle state of a newly copied parent. A denied permission, stale followed version, invalid pin, cycle, or failed write rolls back the whole chain. Copies preserve the resolved source-line version, properties, revision, lifecycle, quantity, unit, order and part-version reference rule.
+**How it works**
 
-If the same shared row resolves to several project placements, MatStream asks you to create the containing assembly copy in the intended project first. Refresh Explorer and select its inherited child again. It will not choose a project automatically. A containing copy that has been retargeted or moved out of the project must also be refreshed and selected in its current placement.
+1. Expand the assembly in your project and select the line.
+2. Change the value, for example by double-clicking it in the right-hand pane, and click **Save**.
+3. MatStream makes a project copy of the line, saves your value on the copy and selects the copy.
+
+The line now shows **project copy** next to its name. The Library line and other projects do not change.
+
+**These changes make a project copy**
+
+- Changing a value or thumbnail on the **Occurrence** tab of the right-hand pane, also for several selected lines at once
+- Saving the line in the edit dialog (double-click the line, or **Rename**)
+- Changing its lifecycle state
+- Changing its revision
+- Releasing it for production or procurement
+
+No copy is made when you only look at a line, when you save a value that is the same as before, or when the save is refused.
+
+!!! warning "These actions do not make a copy first"
+    **Quantity and unit** in the ribbon, **Change category** and **Change lifecycle** work on the line itself. On an inherited line that is the shared Library line, so the change shows in every project that uses it. To change only your project, first change a value so that the line shows **project copy**, then use the action on the copy.
+
+    Changes on the **Definition** tab always change the Library item itself, for everyone.
+
+**After a line has a project copy**
+
+- The copy keeps its own values. Later changes to the Library line **do not** appear on the copy, not even for values you never changed.
+- Changing the copy again changes the same copy. No second copy is made.
+- Quantity and unit can be changed on the copy.
+- Each placement of an assembly gets its own copy. If the same assembly is in a project twice, changing a line under one does not change the other.
+- There is no button to turn a copy back into an inherited line.
+
+**Common questions**
+
+| Question | Answer |
+|---|---|
+| I changed a value in my project. Did the Library change? | No, if the line shows **project copy**. |
+| I changed the Library. Why does one project still show the old value? | That line has a project copy. Change the value on the copy too. |
+| How do I change it for all projects? | Change the line in the Library. Lines that already have a project copy keep their own values. |
+| Why can't I change the quantity in the right-hand pane? | Quantity can't be edited there on an inherited line. Change another value first to make the copy. |
+| Why was my change refused? | You need permission to change the line and the assembly above it, and their lifecycle states must allow changes. Nothing is copied when a change is refused. |
+
+#### Lines inside sub-assemblies
+
+For a line several levels deep, MatStream also copies the assemblies above it where needed, and reuses copies that already exist. If a step is not allowed, nothing is copied.
+
+Sometimes MatStream cannot tell which project placement you mean, because the same line appears in more than one. It then asks you to make a copy of the assembly above it first. Change a value on that assembly in the right project, refresh Explorer, and select the line again.
 
 ### Deleting an assembly placement that has project copies
 
