@@ -254,6 +254,8 @@ Open the main window — the **Activity** tab shows the command and its outcome.
 
 The User connection exposes a local status service on `http://127.0.0.1:38610/` (the separate Worker connection uses port `38611`) and, where supported, IPv6 loopback `::1` on the same port. The browser uses it to detect Connect and its active connection. The JSON response contains `app`, `loggedIn`, `userEmail`, `workspaceSlug`, `workspaceId`, and `workspaceName`. In User login mode, a status request also attempts to refresh an expired access token. In API-key mode, `loggedIn` indicates a configured key connection; `userEmail` is empty and there is no general bearer session. It does not prove that any particular user may publish.
 
+Only the MatStream web app (`https://app.matstream.com`) and a web app running on the same computer (`localhost`) can read this status. Other websites are refused. There is nothing to configure.
+
 This endpoint reports status; it does not publish or check files in. It starts in the normal application startup path; a fresh launch directly with a publish command does not start this service in the current implementation. If the browser cannot detect an otherwise running Connect, inspect the log for a port-binding error and try a normal restart. A successful status response does not prove that a specific checkout or publish succeeded.
 
 ## Known limitations and recovery guidance

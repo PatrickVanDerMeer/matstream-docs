@@ -2,6 +2,9 @@
 
 ## December 2026
 
+- **MatStream Connect status is private:** only the MatStream web app, and a web app running on the same
+  computer, can now see whether Connect is signed in, and as whom. Other websites are refused. There is
+  nothing to configure.
 - **Workspace data settings moved to Manage:** the company Owner now sets whether the AI may use workspace
   data, and the record limit, once for all workspaces under **Settings → AI**. The workspace settings
   for these are gone, and both start at their defaults (allowed, 25 records).
