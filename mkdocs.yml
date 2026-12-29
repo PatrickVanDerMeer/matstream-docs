@@ -115,7 +115,7 @@ nav:
     - Print Templates:
       - Managing templates: admin/print-templates-admin.md
       - Authoring Word & Excel templates: admin/print-templates-authoring.md
-  - Core features:
+  - Building blocks:
     - Entities: entities/overview.md
     - Properties: entities/properties.md
     - Revisions: entities/revisions.md
