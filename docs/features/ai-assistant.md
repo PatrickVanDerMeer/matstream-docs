@@ -18,7 +18,7 @@ If a company key stops working, for example because it was revoked or has no cre
 
 The AI button requires the `ai.use` grant and AI must be enabled on the server. The system Administrators group has every grant; ordinary role groups need this grant assigned deliberately by an administrator.
 
-Click the floating **MatStream AI** button to open the chat panel. Ask a question and press Enter or Send. Close and reopen the panel to continue while the same panel instance remains loaded. Use **Clear conversation** to start again. Do not rely on the conversation surviving a browser reload or a new session.
+Click the floating **MatStream AI** button to open the chat panel. Drag its top bar to move it, or drag an edge or corner to resize it; this browser remembers both. Ask a question and press Enter or Send. Close and reopen the panel to continue while the same panel instance remains loaded. Use **Clear conversation** to start again. Do not rely on the conversation surviving a browser reload or a new session.
 
 ## What the assistant can answer
 
