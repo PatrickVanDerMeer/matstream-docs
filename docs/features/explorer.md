@@ -108,17 +108,21 @@ An administrator controls expansion with **Suppress children in Explorer** on th
 
 ### Bills of materials appear when you expand
 
-When an entity in the Explorer is linked to a Library definition that has a BOM, **expanding it materialises that BOM into the tree**. Each BOM line becomes a real entity in the project — with its own lifecycle, properties and history — rather than a read-only preview of the library structure.
+A Library item that has a bill of materials (BOM) shows its parts when you expand it in Explorer. You do not have to add them yourself. These rows are called **inherited lines**.
 
-This happens on first expand and needs no action from you. Rows created this way are marked as **inherited**, showing they came from the definition's BOM rather than being placed by hand.
+An inherited line is **not a separate copy**. It is the same line you see in the Library, shown inside your project. So:
 
-It matters because those rows are what procurement acts on: an engineer expands an assembly, selects a part, and moves it to *Ready for Procurement*. Until the assembly has been expanded at least once, its parts do not exist as individual entities and cannot be actioned separately.
+- A change to the line in the Library also shows in your project.
+- Every project that uses the same assembly shows the same line.
+- If the assembly is set to a fixed version in your project, you keep seeing the lines of that version.
 
-If a line is later removed from the Library BOM but the project entity has already been ordered against, the row is kept and flagged as **orphaned** rather than deleted, so procurement history is not lost.
+When you change something on an inherited line in your project, MatStream first makes a **project copy** of that line and changes the copy. See [Changing an inherited line](#changing-an-inherited-line).
+
+If a line is removed from the Library BOM, it also disappears from projects that follow the latest version. Projects that use a fixed version keep the row. A project copy stays in the project.
 
 ### Linking entities
 
-Entities can be linked to definitions (Library entities) via drag-and-drop or the **Link Definition** context action, which opens `EntityDefinitionSearchDialog`. If a version conflict is detected on link, `DefinitionLinkOverrideDialog` offers resolution options.
+Entities can be linked to definitions (Library entities) via drag-and-drop or the **Link Definition** context action, which opens `EntityDefinitionSearchDialog`. If your item already has property values that differ from the Library item's values, MatStream shows both and lets you choose, per property, whether to use the Library value.
 
 ### Move an item to another folder
 
@@ -138,17 +142,99 @@ Select a Project row in the tree and choose **Delete** to open the **Delete proj
 
 See [Project-specific items](library.md#project-specific-items) for how items become project-owned.
 
-### Editing nested inherited assembly lines
+### Changing an inherited line
 
-Editing or revising an inherited assembly line creates a project-specific copy. For a nested line, MatStream also creates any containing assembly copies that are needed, from the top down, and reuses copies already created for that placement. Shared Library rows and other project placements keep their original data.
+You can give a line a different value in one project, for example another position number or a serial number, without changing the Library.
 
-The complete ancestor chain is created in one transaction. Source visibility and parent modification permissions apply at each level, including the lifecycle state of a newly copied parent. A denied permission, stale followed version, invalid pin, cycle, or failed write rolls back the whole chain. Copies preserve the resolved source-line version, properties, revision, lifecycle, quantity, unit, order and part-version reference rule.
+**How it works**
 
-If the same shared row resolves to several project placements, MatStream asks you to create the containing assembly copy in the intended project first. Refresh Explorer and select its inherited child again. It will not choose a project automatically. A containing copy that has been retargeted or moved out of the project must also be refreshed and selected in its current placement.
+1. Expand the assembly in your project and select the line.
+2. Change the value, for example by double-clicking it in the right-hand pane, and click **Save**.
+3. MatStream makes a project copy of the line, saves your value on the copy and selects the copy.
+
+The line now shows **project copy** next to its name. The Library line and other projects do not change.
+
+**These changes make a project copy**
+
+- Changing a value or thumbnail on the **Occurrence** tab of the right-hand pane, also for several selected lines at once
+- Saving the line in the edit dialog (double-click the line, or **Rename**)
+- **Quantity and unit** in the ribbon
+- Changing its lifecycle state, or **Change lifecycle**
+- **Change category**
+- Changing its revision
+- **Link Definition** or **Unlink Definition**
+- Releasing it for production or procurement
+
+No copy is made when you only look at a line, when you save a value that is the same as before, or when the save is refused.
+
+!!! warning "What still changes the Library"
+    Changes on the **Definition** tab always change the Library item itself, for everyone.
+
+**You cannot delete an inherited line.** It belongs to the Library assembly, so **Delete** shows a message and nothing is removed. Making a project copy first is not a way to leave the part out of a project. To remove the line for everyone, edit the assembly in the Library.
+
+!!! tip "Leaving an option out of one project"
+    You cannot delete an inherited line, but you can replace it:
+
+    1. Once, create an item in the Library called **Option not selected**, with nothing under it.
+    2. In the project, right-click the line and choose **Link Definition**.
+    3. Pick **Option not selected**, then close the window.
+    4. Rename the line to **Option not selected**, so nobody mistakes it for the old part.
+
+    Only this project changes. The line stays visible, so people can see the option was left out on purpose.
+
+    It is still a real line: it keeps its quantity and position number. Check that it is not ordered by mistake.
+
+**Getting the original line back**
+
+Delete the project copy. The Library line appears again, as it is in the Library now, and follows the Library again. Changes you made on the copy are lost.
+
+MatStream asks you to review the references. Tick **Remove linked occurrences for the selected items**, then choose **Delete**. You need the permission to delete items that are in use. If you do not have it, ask an administrator.
+
+Linking the original part again is not the same: the line then stays a project copy and no longer follows the Library.
+
+**Released and ordered lines cannot be deleted**
+
+Nobody can delete these lines, also not an administrator:
+
+- A **released** line: its state is a final state, such as **Released** or **Obsolete**.
+- An **ordered** line: a purchase requirement was made from it.
+
+MatStream shows a message that says which of the two applies.
+
+When you delete a **whole assembly**, such lines can only be set to **Keep in folder**. They move to the folder that contains the assembly.
+
+To delete a released line, first change its state back with **Change State**, if the lifecycle allows it. A line with a purchase requirement can only be deleted once that requirement no longer uses it.
+
+**After a line has a project copy**
+
+- The copy keeps its own values. Later changes to the Library line **do not** appear on the copy, not even for values you never changed.
+- Changing the copy again changes the same copy. No second copy is made.
+- On the copy you can also change quantity and unit in the right-hand pane.
+- Each placement of an assembly gets its own copy. If the same assembly is in a project twice, changing a line under one does not change the other.
+- There is no button to turn a copy back into an inherited line.
+
+**Common questions**
+
+| Question | Answer |
+|---|---|
+| I changed a value in my project. Did the Library change? | No, if the line shows **project copy**. |
+| I changed the Library. Why does one project still show the old value? | That line has a project copy. Change the value on the copy too. |
+| How do I change it for all projects? | Change the line in the Library. Lines that already have a project copy keep their own values. |
+| How do I change the quantity of an inherited line? | Select the line and use **Quantity and unit** in the ribbon. The right-hand pane only allows it after the line has a project copy. |
+| Can I remove a part from the assembly in one project only? | Not by deleting it. Replace it with an **Option not selected** item using **Link Definition**. |
+| How do I undo a replaced line? | Delete the project copy. The Library line comes back. |
+| Can a released or ordered line be deleted? | No, by nobody. When you delete its assembly, the line is kept in the folder. |
+| Why was my change refused? | You need permission to change the line and the assembly above it, and their lifecycle states must allow changes. Nothing is copied when a change is refused. |
+
+#### Lines inside sub-assemblies
+
+For a line several levels deep, MatStream also copies the assemblies above it where needed, and reuses copies that already exist. If a step is not allowed, nothing is copied.
+
+Sometimes MatStream cannot tell which project placement you mean, because the same line appears in more than one. It then asks you to make a copy of the assembly above it first. Change a value on that assembly in the right project, refresh Explorer, and select the line again.
 
 ### Deleting an assembly placement that has project copies
 
-When you delete an assembly placement whose BOM lines were copied into the project, the **Delete assembly occurrence** dialog lists each project-specific copy with its lifecycle state and any material requirement or order that covers it. For each copy choose **Keep in folder** — it moves to the folder that contains the assembly — or **Delete**. A copy that cannot be deleted can only be kept. **Keep all** and **Delete eligible** set every row at once; **Delete assembly** completes the deletion.
+When you delete an assembly placement whose BOM lines were copied into the project, the **Delete assembly occurrence** dialog lists each project-specific copy with its lifecycle state and any material requirement or order that covers it. For each copy choose **Keep in folder** — it moves to the folder that contains the assembly — or **Delete**. A [released or ordered line](#changing-an-inherited-line) cannot be deleted and can only be kept. **Keep all** and **Delete eligible** set every row at once; **Delete assembly** completes the deletion.
 
 If there are no project copies, a plain confirmation is shown instead.
 
