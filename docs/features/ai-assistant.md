@@ -18,7 +18,7 @@ If a company key stops working, for example because it was revoked or has no cre
 
 The AI button requires the `ai.use` grant and AI must be enabled on the server. The system Administrators group has every grant; ordinary role groups need this grant assigned deliberately by an administrator.
 
-Click the floating **MatStream AI** button to open the chat panel. Ask a question and press Enter or Send. Close and reopen the panel to continue while the same panel instance remains loaded. Use **Clear conversation** to start again. Do not rely on the conversation surviving a browser reload or a new session.
+Click the floating **MatStream AI** button to open the chat panel. Drag its top bar to move it, or drag an edge or corner to resize it; this browser remembers both. Ask a question and press Enter or Send. Close and reopen the panel to continue while the same panel instance remains loaded. Use **Clear conversation** to start again. Do not rely on the conversation surviving a browser reload or a new session.
 
 ## What the assistant can answer
 
@@ -33,7 +33,14 @@ The assistant retrieves relevant sections of the help and uses those sections to
 
 ## Screen context
 
-The application can supply the current help page and component name. When supplied, a hint such as *I know you are working in Import Definitions* appears in the empty chat. This context helps find the right documentation. A current entity ID can also identify the entity for a version-history query; the server still checks your access before reading its records.
+The assistant knows which screen you are on, for example Explorer, Library or **Configuration > Categories**. It reads this each time you send a question, so you can leave the chat open while you move around. In the user and group dialogs it also knows which dialog is open.
+
+It uses this to find the right help and to guide you:
+
+- If what you ask for is done on another screen, it tells you which screen to open.
+- If your question can mean two things, it asks which one you mean. Asked on Categories, "How do I create a new folder?" can mean a folder in [Explorer](explorer.md), or a new category of the [Folder family](../admin/categories.md).
+
+An empty chat shows the screen, for example *I know you are working in Explorer*. The assistant does not see what is on the screen or what you have selected.
 
 ## Workspace instructions
 
