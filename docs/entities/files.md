@@ -18,6 +18,17 @@ When a full filename matches exactly one existing document in the destination fo
 
 Library uses the same review and comparison flow. Drop files into the empty area of Library results, onto an enabled Definition category in **Category Filter** that allows direct file attachments, or use a category's **Add from files** action. Category drops select that category for new files. Family headings and categories without direct file support reject drops. A unique full-filename match in Library selects the existing definition's category. New files dropped into empty Library space require you to select a category. Multiple matches require a category choice. Nothing is uploaded until you click **Upload**, and unchanged files do not create a version.
 
+### Add a new version by dropping a file
+
+1. Drag one file from Windows onto the item with the **same name**, in the Explorer list or in the Library results.
+2. Click **Add version** to confirm. Nothing is uploaded until you do.
+
+If the file has a different name, MatStream warns you and shows both names. You can still add it; the item keeps its own name.
+
+MatStream does not ask when you cannot change the item, for example because of your rights, its state or a check-out. It tells you instead. Several files cannot be dropped on one item.
+
+<!-- AI: Only rows that already have a stored file accept the drop. A file name that differs from the item name (case ignored) gets a warning and can still be added. Needs the file upload and entity update rights. Before asking, the screen checks whether the user may edit the item and whether the file is checked out; the server checks rights and state again on upload. Identical content adds no version. Explorer folders that cannot receive dropped files, such as filter folders, also refuse this. -->
+
 A new version can inherit its stored file until it is replaced. Historical versions keep their version-specific references, subject to guarded version purge and other retention controls. Check category version policy before assuming a save creates a separate snapshot.
 
 ---
