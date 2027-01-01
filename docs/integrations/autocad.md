@@ -103,6 +103,45 @@ The tags follow the Library drawing by themselves. As soon as you change somethi
 
 <!-- AI: Until a project line exists the tag rows are inherited from the Library drawing and nothing is stored in the project. The first change to a tag row creates the line under the placed drawing, which refers to the Library tag through the Source Tag property and inherits Tag Number and Function. The placed drawing must be inside exactly one project. A released line keeps the values of the tag version it was made from. Publishing creates no project lines, material requirements or demand. -->
 
+### Assign tags to items
+
+A tag on the P&ID does not say which model you are going to buy. In your project you assign each tag to the item that covers it, on that item's **Assigned Tags** tab.
+
+1. In Explorer, select the item in your project.
+2. Open the **Assigned Tags** tab below the list. If you do not see it, click the gear at the right of the tabs and tick **Assigned Tags**.
+3. Choose **Add**.
+4. Tick the tags this item covers, and choose **Add**.
+
+The tags now show under the item in Explorer. To see them in one column, add the **Tags** column to the list. A tag can be on one item only.
+
+<!-- AI: The Assigned Tags tab is installed for items by the AutoCAD drawings option in MatStream Manage. Tags can be assigned to a row inside a project only, and the P&ID must be placed in that project. A tag cannot be assigned to another tag. Assigning makes a project line for the tag, and for the item when its row was still inherited. It needs permission to change the row; a released row gets a new version. The number of tags is not checked against the quantity of the item. -->
+
+### Find the tag you need
+
+The **Add** window lists the tags in your project that are not assigned yet. Type in **Search** to narrow the list.
+
+- **Look in** shows where the tags come from. It starts as the whole project.
+- Choose **Edit filter** to look in certain folders only, with **Browse…**, or to list certain **Entity categories** only. Choose **Save filter**. MatStream remembers this for you, for each project.
+- Tick **Show assigned tags** if you miss a tag. The **Assigned to** column shows which item has it.
+
+A tag that is already assigned cannot be ticked. To move it, go to that item, remove the tag there, and add it to the right item.
+
+<!-- AI: Only folders inside the project can be chosen. A folder counts when the P&ID, or the tag's own project line, is somewhere below it. With no category ticked all tag categories are listed. Search also looks in Assigned to, which shows the item name with its folder in brackets. -->
+
+### Remove a tag
+
+On the **Assigned Tags** tab, tick the tag and choose **Remove**. The tag is removed straight away. It stays in the project with its values, and you can assign it again.
+
+<!-- AI: A tag row shown under its item cannot be deleted there. Remove it on the Assigned Tags tab, or delete the tag under its P&ID. -->
+
+### Serial numbers and other details
+
+Each tag has its own values, such as **Serial Number**. Select the tag under its item and fill in the value under **User Properties**.
+
+To see these values on the **Assigned Tags** tab, choose the columns button at the top right of the list and tick them. Right-click a column header to set **Conditional formatting**, for example to colour an empty serial number.
+
+<!-- AI: The column chooser offers the properties assigned to the tag categories, and Ordered Qty. The chosen columns are remembered for each user. A conditional formatting rule applies to everyone in the workspace. Ordered Qty is shown on the tag, not added to the item that covers it. -->
+
 ### Check for differences
 
 Add the **Compliance** column in Explorer to see which project lines no longer agree with the P&ID:
