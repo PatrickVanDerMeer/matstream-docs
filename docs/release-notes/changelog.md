@@ -1,5 +1,16 @@
 # Changelog
 
+## January 2027
+
+- **Conditional formatting:** color cells that need attention, such as overdue dates. Right-click a
+  column header, choose **Column settings** and open the **Conditional Formatting** tab. You can set a
+  background color, a text color, bold and italic. Administrators set the rules and everyone in the
+  workspace sees them. See
+  [Conditional formatting](../features/grid-defaults.md#conditional-formatting).
+- **Color picker:** the preview is gone, and **Default color** returns a color to normal.
+
+<!-- AI: Conditional formatting works in Explorer, Inventory, Purchasing, Library, the Uses tab, search results and the Document Control register, not in History or Where Used. Rules are kept per screen and column, and in Explorer, Inventory and Purchasing also per folder category. The color picker is the same one used for category colors. -->
+
 ## December 2026
 
 - **Released and ordered lines can no longer be deleted**, not even by an administrator. When you

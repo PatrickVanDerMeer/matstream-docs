@@ -27,10 +27,76 @@ The consequence worth knowing: **changing the workspace default does not disturb
 | Filters and grouping | |
 | Frozen columns | |
 | Number and date formats | |
-| Conditional formatting | |
 | Splitter pane sizes and panel visibility | |
 
+[Conditional formatting](#conditional-formatting) is not part of your layout: it is shared by everyone in the workspace.
+
 Layouts store only what is actually shown, so a saved layout stays small and does not carry every property definition in the workspace along with it.
+
+---
+
+## Conditional formatting
+
+Conditional formatting colors a cell when its value meets a condition. Use it to make late dates, missing values or differences stand out. You can set a background color and a text color, and make the text **bold** or *italic*.
+
+Unlike your column layout, these rules are **shared**: everyone in the workspace sees the same colors. Only administrators who may change workspace settings can add or change rules. Everyone else can look at them.
+
+### Add a rule
+
+1. Right-click the column header and choose **Column settings**.
+2. Open the **Conditional Formatting** tab.
+3. Select **Add rule**.
+4. Choose a condition, and fill in a value if the condition asks for one.
+5. Choose a **Background** color, a **Text** color, **B** (bold), **I** (italic), or a combination of these.
+6. Select **Save & Close**.
+
+To keep the normal color, choose **Default color** in the color window and select **OK**. A rule must change at least one thing.
+
+You can add more than one rule to a column. MatStream tries them from top to bottom and uses the **first** one that matches, so put the most important rule at the top. Use the arrows to change the order, and the trash button to delete a rule.
+
+Colleagues see a new or changed rule after they reload MatStream.
+
+<!-- AI: Rules are stored in tbl_WorkspaceSetting, one row per workspace with WS_Key "grids:column-formats". WS_Value is JSON: grid layout key, then column field (property columns are "pd_" followed by the property ID), then the list of rules. Saving requires the AdminWorkspaceSettings permission; reading does not. Colors are theme color variables such as var(--app-cat-red), so they follow light and dark themes; the background is a 30% tint of the color. -->
+
+### Conditions
+
+The conditions depend on the kind of column.
+
+| Column | Conditions |
+|---|---|
+| Date | is overdue, is before today, is after today, is within the next … days, equals, is before, is after, is between, is empty, is not empty |
+| Number | equals, does not equal, is greater than, is at least, is less than, is at most, is between, is empty, is not empty |
+| Yes/No | equals |
+| Text | equals, does not equal, contains, starts with, ends with, is empty, is not empty |
+
+Text conditions ignore capital letters. **Is within the next … days** includes today and the last day of the period.
+
+**Is overdue** means the date is before today **and** the work is not finished:
+
+- In most grids, an item is finished when it is in a final lifecycle state, such as released. A released item with an old date is therefore not colored.
+- In the Document Control register, the forecast submission date is only overdue while the document has not been submitted. The return deadline is only overdue while the return is still open. Other columns there are never overdue.
+
+Use **is before today** if you want to color every past date, finished or not.
+
+<!-- AI: Condition numbers in the stored JSON (field "Op"): 0 equals, 1 does not equal, 2 contains, 3 starts with, 4 ends with, 5 greater than or after, 6 at least, 7 less than or before, 8 at most, 9 between, 10 empty, 11 not empty, 12 before today, 13 after today, 14 within the next days, 15 overdue. Rows are marked finished when the item version is in a lifecycle state flagged as final. -->
+
+### Where rules apply
+
+A rule belongs to one column on one screen. A rule you add in one place does not show in another place.
+
+| Screen | A rule applies to |
+|---|---|
+| Explorer, Inventory and Purchasing | That column in folders of the same folder category |
+| Library | That column in the Library |
+| Uses tab | That column on that tab |
+| Document Control register | That column, on all three views of the register |
+| Search results | That column in that search window |
+
+For example, a rule on a date column in a project folder does not color the same column in an engineering folder or in the Library. Add the rule again where you need it. Filter folders and document channels in Explorer keep their own rules, just as they keep their own columns.
+
+The **History** and **Where Used** tabs have no conditional formatting.
+
+<!-- AI: The scope of a rule is the key under which the grid saves its column layout, for example "grids:ExplorerOnDemand:cat16872:layout" (Explorer, folder category 16872), "grids:InventoryOnDemand:cat123:layout" or "grids:DocumentControl.Register:layout". Rules are not inherited between scopes. This is different from the conditional formatting inside Word print templates, which is set in Word. -->
 
 ---
 
