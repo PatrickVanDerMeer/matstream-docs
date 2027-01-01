@@ -3,7 +3,7 @@
 ## January 2027
 
 - **Conditional formatting:** color cells that need attention, such as overdue dates. Right-click a
-  column header, choose **Column settings** and open the **Conditional Formatting** tab. You can set a
+  column header and choose **Conditional formatting**. You can set a
   background color, a text color, bold and italic. Administrators set the rules and everyone in the
   workspace sees them. See
   [Conditional formatting](../features/grid-defaults.md#conditional-formatting).

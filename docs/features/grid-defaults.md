@@ -43,12 +43,11 @@ Unlike your column layout, these rules are **shared**: everyone in the workspace
 
 ### Add a rule
 
-1. Right-click the column header and choose **Column settings**.
-2. Open the **Conditional Formatting** tab.
-3. Select **Add rule**.
-4. Choose a condition, and fill in a value if the condition asks for one.
-5. Choose a **Background** color, a **Text** color, **B** (bold), **I** (italic), or a combination of these.
-6. Select **Save & Close**.
+1. Right-click the column header and choose **Conditional formatting**. You can also choose **Column settings** and open the **Conditional Formatting** tab.
+2. Select **Add rule**.
+3. Choose a condition, and fill in a value if the condition asks for one.
+4. Choose a **Background** color, a **Text** color, **B** (bold), **I** (italic), or a combination of these.
+5. Select **Save & Close**.
 
 To keep the normal color, choose **Default color** in the color window and select **OK**. A rule must change at least one thing.
 
