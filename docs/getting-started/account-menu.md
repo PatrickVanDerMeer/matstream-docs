@@ -61,8 +61,23 @@ The same complexity rules apply as at sign-up. If you have forgotten your passwo
 
 ### Workspace Settings tab
 
+- **Keep pages open in tabs.** On unless you turn it off. See [Page tabs](#page-tabs). Changing it reloads the page.
 - **Open attached PDF on double-click instead of item details.** Items without an attached PDF open their details as usual, and **Open details** stays available from the menus. Administrators with the workspace-settings grant also see **Use this choice as the workspace default**; people who have already made their own choice keep it.
 - **Import** and **Export** buttons are present, but in the current release they do not transfer your settings: Export writes a file with an empty settings list and Import only checks that the file is valid JSON. To keep your grid layouts, use the per-grid options in [Grids, columns & defaults](../features/grid-defaults.md).
+
+---
+
+## Page tabs
+
+**Explorer**, **Library**, **Document Control** and **Configuration** stay open as tabs at the bottom of the screen, next to your workspace name.
+
+- Click a tab, or the page in the left sidebar, to go back to it. It is as you left it.
+- Click the **×** on a tab to close the page. Closing the page you are on takes you to the page you used before, or to **Home**.
+- An **\*** after a name means the page has unsaved changes, for example in **System Settings**. Closing that tab asks you to save or discard them.
+
+To work without tabs, open **Settings**, choose the **Workspace Settings** tab and clear **Keep pages open in tabs**.
+
+<!-- AI: Stored per workspace user as UI.PageTabs, default on. Open tabs are not remembered after a browser reload or a workspace switch. Only Explorer, Library, Document Control and Configuration get a tab; other pages open as usual. The * currently appears only for unsaved System Settings, the other three pages save directly or through their own dialogs. -->
 
 ---
 
