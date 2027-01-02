@@ -1,18 +1,12 @@
 # Vendor Documents
 
-Collect the drawings, manuals, certificates and other documents a supplier must deliver with purchased goods or services. In MatStream these are **Required Vendor Documents (RVDs)**.
+Collect drawings, certificates and manuals that suppliers must provide. Each **Required Vendor Document (RVD)** belongs to an order-line requirement; uploading a file and accepting it are separate steps.
 
-Each requirement has its own row under a Purchase Order line, where the supplier uploads the file and you accept or reject it.
+1. [Set the required documents](../vendor-set-requirements.md).
+2. [Share the Purchase Order](../vendor-share-order.md).
+3. [Upload through the supplier portal or MatStream](../vendor-upload.md).
+4. [Use Supplier Documents to review and follow up](../vendor-review.md).
 
-## Workflow steps
+Install **Purchasing configuration** before this walkthrough. Document Control alone does not create purchase orders or supplier requirements. An issued PO with required document rows is needed before the Supplier Documents overview has something to list.
 
-1. **Project team — [Set the required documents](../vendor-set-requirements.md).** Define what the supplier must provide for each item.
-2. **Purchasing — [Share the order with the supplier](../vendor-share-order.md).** Invite the supplier to the portal for this Purchase Order.
-3. **Supplier — [Upload the documents](../vendor-upload.md).** Upload a file to each required document.
-4. **Quality — [Review and follow up](../vendor-review.md).** Accept or reject each file and chase what is still missing.
-
-## What stays visible
-
-Each Purchase Order line shows which documents are missing, awaiting acceptance, rejected or complete. Receiving the goods and accepting their documents are recorded separately.
-
-Your workspace administrator can change field names and approval steps. Use the names and actions shown in your workspace.
+Receiving goods and accepting their documentation remain separate. Earlier submitted files and decisions remain available when a replacement is required.

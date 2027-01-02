@@ -1,24 +1,18 @@
 # Engineering Documents
 
-<div class="workflow-setup-note">
-Based on <strong>Manage → Set up workspace → Document Control → Document Control Configuration</strong>, which sets up controlled documents, distribution channels, transmittals and response tracking.
-</div>
+Follow an outgoing document from its reservation to the client's returned comments and a corrected revision.
 
-Follow the drawings and documents your team makes in a project from their first issue to the recipient's comments and an updated revision. Open the guide for the step you need, or follow the steps below from start to finish.
+1. [Set up Document Control](../setup.md).
+2. [Organise documents and set Owner](../organise-documents.md).
+3. [Add documents to a Distribution Channel](../distribution-channels.md).
+4. [Create the Document Index List](../document-index.md).
+5. [Release the documents](../release-documents.md).
+6. [Prepare a transmittal](../prepare-transmittal.md).
+7. [Transmit](../transmit-documents.md).
+8. [Share and review in the portal](../share-and-review.md).
+9. [Find the return and follow-up task](../record-returns.md).
+10. [Correct, revise and resubmit](../review-and-reissue.md).
 
-A **distribution channel** keeps together the documents and delivery details for a customer or an internal department, such as the workshop. A **transmittal** is the cover letter and record of the documents sent together.
+A Distribution Channel holds one recipient's document list and planning. A transmittal records one issued package. The project File Occurrence, Library document, channel membership, transmittal and review each have a separate role; opening one does not mean you are editing all the others.
 
-## Workflow steps
-
-1. **Project team — [Organise the project documents](../organise-documents.md).** Add the files to the project, give them clear descriptions and check their revisions.
-2. **Document Control — [Choose who receives the documents](../distribution-channels.md).** Set up a distribution channel, confirm its recipients and add the documents they need.
-3. **Document Control — [Prepare a transmittal](../prepare-transmittal.md).** Select the documents, explain why they are being sent and review the cover letter.
-4. **Document Control — [Transmit and send the package](../transmit-documents.md).** Check the submission dates, complete the required approvals and send the recorded issue to its recipients.
-5. **Document Control — [Record the recipient's response](../record-returns.md).** Record the response for each document and attach any returned files or comments.
-6. **Project team — [Review comments and reissue](../review-and-reissue.md).** Review the response, update the documents and send a new issue when needed.
-
-## What stays in the history
-
-The channel shows the current project documents. Each transmitted package keeps the exact document versions that were issued, together with its final cover letter. Updating a document later leaves the earlier issue and its returned comments available in the history.
-
-Your workspace administrator can change field names, response codes and approval steps. Use the names and actions shown in your workspace.
+Earlier issued packages keep their original documents and returns. New issues use the updated document without overwriting earlier evidence.

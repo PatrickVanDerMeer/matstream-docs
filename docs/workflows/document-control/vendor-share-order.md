@@ -1,15 +1,13 @@
 # Purchasing — Share the order with the supplier
 
-The supplier delivers documents through the portal for one Purchase Order.
+1. Check the RVD requirements on the intended Purchase Order lines.
+2. Check the supplier's **Vendor** and **Supplier Email** details.
+3. Use **Manage → Share** on the PO and review the expiry and invitation.
+4. Choose **Create link** and check the result.
+5. Issue the order through **Change State** and check the generated PO PDF.
 
-1. Check that the required document rows exist beneath the relevant Purchase Order lines.
-2. Place any drawings or specifications the supplier needs beneath the order or its lines.
-3. Complete **Vendor** and **Supplier Email**.
-4. Use **Share** on the Purchase Order, choose the expiry and click **Create link**.
-5. Issue the order and mail the PO PDF to the supplier.
+The supplier's portal provides **Purchase Order**, **Applicable Documents** and **Required Vendor Documents**. It does not provide general access to the workspace or Library. The PO's supplier-sharing rules differ from the responsible-reviewer form used for an outgoing transmittal.
 
-The supplier sees only this order and the documents beneath it, not your workspace or Library.
-
-See [Share a Purchase Order with a vendor](../vendor-purchase-order.md) for the full steps.
+For the complete PO sharing, issue and PDF prerequisites, see [Share a Purchase Order with a vendor](../vendor-purchase-order.md).
 
 Continue with [Upload the documents](vendor-upload.md).

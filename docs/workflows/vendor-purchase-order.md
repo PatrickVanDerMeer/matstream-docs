@@ -38,9 +38,9 @@ The vendor opens the printed URL or scans the QR code and signs in with the addr
 
 In the portal, the vendor can:
 
-- Open the shared Purchase Order and download its attached PO PDF.
-- Browse its lines and download the applicable documents placed beneath the shared order structure.
-- Open a required vendor document row and upload the requested file. A successful upload follows the existing required-document workflow, such as **Required → Submitted**.
+- Open **Purchase Order** and download its attached PO PDF.
+- Open **Applicable Documents** to download the drawings and specifications supplied with the order.
+- Open **Required Vendor Documents**, identify the intended requirement and order line, and upload the requested file. A successful upload follows the existing required-document workflow, such as **Required → Submitted**.
 
 The share does not provide access to the rest of the workspace or Library. Its visibility settings, group permissions, expiry, and revocation continue to apply after the PDF has been sent.
 
