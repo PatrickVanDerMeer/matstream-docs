@@ -114,7 +114,7 @@ A tag on the P&ID does not say which model you are going to buy. In your project
 
 The tags now show under the item in Explorer. To see them in one column, add the **Tags** column to the list. A tag can be on one item only.
 
-<!-- AI: The Assigned Tags tab is installed for items by the AutoCAD drawings option in MatStream Manage. Tags can be assigned to a row inside a project only, and the P&ID must be placed in that project. A tag cannot be assigned to another tag. Assigning makes a project line for the tag, and for the item when its row was still inherited. It needs permission to change the row; a released row gets a new version. The number of tags is not checked against the quantity of the item. -->
+<!-- AI: The Assigned Tags tab is installed for items by the AutoCAD drawings option in MatStream Manage. Tags can be assigned to a row inside a project only, and the P&ID must be placed in that project. A tag cannot be assigned to another tag. Assigning makes a project line for the tag, and for the item when its row was still inherited. It needs permission to change the row; a released row gets a new version. A different number of tags and pieces only gives a yellow Compliance warning. -->
 
 ### Find the tag you need
 
@@ -138,9 +138,11 @@ On the **Assigned Tags** tab, tick the tag and choose **Remove**. The tag is rem
 
 Each tag has its own values, such as **Serial Number**. Select the tag under its item and fill in the value under **User Properties**.
 
+**Is it already ordered?** The **Ordered Qty** column of the item in the list also counts what was ordered for its assigned tags. An item with quantity 2 and one ordered tag shows Ordered Qty 1.
+
 To see these values on the **Assigned Tags** tab, choose the columns button at the top right of the list and tick them. Right-click a column header to set **Conditional formatting**, for example to colour an empty serial number.
 
-<!-- AI: The column chooser offers the properties assigned to the tag categories, and Ordered Qty. The chosen columns are remembered for each user. A conditional formatting rule applies to everyone in the workspace. Ordered Qty is shown on the tag, not added to the item that covers it. -->
+<!-- AI: The column chooser offers the properties assigned to the tag categories, and Ordered Qty. The chosen columns are remembered for each user. A conditional formatting rule applies to everyone in the workspace. The Ordered Qty of the row that covers the tags includes what was ordered for those tags, plus anything ordered for the row itself. It is calculated each time, from purchase orders on requirements raised for the tag; a requirement without a purchase order does not count. Planning and new requirements do not yet subtract tags. -->
 
 ### Check for differences
 
