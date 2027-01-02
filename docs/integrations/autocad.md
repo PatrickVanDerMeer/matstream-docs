@@ -144,15 +144,13 @@ To see these values on the **Assigned Tags** tab, choose the columns button at t
 
 ### Check for differences
 
-Add the **Compliance** column in Explorer to see which project lines no longer agree with the P&ID:
+Add the **Compliance** column in Explorer to see which project lines no longer agree with the P&ID. It shows an icon. Point at the icon to read what is wrong. When you select such a line, **System Properties** shows the same icon on the **Compliance** line. Point at it to read the text.
 
-| Message | What it means |
+| Icon | What it means |
 |---|---|
-| Removed from P&ID | The tag is no longer on the drawing. The project line is kept. |
-| A value differs | The project line has its own value. |
-| Released value, and what the P&ID shows now | The drawing changed after the line was released. |
-| Item differs from the P&ID | The line has another item than the tag on the P&ID. |
+| Red | The tag was removed from the P&ID, or the line has another item than the tag on the P&ID. |
+| Yellow | A value differs, or the drawing changed after the line was released. |
 
-An empty cell means there is no difference.
+An empty cell means there is no difference. The icons only show a difference: they do not stop you from releasing or ordering.
 
-<!-- AI: The exact messages are "Removed from P&ID", "<property> differs: line <value>, P&ID <value>", "<property>: released <value>, P&ID now <value>" and "Item differs from the P&ID", prefixed with a warning sign. Compliance is a system column calculated when the list is loaded; it only reports and changes nothing. An item chosen on a project line is not a difference while the tag on the P&ID names no item. -->
+<!-- AI: The tooltip texts are "Removed from P&ID" and "Item differs from the P&ID" (red, blocking), "<property> differs: line <value>, P&ID <value>" and "<property>: released <value>, P&ID now <value>" (yellow, warning). With several differences the icon takes the most serious colour and the tooltip lists one per line. Compliance is a system column calculated when the list is loaded; it only reports and changes nothing. Its text, starting with a warning sign, is what filtering, export and conditional formatting use. An item chosen on a project line is not a difference while the tag on the P&ID names no item. -->
