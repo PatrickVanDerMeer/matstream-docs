@@ -1,5 +1,7 @@
 # Engineering — Select documents for a transmittal
 
+For the current channel-based Document Control setup, follow the [complete workflow](document-control/index.md). This page describes an additional configurable engineering workflow; its tab names, preparation states and explicit PDF-generation actions may differ from the standard walkthrough.
+
 Use **Project Documents** to choose the drawings and other files that belong in a project transmittal. The saved **Document Issue Lines** form its issue register.
 
 ## Select the documents

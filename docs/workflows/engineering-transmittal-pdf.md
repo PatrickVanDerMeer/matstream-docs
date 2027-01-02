@@ -1,5 +1,7 @@
 # Engineering — Generate and issue the transmittal PDF
 
+For the current channel-based Document Control setup, follow the [complete workflow](document-control/index.md). This page describes an additional configurable engineering workflow; its tab names, preparation states and explicit PDF-generation actions may differ from the standard walkthrough.
+
 The covering PDF records the Transmittal's saved details and selected document versions. Generate it after preparing the issue register, then inspect it before issuing the package.
 
 ## Prepare and generate the PDF

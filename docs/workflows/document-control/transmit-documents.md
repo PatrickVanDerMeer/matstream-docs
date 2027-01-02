@@ -1,29 +1,26 @@
 # Document Control — Transmit and send the package
 
-Transmitting records the issue and fixes the document versions included in it. Sending the package delivers that recorded issue to its recipients.
+**Transmitted** records what was issued. Sharing gives recipients access to that recorded package. Complete both when delivering through the portal.
 
-## Check the submission
+## Transmit
 
-1. Open the saved draft and review **Preview PDF**.
-2. Choose **Preview submission** to see the proposed submission date and response deadline.
-3. Read any warning about an earlier submission that is still awaiting a response. Check whether a response needs to be recorded before continuing.
-4. Open **Change State** and select **Transmitted**.
-5. Review the checks. Use **Show Children** when you need to see which document needs attention.
-6. Complete any required document approval or release, and resolve blocking messages.
-7. Apply the transition when the package is ready.
+1. Select the saved draft and open **Actions → Change State**.
+2. Select **Transmitted** for the transmittal.
+3. Use **Show Children** if you need to inspect documents and release dependencies.
+4. Review the selected rows, then **Apply**.
+5. If MatStream reports a problem, correct it and try again. A blocking check must not leave the transmittal partly transmitted.
+6. Check the result in **Check** and close the dialog after success.
 
-The response deadline follows the channel's return period and day-counting method. Counting starts on the day after submission.
+Submission checks run automatically during this transition. **Preview submission** is optional: use it to inspect proposed dates, versions and deadlines before transmitting. Opening it is not required for a valid submission.
 
 ## Check the recorded issue
 
-Open the transmittal and its final attached PDF. Check the **Submission Date**, the document list and the return deadlines.
+Open the transmittal and check **Actual Submission Date**, its issued document list and **Return Deadline**. Open the final covering PDF when available. If PDF creation is queued, refresh after processing finishes.
 
-The issued links now keep the document versions included at transmission. A later source-document change appears in the channel, while this transmittal continues to show what was issued.
+The deadline follows the channel's return period and day-counting method, starting on the day after submission. Later Library changes do not replace the exact versions recorded in this package.
 
-## Send it to the recipients
+For documents whose Submission Code requires a return, an **Awaiting Response** review is created now. It does not wait for the client to upload a response. Use **Awaiting Reviews** to follow what is outstanding.
 
-Use the delivery method available in your workspace. If you use MatStream sharing, review the named recipients, access choices and message before creating the share or sending invitations. You can review existing sharing records in **Collaboration**.
+<!-- AI: Use the normal numbering engine with the seeded project-prefixed Highest existing number scheme. ExpectedDocumentReviewService creates/reuses an expected review per issued context; retries must not duplicate it. Do not mutate earlier pins. A queued job is not proof of completed PDF generation: inspect saved output and failures. -->
 
-Recording a transmission and delivering it are separate actions. Complete both so the recipient receives the issue recorded in MatStream.
-
-Continue with [Record the recipient's response](record-returns.md).
+Continue with [Share the transmittal and review it in the portal](share-and-review.md).

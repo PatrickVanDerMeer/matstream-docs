@@ -1,22 +1,22 @@
 # Document Control — Prepare a transmittal
 
-A transmittal brings selected channel documents together with a cover letter. It records what you intend to send, who should receive it and the reason for sending it.
+A transmittal records documents sent together, with their covering letter. Creating the draft does not transmit or share it.
 
-## Create the draft
+1. Open **Client** under the project's **Document Control Folder**.
+2. Select the documents intended for this issue, for example the released Document Index.
+3. Choose **Create transmittal**.
+4. Check the generated number, project, Distribution Channel and recipient details.
+5. Check the submission planning, **Submitted by**, **Submitted via** and **Comments**.
+6. Open **Documents**. Confirm that only the intended documents are included, with the right descriptions, revisions and Submission Codes.
+7. Choose **Save & Close** to create the draft.
+8. Reopen it and use **Preview PDF** to read the covering letter if needed.
 
-1. Open the distribution channel and select the documents to send.
-2. Choose **Create transmittal**.
-3. Check the document list and its selection checkboxes. Include only the documents intended for this issue.
-4. Check the generated transmittal number and the project details.
-5. Review the recipient copied from the channel. Use the copy button beside the channel if you need to reload its recipient settings.
-6. Complete the transmittal date, **Submitted by**, **Submitted via** and **Message**. Review CC and BCC.
-7. Check each document's revision, description and **Submission Code**. The Submission Code comes from that document's channel details.
-8. Select the transmittal letter template and choose **Preview PDF**.
+Use the number generated in this workspace. It may differ from `P00001-TR-2026-0003.pdf`, used in an earlier walkthrough.
 
-## Review the cover letter
+Documents need a real file and the required release before transmission. A reserved document can appear in the index without being ready to send as an attachment.
 
-Read the preview as the recipient would. Check the transmittal number, address, contact, project details, message and document list. Correct anything that is missing or unclear, then save the draft.
+The draft follows its working document selection until transmission captures the issued versions. Check it again if a source changes during preparation.
 
-While the transmittal is **Draft**, its Submission Date is blank and shows **Not Submitted Yet**. The draft continues to follow the current source documents, so review it again if a document changes before transmission.
+<!-- AI: Channel transmittals link definitions and retain source occurrence/channel membership for traceability. Transmission pins the issued versions. Do not replace these with copied files or occurrence-only package references. New/edited dialogs show Save & Close; unchanged saved dialogs show Close. Preview submission is optional, not a prerequisite token to obtain manually. -->
 
 Continue with [Transmit and send the package](transmit-documents.md).

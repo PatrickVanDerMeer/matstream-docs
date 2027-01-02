@@ -1,5 +1,7 @@
 # Engineering — Send documents through distribution channels
 
+For the current Document Control setup, start with [Choose who receives the documents](document-control/distribution-channels.md) and [Share the transmittal](document-control/share-and-review.md). The additional internal-distribution and covering-template options below depend on your workspace configuration.
+
 A **Distribution Channel** holds a recipient's organisation, contact details, email addresses and internal workspace groups. Selecting a channel supplies the recipient details for the covering PDF and the distribution preview.
 
 ## Maintain the recipient
@@ -20,8 +22,8 @@ Changing channel details after generating the cover requires regenerating it bef
 
 ## Send to a client
 
-1. On the issued Transmittal, choose **Actions → Share**.
-2. Review the channel details and named email recipients in **Send to**.
+1. On the issued Transmittal, choose **Manage → Share**.
+2. Review **Send to — responsible reviewer**, CC and BCC. The responsible reviewer can return documents; CC and BCC have view/download access within the share permissions.
 3. Review the external permission group, expiry, download and review options. Choose whether to notify any internal groups on the channel.
 4. Choose **Create link**. Use the invitation-email checkbox when invitations should be sent.
 
