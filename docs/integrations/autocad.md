@@ -149,8 +149,10 @@ Add the **Compliance** column in Explorer to see which project lines no longer a
 | Icon | What it means |
 |---|---|
 | Red | The tag was removed from the P&ID, or the line has another item than the tag on the P&ID. |
-| Yellow | A value differs, or the drawing changed after the line was released. |
+| Yellow | A value differs, the drawing changed after the line was released, or the quantity and the tags do not match. |
+
+**Quantity and tags:** an item with tags needs one tag for each piece, and a tag itself is one piece. MatStream only compares quantities counted in pieces, and says nothing about items without tags.
 
 An empty cell means there is no difference. The icons only show a difference: they do not stop you from releasing or ordering.
 
-<!-- AI: The tooltip texts are "Removed from P&ID" and "Item differs from the P&ID" (red, blocking), "<property> differs: line <value>, P&ID <value>" and "<property>: released <value>, P&ID now <value>" (yellow, warning). With several differences the icon takes the most serious colour and the tooltip lists one per line. Compliance is a system column calculated when the list is loaded; it only reports and changes nothing. Its text, starting with a warning sign, is what filtering, export and conditional formatting use. An item chosen on a project line is not a difference while the tag on the P&ID names no item. -->
+<!-- AI: The tooltip texts are "Removed from P&ID" and "Item differs from the P&ID" (red, blocking), "<property> differs: line <value>, P&ID <value>" and "<property>: released <value>, P&ID now <value>" (yellow, warning). With several differences the icon takes the most serious colour and the tooltip lists one per line. Compliance is a system column calculated when the list is loaded; it only reports and changes nothing. Its text, starting with a warning sign, is what filtering, export and conditional formatting use. An item chosen on a project line is not a difference while the tag on the P&ID names no item. The quantity messages are "Quantity <pieces>, but <number> tags assigned" and "A tag is one piece, quantity is <pieces>". Pairs and dozens are counted in pieces; rows measured in length, weight or volume are skipped. -->
