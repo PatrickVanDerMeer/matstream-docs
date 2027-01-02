@@ -7,7 +7,7 @@ The **Planning** display tab calculates a project schedule from its tasks, depen
 An administrator must configure a Planning display tab for the project category. Viewing plans requires `tasks.view`; recalculating and changing dependencies, assignments, calendars or baselines requires `tasks.manage`. Item access rules still apply.
 
 1. Open the project and its **Planning** tab.
-2. Set the project's **Required Date** before calculating the first plan.
+2. Set the project's **Due Date** before calculating the first plan. Planning also uses the **Start Date** when you fill it in.
 3. Choose **Calculate first plan** or **Recalculate plan**.
 4. Review the published run, forecast date and any working-days-late indication.
 5. Review **Runs** if calculation fails or a stale badge appears.

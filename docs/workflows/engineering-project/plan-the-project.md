@@ -4,7 +4,7 @@ Plan when the work must happen and when its materials are needed. Keep agreed ta
 
 ## Set the project dates
 
-1. Open the project details and enter its **Required Date**.
+1. Open the project details and enter its **Due Date**.
 2. Open **Milestones** and create or review the key events, such as assembly start and completion.
 3. For an agreed target date, select **Fixed Milestone Date** and enter its **Due Date** on Planning.
 4. Check that the task's planned start and due date are consistent, then save.

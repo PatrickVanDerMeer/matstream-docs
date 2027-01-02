@@ -13,6 +13,16 @@ Add a reusable Library assembly to the project, then review its bill of material
 
 Cancelling the quantity review leaves that placement uncreated. Closing the Library picker afterwards leaves already added placements in the project.
 
+## Add parts to a Library item's BOM
+
+1. Open the item in the **Library** and go to **Bill of Materials (BOM)**.
+2. In the empty last row, type at least two letters of the part's name and pause.
+3. Click the part in the list, or use the arrow keys and press **Enter**. Use the magnifier to open the full Library search instead.
+4. Check the quantity and **UoQ**. A new row starts with the part's Stock Unit, or the workspace's fallback unit.
+5. Choose **Save & Close**.
+
+<!-- AI: The list shows up to 20 Library items from the categories this tab allows. The default unit follows Configuration > System Settings > Units of Quantity > Library insertion defaults, and applies to Uses lists with a UoQ column. -->
+
 ## Review the BOM and subassemblies
 
 1. Expand the assembly in the Explorer grid.

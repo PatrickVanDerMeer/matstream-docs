@@ -20,6 +20,14 @@ If planning information is missing, complete it before retrying release. The dat
 
 Stock allocation respects the pinned item version, unit, physical location and other reservations. Review [opening-stock identification](engineering-production-readiness.md#opening-stock-and-pinned-item-versions) when the stock's revision is uncertain. After a purchase receipt, **Reserve from Stock** can allocate remaining unreserved demand for production.
 
+## Parts inside an assembly with a quantity
+
+The quantity of a part is per one of the assembly it is in. MatStream multiplies it by the quantities above it: a name plate with quantity 1 inside a holding tank with quantity 6 is needed 6 times. Planning and new material requirements use that total. Do not type the total on the part itself, or it is multiplied again.
+
+The **Total Required Quantity** column shows the total for parts where it differs from their own quantity. Requirements that already exist are not changed.
+
+<!-- AI: Total = the row's quantity times the quantity of every assembly row above it up to the project. Requirement and order lines already hold totals and are not multiplied. Production orders still take the row's own quantity. -->
+
 ## What happens on a retry or date change?
 
 An existing open MR is reused. A blank date can be filled from the current plan; an existing date is preserved, including a buyer's deliberate change. Saved quantities and purchasing commitments are also preserved.

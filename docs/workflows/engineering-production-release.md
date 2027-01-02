@@ -32,8 +32,8 @@ A successful state change and a successful follow-up action are separate results
 
 Release preparation identifies the project position and engineering version. Its configured follow-up automation creates the work record. Administrators choose which transitions perform these actions.
 
-## Set Required Date and verify material requirements
+## Set the Due Date and verify material requirements
 
-Set the project's **Required Date** through its details, then connect material needs to the appropriate project tasks or milestones. Follow [Material Requirement dates](engineering-material-requirement-dates.md) and check the resulting requirements under **Purchasing → Pending Material Requirements (MR)**.
+Set the project's **Due Date** through its details, then connect material needs to the appropriate project tasks or milestones. Follow [Material Requirement dates](engineering-material-requirement-dates.md) and check the resulting requirements under **Purchasing → Pending Material Requirements (MR)**.
 
 Return to [Release the design for purchasing and production](engineering-project/release-for-production.md).

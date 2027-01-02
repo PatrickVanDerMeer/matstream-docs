@@ -130,7 +130,7 @@ See [Time tracking](../features/time-tracking.md).
 
 ## Project schedule and resource capacity
 
-A configured **Planning** display tab provides a calculated Gantt schedule, procurement deadlines, weekly resource capacity, dependency/calendar editing, baselines and run history. Set the project Required Date and calculate the first plan. See [Project planning](../features/planning.md) for steps, permissions and stale-run handling.
+A configured **Planning** display tab provides a calculated Gantt schedule, procurement deadlines, weekly resource capacity, dependency/calendar editing, baselines and run history. Set the project's Due Date and calculate the first plan. See [Project planning](../features/planning.md) for steps, permissions and stale-run handling.
 
 ## Seeing the whole portfolio
 

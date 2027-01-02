@@ -20,13 +20,13 @@ Choose the settings and click **Save settings**; this requires `admin.workspace.
 
 ### Library insertion defaults
 
-Click **Units of Quantity** on the System Settings ribbon. Its dialog contains the unit editor and **Library insertion defaults**, which control the quantity unit suggested when an engineer adds a Library item to Explorer. The **Save insertion defaults** button is separate from **Save settings** on the main page. Editing these settings requires `admin.workspace.settings`.
+Click **Units of Quantity** on the System Settings ribbon. Its dialog contains the unit editor and **Library insertion defaults**, which control the quantity unit suggested when an engineer adds a Library item to Explorer, or as a line on a list with a **UoQ** column such as **Bill of Materials (BOM)**. On such a list the new line gets the unit directly; you can change it on the line. The **Save insertion defaults** button is separate from **Save settings** on the main page. Editing these settings requires `admin.workspace.settings`.
 
 | Setting | Effect |
 |---|---|
 | **Use the item's Stock Unit first** | Suggests the selected item's assigned Stock Unit when that unit is available in this workspace. |
 | **Fallback quantity unit** | Used when no available Stock Unit is selected by the policy. Choose **No fallback** to leave the suggestion empty. |
-| **Engineer must review quantity and unit before adding** | Opens a review dialog before insertion. The engineer can change the quantity and unit for this placement. |
+| **Engineer must review quantity and unit before adding** | Opens a review dialog before an item is added to Explorer. The engineer can change the quantity and unit for this placement. |
 | **Quantity unit is required** | Rejects insertion without a unit, including requests sent directly to the API. |
 
 Engineering Project Configuration seeds Stock Unit first, fallback **pc**, review required and unit required. Setup only supplies this policy when no saved insertion settings exist; later administrator changes, including No fallback and disabled requirements, are retained.
